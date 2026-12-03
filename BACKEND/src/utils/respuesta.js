@@ -13,7 +13,7 @@
  *   {
  *     "ok": true,
  *     "mensaje": "Usuario creado correctamente.",
- *     "datos": { ... }  o  [ ... ],
+ *     "data": { ... }  o  [ ... ],
  *     "meta": { "total": 5, "pagina": 1, "limite": 50 }   <- opcional
  *   }
  *
@@ -22,7 +22,7 @@
  *     "ok": false,
  *     "error": {
  *       "codigo": "VALIDACION",
- *       "mensaje": "Los datos enviados no son validos.",
+ *       "mensaje": "Los data enviados no son validos.",
  *       "detalles": [ { "campo": "edad", "mensaje": "..." } ]
  *     }
  *   }
@@ -40,15 +40,15 @@ const { HTTP } = require('./constants');
  * @param {object} opciones
  * @param {number} opciones.estado    Codigo HTTP (defecto 200).
  * @param {string} opciones.mensaje   Texto para el usuario.
- * @param {*}      opciones.datos     Carga util (objeto o arreglo).
- * @param {object} opciones.meta      Metadatos opcionales (paginacion).
+ * @param {*}      opciones.data     Carga util (objeto o arreglo).
+ * @param {object} opciones.meta      Metadata opcionales (paginacion).
  */
-function exito(res, { estado = HTTP.OK, mensaje = '', datos = null, meta = null } = {}) {
+function exito(res, { estado = HTTP.OK, mensaje = '', data = null, meta = null } = {}) {
   const cuerpo = { ok: true, mensaje };
 
-  // Incluimos "datos" aunque sea null, para que el frontend siempre
+  // Incluimos "data" aunque sea null, para que el frontend siempre
   // encuentre la propiedad y no tenga que preguntar si existe.
-  cuerpo.datos = datos;
+  cuerpo.data = data;
 
   // "meta" solo aparece cuando tiene sentido (listados paginados).
   if (meta !== null) {
@@ -61,8 +61,8 @@ function exito(res, { estado = HTTP.OK, mensaje = '', datos = null, meta = null 
 /**
  * Atajo para respuestas 201 Created (resultado de un POST).
  */
-function creado(res, { mensaje = '', datos = null } = {}) {
-  return exito(res, { estado: HTTP.CREADO, mensaje, datos });
+function creado(res, { mensaje = '', data = null } = {}) {
+  return exito(res, { estado: HTTP.CREADO, mensaje, data });
 }
 
 /**
