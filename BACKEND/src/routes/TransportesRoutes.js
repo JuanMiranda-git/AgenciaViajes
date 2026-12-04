@@ -1,28 +1,29 @@
 // ==========================================================
 // routes/TransportesRoutes.js
-// Define los endpoints del recurso "transportes" y los conecta
-// con su respectivo metodo del controller. Este router se monta
-// en config/app.js bajo el prefijo "/api/transportes".
+// Montado en /api/v1/transportes
+// Specs 008 — HU-45, HU-46, HU-48
 // ==========================================================
 
-const express = require('express');
-const TransportesController = require('../controllers/TransportesController');
+const { Router } = require('express');
+const Controller = require('../controllers/TransportesController');
+const { verificarToken, autorizarPermiso } = require('../middlewares/autenticacion');
 
-const routerTransporte = express.Router();
+const router = Router();
+router.use(verificarToken);
 
-// POST   /api/transportes      -> crear un registro
-routerTransporte.post('/', TransportesController.crearTransporte);
+// HU-45: Registrar transporte
+router.post('/', autorizarPermiso('transportes', 'crear'), Controller.registrarTransporte);
 
-// GET    /api/transportes      -> listar todos los registros
-routerTransporte.get('/', TransportesController.obtenerTransportes);
+// HU-46: Consultar transportes
+router.get('/', autorizarPermiso('transportes', 'ver'), Controller.listarTransportes);
 
-// GET    /api/transportes/:id  -> obtener un registro por id
-routerTransporte.get('/:id', TransportesController.obtenerTransportePorId);
+// HU-46: Detalle transporte
+router.get('/:id', autorizarPermiso('transportes', 'ver'), Controller.obtenerTransporte);
 
-// PUT    /api/transportes/:id  -> actualizar un registro existente
-routerTransporte.put('/:id', TransportesController.actualizarTransporte);
+// HU-48: Actualizar transporte
+router.put('/:id', autorizarPermiso('transportes', 'editar'), Controller.actualizarTransporte);
 
-// DELETE /api/transportes/:id  -> eliminar un registro
-routerTransporte.delete('/:id', TransportesController.eliminarTransporte);
+// HU-48: Inactivar transporte
+router.patch('/:id/estado', autorizarPermiso('transportes', 'cambiar_estado'), Controller.cambiarEstadoTransporte);
 
-module.exports = routerTransporte;
+module.exports = router;

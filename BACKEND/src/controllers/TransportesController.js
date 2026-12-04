@@ -1,106 +1,80 @@
 // ==========================================================
 // controllers/TransportesController.js
-// Capa de controladores: maneja la entrada/salida HTTP de cada
-// endpoint (req/res), delega la logica de negocio al service y
-// se encarga de responder con el formato JSON estandar de la API.
+// Specs 008 — HU-45, HU-46, HU-48
 // ==========================================================
 
+const { capturarAsync } = require('../middlewares/errorHandler');
 const TransportesServices = require('../services/TransportesServices');
-const CODIGOS_HTTP = require('../utils/codigosHttp');
+const AppError = require('../utils/AppError');
+const { exito, creado, construirMeta } = require('../utils/respuesta');
 
-const transportesService = new TransportesServices();
+const service = new TransportesServices();
 
-const crearTransporte = async (req, res) => {
-    try {
-        const nuevoTransporte = await transportesService.crearTransporte(req.body);
-
-        res.status(CODIGOS_HTTP.CREADO).json({
-            success: true,
-            message: 'Transporte creado exitosamente.',
-            data: nuevoTransporte,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
+function _parsearId(valor) {
+  const id = parseInt(valor, 10);
+  if (!Number.isInteger(id) || id <= 0) {
+    throw AppError.validacion('El parametro "id" debe ser un numero entero positivo.');
+  }
+  return id;
 }
 
-const obtenerTransportes = async (req, res) => {
-    try {
-        const transportes = await transportesService.obtenerTransportes();
-        res.status(CODIGOS_HTTP.OBTENIDO).json({
-            success: true,
-            message: 'Transportes obtenidos exitosamente.',
-            data: transportes,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
+// POST /transportes
+const registrarTransporte = capturarAsync(async (req, res) => {
+  const transporte = await service.crearTransporte(req.body);
+  return creado(res, {
+    mensaje: 'Transporte registrado correctamente.',
+    data: transporte,
+  });
+});
 
-const obtenerTransportePorId = async (req, res) => {
-    try {
-        const transporte = await transportesService.obtenerTransportePorId(req.params.id);
-        if (!transporte) {
-            return res.status(CODIGOS_HTTP.NO_ENCONTRADO).json({
-                success: false,
-                message: 'Transporte no encontrado.',
-                data: null,
-            });
-        }
-        res.status(CODIGOS_HTTP.OBTENIDO).json({
-            success: true,
-            message: 'Transporte obtenido exitosamente.',
-            data: transporte,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
+// GET /transportes
+const listarTransportes = capturarAsync(async (req, res) => {
+  const { data, total, pagina, limite } = await service.listarTransportes(req.query);
+  return exito(res, {
+    mensaje: 'Transportes obtenidos correctamente.',
+    data,
+    meta: construirMeta({ total, pagina, limite, devueltos: data.length }),
+  });
+});
 
-const actualizarTransporte = async (req, res) => {
-    try {
-        const transporteActualizado = await transportesService.actualizarTransporte(req.params.id, req.body);
-        if (!transporteActualizado) {
-            return res.status(CODIGOS_HTTP.NO_ENCONTRADO).json({
-                success: false,
-                message: 'Transporte no encontrado.',
-                data: null,
-            });
-        }
-        res.status(CODIGOS_HTTP.CREADO).json({
-            success: true,
-            message: 'Transporte actualizado exitosamente.',
-            data: transporteActualizado,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
+// GET /transportes/:id
+const obtenerTransporte = capturarAsync(async (req, res) => {
+  const id = _parsearId(req.params.id);
+  const transporte = await service.obtenerPorId(id);
+  return exito(res, {
+    mensaje: 'Transporte obtenido correctamente.',
+    data: transporte,
+  });
+});
 
-const eliminarTransporte = async (req, res) => {
-    try {
-        const transporteEliminado = await transportesService.eliminarTransporte(req.params.id);
-        if (!transporteEliminado) {
-            return res.status(CODIGOS_HTTP.NO_ENCONTRADO).json({
-                success: false,
-                message: 'Transporte no encontrado.',
-                data: null,
-            });
-        }
-        res.status(CODIGOS_HTTP.OBTENIDO).json({
-            success: true,
-            message: 'Transporte eliminado exitosamente.',
-            data: transporteEliminado,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
+// PUT /transportes/:id
+const actualizarTransporte = capturarAsync(async (req, res) => {
+  const id = _parsearId(req.params.id);
+  const transporte = await service.actualizarTransporte(id, req.body);
+  return exito(res, {
+    mensaje: 'Transporte actualizado correctamente.',
+    data: transporte,
+  });
+});
+
+// PATCH /transportes/:id/estado
+const cambiarEstadoTransporte = capturarAsync(async (req, res) => {
+  const id = _parsearId(req.params.id);
+  const { estado } = req.body;
+  if (!estado) {
+    throw AppError.validacion('El campo "estado" es obligatorio.');
+  }
+  const transporte = await service.cambiarEstado(id, estado);
+  return exito(res, {
+    mensaje: 'Estado del transporte actualizado correctamente.',
+    data: transporte,
+  });
+});
 
 module.exports = {
-    crearTransporte,
-    obtenerTransportes,
-    obtenerTransportePorId,
-    actualizarTransporte,
-    eliminarTransporte
-}
+  registrarTransporte,
+  listarTransportes,
+  obtenerTransporte,
+  actualizarTransporte,
+  cambiarEstadoTransporte,
+};
