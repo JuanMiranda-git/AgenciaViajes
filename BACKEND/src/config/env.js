@@ -12,7 +12,7 @@ require('dotenv').config({
 });
 
 // Variables que la aplicacion necesita si o si para funcionar
-const VARIABLES_REQUERIDAS = ['DB_HOST', 'DB_PORT', 'DB_USER', 'DB_PASSWORD', 'DB_NAME'];
+const VARIABLES_REQUERIDAS = ['DB_HOST', 'DB_PORT', 'DB_USER', 'DB_PASSWORD', 'DB_NAME', 'JWT_SECRET'];
 
 VARIABLES_REQUERIDAS.forEach((nombreVariable) => {
   if (process.env[nombreVariable] === undefined) {
@@ -27,4 +27,7 @@ module.exports = {
   DB_USER: process.env.DB_USER,
   DB_PASSWORD: process.env.DB_PASSWORD || '',
   DB_NAME: process.env.DB_NAME,
+  JWT_SECRET: process.env.JWT_SECRET,
+  JWT_EXPIRA_EN: process.env.JWT_EXPIRA_EN || '8h',
+  esDesarrollo: process.env.NODE_ENV !== 'production',
 };

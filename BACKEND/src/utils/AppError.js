@@ -99,6 +99,18 @@ class AppError extends Error {
     return new AppError(mensaje, HTTP.ERROR_SERVIDOR, CODIGO_ERROR.BASE_DATOS);
   }
 
+  static noAutorizado(mensaje) {
+    return new AppError(mensaje, HTTP.NO_AUTORIZADO, CODIGO_ERROR.NO_AUTORIZADO);
+  }
+
+  static prohibido(mensaje) {
+    return new AppError(mensaje, HTTP.PROHIBIDO, CODIGO_ERROR.PROHIBIDO);
+  }
+
+  static tasaExcedida(mensaje) {
+    return new AppError(mensaje, HTTP.DEMASIADAS_PETICIONES, CODIGO_ERROR.TASA_EXCEDIDA);
+  }
+
   /**
    * Convierte el error al formato JSON que viaja al cliente.
    * Nunca incluye el stack trace: eso se queda en el servidor.
