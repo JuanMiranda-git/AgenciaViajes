@@ -1,106 +1,38 @@
 // ==========================================================
 // controllers/EnviosNotificacionController.js
-// Capa de controladores: maneja la entrada/salida HTTP de cada
-// endpoint (req/res), delega la logica de negocio al service y
-// se encarga de responder con el formato JSON estandar de la API.
+// HU-58: Historial de envios y reenvio de notificaciones
 // ==========================================================
 
+const { capturarAsync } = require('../middlewares/errorHandler');
 const EnviosNotificacionServices = require('../services/EnviosNotificacionServices');
-const CODIGOS_HTTP = require('../utils/codigosHttp');
+const AppError = require('../utils/AppError');
+const respuesta = require('../utils/respuesta');
 
-const enviosNotificacionService = new EnviosNotificacionServices();
+const service = new EnviosNotificacionServices();
 
-const crearEnvioNotificacion = async (req, res) => {
-    try {
-        const nuevoEnvioNotificacion = await enviosNotificacionService.crearEnvioNotificacion(req.body);
+// GET /api/v1/envios-notificacion?estado&tipo&pagina&limite
+const listar = capturarAsync(async (req, res) => {
+  const { filas, total, pagina, limite } = await service.listar(req.query);
+  return respuesta.exito(res, {
+    mensaje: 'Historial de envios obtenido correctamente.',
+    data: filas,
+    meta: respuesta.construirMeta({ total, pagina, limite, devueltos: filas.length })
+  });
+});
 
-        res.status(CODIGOS_HTTP.CREADO).json({
-            success: true,
-            message: 'EnvioNotificacion creado exitosamente.',
-            data: nuevoEnvioNotificacion,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
+// POST /api/v1/envios-notificacion/:id/reenvio
+const reenviar = capturarAsync(async (req, res) => {
+  const id = _parsearId(req.params.id);
+  const envio = await service.reenviar(id);
+  return respuesta.creado(res, { mensaje: 'Reenvio registrado correctamente.', data: envio });
+});
+
+function _parsearId(valor) {
+  const id = parseInt(valor, 10);
+  if (!Number.isInteger(id) || id <= 0) {
+    throw AppError.validacion('El parametro "id" debe ser un numero entero positivo.');
+  }
+  return id;
 }
 
-const obtenerEnviosNotificacion = async (req, res) => {
-    try {
-        const enviosNotificacion = await enviosNotificacionService.obtenerEnviosNotificacion();
-        res.status(CODIGOS_HTTP.OBTENIDO).json({
-            success: true,
-            message: 'EnviosNotificacion obtenidos exitosamente.',
-            data: enviosNotificacion,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
-
-const obtenerEnvioNotificacionPorId = async (req, res) => {
-    try {
-        const envioNotificacion = await enviosNotificacionService.obtenerEnvioNotificacionPorId(req.params.id);
-        if (!envioNotificacion) {
-            return res.status(CODIGOS_HTTP.NO_ENCONTRADO).json({
-                success: false,
-                message: 'EnvioNotificacion no encontrado.',
-                data: null,
-            });
-        }
-        res.status(CODIGOS_HTTP.OBTENIDO).json({
-            success: true,
-            message: 'EnvioNotificacion obtenido exitosamente.',
-            data: envioNotificacion,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
-
-const actualizarEnvioNotificacion = async (req, res) => {
-    try {
-        const envioNotificacionActualizado = await enviosNotificacionService.actualizarEnvioNotificacion(req.params.id, req.body);
-        if (!envioNotificacionActualizado) {
-            return res.status(CODIGOS_HTTP.NO_ENCONTRADO).json({
-                success: false,
-                message: 'EnvioNotificacion no encontrado.',
-                data: null,
-            });
-        }
-        res.status(CODIGOS_HTTP.CREADO).json({
-            success: true,
-            message: 'EnvioNotificacion actualizado exitosamente.',
-            data: envioNotificacionActualizado,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
-
-const eliminarEnvioNotificacion = async (req, res) => {
-    try {
-        const envioNotificacionEliminado = await enviosNotificacionService.eliminarEnvioNotificacion(req.params.id);
-        if (!envioNotificacionEliminado) {
-            return res.status(CODIGOS_HTTP.NO_ENCONTRADO).json({
-                success: false,
-                message: 'EnvioNotificacion no encontrado.',
-                data: null,
-            });
-        }
-        res.status(CODIGOS_HTTP.OBTENIDO).json({
-            success: true,
-            message: 'EnvioNotificacion eliminado exitosamente.',
-            data: envioNotificacionEliminado,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
-
-module.exports = {
-    crearEnvioNotificacion,
-    obtenerEnviosNotificacion,
-    obtenerEnvioNotificacionPorId,
-    actualizarEnvioNotificacion,
-    eliminarEnvioNotificacion
-}
+module.exports = { listar, reenviar };
