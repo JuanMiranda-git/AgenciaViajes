@@ -1,106 +1,66 @@
 // ==========================================================
 // controllers/PQRController.js
-// Capa de controladores: maneja la entrada/salida HTTP de cada
-// endpoint (req/res), delega la logica de negocio al service y
-// se encarga de responder con el formato JSON estandar de la API.
+// HU-67, HU-68: Gestion de PQR
 // ==========================================================
 
+const { capturarAsync } = require('../middlewares/errorHandler');
 const PQRServices = require('../services/PQRServices');
-const CODIGOS_HTTP = require('../utils/codigosHttp');
+const AppError = require('../utils/AppError');
+const respuesta = require('../utils/respuesta');
 
-const pqrService = new PQRServices();
+const service = new PQRServices();
 
-const crearPQR = async (req, res) => {
-    try {
-        const nuevoPQR = await pqrService.crearPQR(req.body);
+// POST /api/v1/pqr — HU-67 (cliente o admin radica PQR)
+const crear = capturarAsync(async (req, res) => {
+  const idUsuario = req.usuario?.sub ?? null;
+  let idClienteAuth = null;
 
-        res.status(CODIGOS_HTTP.CREADO).json({
-            success: true,
-            message: 'PQR creado exitosamente.',
-            data: nuevoPQR,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
+  if (idUsuario) {
+    idClienteAuth = await service._obtenerClienteIdPorUsuario(idUsuario);
+  }
+
+  const pqr = await service.crearPQR(req.body ?? {}, idClienteAuth);
+  return respuesta.creado(res, { mensaje: 'PQR radicado correctamente.', data: pqr });
+});
+
+// GET /api/v1/clientes/me/pqr — HU-67 (cliente ve sus propias PQRs)
+// Registrado en ClientesRoutes
+const listarPropios = capturarAsync(async (req, res) => {
+  const idUsuario = req.usuario.sub;
+  const pqrs = await service.listarPropios(idUsuario);
+  return respuesta.exito(res, { mensaje: 'PQRs del cliente obtenidas correctamente.', data: pqrs });
+});
+
+// GET /api/v1/pqr?estado — HU-68 (admin lista PQRs)
+const listar = capturarAsync(async (req, res) => {
+  const { filas, total, pagina, limite } = await service.listar(req.query);
+  return respuesta.exito(res, {
+    mensaje: 'Lista de PQRs obtenida correctamente.',
+    data: filas,
+    meta: respuesta.construirMeta({ total, pagina, limite, devueltos: filas.length })
+  });
+});
+
+// PATCH /api/v1/pqr/:id/respuesta — HU-68
+const responder = capturarAsync(async (req, res) => {
+  const id = _parsearId(req.params.id);
+  const pqr = await service.responder(id, req.body ?? {});
+  return respuesta.exito(res, { mensaje: 'PQR respondido correctamente.', data: pqr });
+});
+
+// PATCH /api/v1/pqr/:id/cierre — HU-68
+const cerrar = capturarAsync(async (req, res) => {
+  const id = _parsearId(req.params.id);
+  const pqr = await service.cerrar(id);
+  return respuesta.exito(res, { mensaje: 'PQR cerrado correctamente.', data: pqr });
+});
+
+function _parsearId(valor) {
+  const id = parseInt(valor, 10);
+  if (!Number.isInteger(id) || id <= 0) {
+    throw AppError.validacion('El parametro "id" debe ser un numero entero positivo.');
+  }
+  return id;
 }
 
-const obtenerPQR = async (req, res) => {
-    try {
-        const pqr = await pqrService.obtenerPQR();
-        res.status(CODIGOS_HTTP.OBTENIDO).json({
-            success: true,
-            message: 'PQR obtenidos exitosamente.',
-            data: pqr,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
-
-const obtenerPQRPorId = async (req, res) => {
-    try {
-        const pqr = await pqrService.obtenerPQRPorId(req.params.id);
-        if (!pqr) {
-            return res.status(CODIGOS_HTTP.NO_ENCONTRADO).json({
-                success: false,
-                message: 'PQR no encontrado.',
-                data: null,
-            });
-        }
-        res.status(CODIGOS_HTTP.OBTENIDO).json({
-            success: true,
-            message: 'PQR obtenido exitosamente.',
-            data: pqr,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
-
-const actualizarPQR = async (req, res) => {
-    try {
-        const pqrActualizado = await pqrService.actualizarPQR(req.params.id, req.body);
-        if (!pqrActualizado) {
-            return res.status(CODIGOS_HTTP.NO_ENCONTRADO).json({
-                success: false,
-                message: 'PQR no encontrado.',
-                data: null,
-            });
-        }
-        res.status(CODIGOS_HTTP.CREADO).json({
-            success: true,
-            message: 'PQR actualizado exitosamente.',
-            data: pqrActualizado,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
-
-const eliminarPQR = async (req, res) => {
-    try {
-        const pqrEliminado = await pqrService.eliminarPQR(req.params.id);
-        if (!pqrEliminado) {
-            return res.status(CODIGOS_HTTP.NO_ENCONTRADO).json({
-                success: false,
-                message: 'PQR no encontrado.',
-                data: null,
-            });
-        }
-        res.status(CODIGOS_HTTP.OBTENIDO).json({
-            success: true,
-            message: 'PQR eliminado exitosamente.',
-            data: pqrEliminado,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
-
-module.exports = {
-    crearPQR,
-    obtenerPQR,
-    obtenerPQRPorId,
-    actualizarPQR,
-    eliminarPQR
-}
+module.exports = { crear, listarPropios, listar, responder, cerrar };

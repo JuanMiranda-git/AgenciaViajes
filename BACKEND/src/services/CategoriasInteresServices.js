@@ -1,134 +1,46 @@
-const CategoriasInteres = require('../models/CategoriasInteres');
+// ==========================================================
+// services/CategoriasInteresServices.js
+// HU-64: Categorias de interes para clientes
+// ==========================================================
+
 const Database = require('../config/database');
+const AppError = require('../utils/AppError');
 
 class CategoriasInteresServices {
-    constructor() {
-        this.categoriasInteres = [];
-        this.database = new Database();
+  constructor() {
+    this.database = new Database();
+  }
+
+  async listar() {
+    const rows = await this.database.ejecutarConsulta(
+      `SELECT id_categoria, nombre, descripcion, estado, created_at, updated_at
+       FROM categorias_interes
+       ORDER BY nombre ASC`
+    );
+    return rows;
+  }
+
+  async crear(data) {
+    const { nombre, descripcion, estado } = data;
+
+    if (!nombre || typeof nombre !== 'string' || nombre.trim().length === 0) {
+      throw AppError.validacion('El nombre de la categoria es obligatorio.');
     }
 
-    /**
-     * Crea un nuevo registro en la tabla 'categorias_interes'.
-     */
-    async crearCategoriaInteres(data) {
-        try {
-            const nuevaCategoriaInteres = new CategoriasInteres(
-                data.id ?? null,
-                data.nombre,
-                data.createdAt ?? null,
-                data.updatedAt ?? null
-            );
+    const estadosValidos = ['activo', 'inactivo'];
+    const estadoFinal = estado && estadosValidos.includes(estado) ? estado : 'activo';
 
-            const result = await this.database.ejecutarConsulta(
-                'INSERT INTO categorias_interes (nombre) VALUES (?)',
-                [
-                    nuevaCategoriaInteres.getNombre()
-                ]
-            );
+    const result = await this.database.ejecutarConsulta(
+      `INSERT INTO categorias_interes (nombre, descripcion, estado) VALUES (?, ?, ?)`,
+      [nombre.trim(), descripcion ?? null, estadoFinal]
+    );
 
-            return {
-                success: true,
-                message: 'CategoriaInteres creada correctamente',
-                id: result.insertId
-            };
-        } catch (error) {
-            console.error('Error al crear CategoriaInteres:', error);
-            throw error;
-        }
-    }
-
-    /**
-     * Obtiene todos los registros de la tabla 'categorias_interes' como un array de objetos JSON.
-     */
-    async obtenerCategoriasInteres() {
-        try {
-            const rows = await this.database.ejecutarConsulta('SELECT * FROM categorias_interes');
-            return rows.map(row => new CategoriasInteres(
-                row.id_categoria,
-                row.nombre,
-                row.created_at,
-                row.updated_at
-            ).toJSON());
-        } catch (error) {
-            console.error('Error al obtener CategoriasInteres:', error);
-            throw error;
-        }
-    }
-
-    /**
-     * Obtiene un registro de la tabla 'categorias_interes' por su id.
-     */
-    async obtenerCategoriaInteresPorId(id) {
-        try {
-            const rows = await this.database.ejecutarConsulta(
-                'SELECT * FROM categorias_interes WHERE id_categoria = ?',
-                [id]
-            );
-
-            if (!rows || rows.length === 0) {
-                return null;
-            }
-
-            const row = rows[0];
-            return new CategoriasInteres(
-                row.id_categoria,
-                row.nombre,
-                row.created_at,
-                row.updated_at
-            ).toJSON();
-        } catch (error) {
-            console.error('Error al obtener CategoriaInteres por id:', error);
-            throw error;
-        }
-    }
-
-    /**
-     * Actualiza un registro de la tabla 'categorias_interes' y retorna el objeto actualizado como JSON.
-     */
-    async actualizarCategoriaInteres(id, data) {
-        try {
-            const registroActualizado = new CategoriasInteres(
-                id,
-                data.nombre,
-                data.createdAt ?? null,
-                data.updatedAt ?? null
-            );
-
-            const result = await this.database.ejecutarConsulta(
-                'UPDATE categorias_interes SET nombre = ? WHERE id_categoria = ?',
-                [
-                    registroActualizado.getNombre(),
-                    id
-                ]
-            );
-
-            if (result.affectedRows === 0) {
-                return null;
-            }
-
-            return registroActualizado.toJSON();
-        } catch (error) {
-            console.error('Error al actualizar CategoriaInteres:', error);
-            throw error;
-        }
-    }
-
-    /**
-     * Elimina un registro de la tabla 'categorias_interes' y retorna true si la eliminación fue exitosa.
-     */
-    async eliminarCategoriaInteres(id) {
-        try {
-            const result = await this.database.ejecutarConsulta(
-                'DELETE FROM categorias_interes WHERE id_categoria = ?',
-                [id]
-            );
-
-            return result.affectedRows > 0;
-        } catch (error) {
-            console.error('Error al eliminar CategoriaInteres:', error);
-            throw error;
-        }
-    }
+    const rows = await this.database.ejecutarConsulta(
+      'SELECT * FROM categorias_interes WHERE id_categoria = ?',
+      [result.insertId]
+    );
+    return rows[0];
+  }
 }
 
 module.exports = CategoriasInteresServices;
