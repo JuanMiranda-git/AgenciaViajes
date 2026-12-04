@@ -1,106 +1,40 @@
-// ==========================================================
-// controllers/ActividadesItinerarioController.js
-// Capa de controladores: maneja la entrada/salida HTTP de cada
-// endpoint (req/res), delega la logica de negocio al service y
-// se encarga de responder con el formato JSON estandar de la API.
-// ==========================================================
+/**
+ * controllers/ActividadesItinerarioController.js
+ * Endpoints de Actividades de Itinerario — Spec 005
+ * HU-35: actualizar y eliminar actividades
+ */
 
+const { capturarAsync } = require('../middlewares/errorHandler');
 const ActividadesItinerarioServices = require('../services/ActividadesItinerarioServices');
-const CODIGOS_HTTP = require('../utils/codigosHttp');
+const AppError = require('../utils/AppError');
+const respuesta = require('../utils/respuesta');
 
-const actividadesItinerarioService = new ActividadesItinerarioServices();
+const service = new ActividadesItinerarioServices();
 
-const crearActividadItinerario = async (req, res) => {
-    try {
-        const nuevaActividadItinerario = await actividadesItinerarioService.crearActividadItinerario(req.body);
-
-        res.status(CODIGOS_HTTP.CREADO).json({
-            success: true,
-            message: 'ActividadItinerario creada exitosamente.',
-            data: nuevaActividadItinerario,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
+function _parsearId(valor, campo = 'id') {
+  const id = parseInt(valor, 10);
+  if (!Number.isInteger(id) || id <= 0) {
+    throw AppError.validacion(`El parametro "${campo}" debe ser un numero entero positivo.`);
+  }
+  return id;
 }
 
-const obtenerActividadesItinerario = async (req, res) => {
-    try {
-        const actividadesItinerario = await actividadesItinerarioService.obtenerActividadesItinerario();
-        res.status(CODIGOS_HTTP.OBTENIDO).json({
-            success: true,
-            message: 'ActividadesItinerario obtenidas exitosamente.',
-            data: actividadesItinerario,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
+/**
+ * PUT /api/v1/actividades-itinerario/:id — HU-35: actualizar actividad
+ */
+const actualizar = capturarAsync(async (req, res) => {
+  const id = _parsearId(req.params.id);
+  const actividad = await service.actualizar(id, req.body ?? {});
+  return respuesta.exito(res, { mensaje: 'Actividad actualizada correctamente.', data: actividad });
+});
 
-const obtenerActividadItinerarioPorId = async (req, res) => {
-    try {
-        const actividadItinerario = await actividadesItinerarioService.obtenerActividadItinerarioPorId(req.params.id);
-        if (!actividadItinerario) {
-            return res.status(CODIGOS_HTTP.NO_ENCONTRADO).json({
-                success: false,
-                message: 'ActividadItinerario no encontrada.',
-                data: null,
-            });
-        }
-        res.status(CODIGOS_HTTP.OBTENIDO).json({
-            success: true,
-            message: 'ActividadItinerario obtenida exitosamente.',
-            data: actividadItinerario,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
+/**
+ * DELETE /api/v1/actividades-itinerario/:id — HU-35: eliminar actividad
+ */
+const eliminar = capturarAsync(async (req, res) => {
+  const id = _parsearId(req.params.id);
+  const resultado = await service.eliminar(id);
+  return respuesta.exito(res, { mensaje: 'Actividad eliminada correctamente.', data: resultado });
+});
 
-const actualizarActividadItinerario = async (req, res) => {
-    try {
-        const actividadItinerarioActualizada = await actividadesItinerarioService.actualizarActividadItinerario(req.params.id, req.body);
-        if (!actividadItinerarioActualizada) {
-            return res.status(CODIGOS_HTTP.NO_ENCONTRADO).json({
-                success: false,
-                message: 'ActividadItinerario no encontrada.',
-                data: null,
-            });
-        }
-        res.status(CODIGOS_HTTP.CREADO).json({
-            success: true,
-            message: 'ActividadItinerario actualizada exitosamente.',
-            data: actividadItinerarioActualizada,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
-
-const eliminarActividadItinerario = async (req, res) => {
-    try {
-        const actividadItinerarioEliminada = await actividadesItinerarioService.eliminarActividadItinerario(req.params.id);
-        if (!actividadItinerarioEliminada) {
-            return res.status(CODIGOS_HTTP.NO_ENCONTRADO).json({
-                success: false,
-                message: 'ActividadItinerario no encontrada.',
-                data: null,
-            });
-        }
-        res.status(CODIGOS_HTTP.OBTENIDO).json({
-            success: true,
-            message: 'ActividadItinerario eliminada exitosamente.',
-            data: actividadItinerarioEliminada,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
-
-module.exports = {
-    crearActividadItinerario,
-    obtenerActividadesItinerario,
-    obtenerActividadItinerarioPorId,
-    actualizarActividadItinerario,
-    eliminarActividadItinerario
-}
+module.exports = { actualizar, eliminar };
