@@ -1,28 +1,20 @@
 // ==========================================================
 // routes/ServiciosProveedorRoutes.js
-// Define los endpoints del recurso "servicios-proveedor" y los conecta
-// con su respectivo metodo del controller. Este router se monta
-// en config/app.js bajo el prefijo "/api/servicios-proveedor".
+// Montado en /api/v1/servicios-proveedor
+// Specs 006 — HU-40
 // ==========================================================
 
-const express = require('express');
-const ServiciosProveedorController = require('../controllers/ServiciosProveedorController');
+const { Router } = require('express');
+const Controller = require('../controllers/ServiciosProveedorController');
+const { verificarToken, autorizarPermiso } = require('../middlewares/autenticacion');
 
-const routerServicioProveedor = express.Router();
+const router = Router();
+router.use(verificarToken);
 
-// POST   /api/servicios-proveedor      -> crear un registro
-routerServicioProveedor.post('/', ServiciosProveedorController.crearServicioProveedor);
+// HU-40: Actualizar servicio
+router.put('/:id', autorizarPermiso('proveedores', 'editar'), Controller.actualizarServicio);
 
-// GET    /api/servicios-proveedor      -> listar todos los registros
-routerServicioProveedor.get('/', ServiciosProveedorController.obtenerServiciosProveedor);
+// HU-40: Inactivar servicio
+router.patch('/:id/estado', autorizarPermiso('proveedores', 'cambiar_estado'), Controller.cambiarEstadoServicio);
 
-// GET    /api/servicios-proveedor/:id  -> obtener un registro por id
-routerServicioProveedor.get('/:id', ServiciosProveedorController.obtenerServicioProveedorPorId);
-
-// PUT    /api/servicios-proveedor/:id  -> actualizar un registro existente
-routerServicioProveedor.put('/:id', ServiciosProveedorController.actualizarServicioProveedor);
-
-// DELETE /api/servicios-proveedor/:id  -> eliminar un registro
-routerServicioProveedor.delete('/:id', ServiciosProveedorController.eliminarServicioProveedor);
-
-module.exports = routerServicioProveedor;
+module.exports = router;
