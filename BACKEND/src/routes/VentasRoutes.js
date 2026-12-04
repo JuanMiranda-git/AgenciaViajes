@@ -1,28 +1,33 @@
-// ==========================================================
-// routes/VentasRoutes.js
-// Define los endpoints del recurso "ventas" y los conecta
-// con su respectivo metodo del controller. Este router se monta
-// en config/app.js bajo el prefijo "/api/ventas".
-// ==========================================================
+/**
+ * routes/VentasRoutes.js
+ * Endpoints de Ventas y Pagos — Spec 011
+ * Montado en /api/v1/ventas
+ */
 
-const express = require('express');
-const VentasController = require('../controllers/VentasController');
+const { Router } = require('express');
+const Controller = require('../controllers/VentasController');
+const { verificarToken, autorizarPermiso } = require('../middlewares/autenticacion');
 
-const routerVenta = express.Router();
+const router = Router();
 
-// POST   /api/ventas      -> crear un registro
-routerVenta.post('/', VentasController.crearVenta);
+router.use(verificarToken);
 
-// GET    /api/ventas      -> listar todos los registros
-routerVenta.get('/', VentasController.obtenerVentas);
+// POST   /api/v1/ventas                       — HU-59: registrar venta sobre reserva confirmada
+router.post('/', autorizarPermiso('ventas', 'crear'), Controller.crear);
 
-// GET    /api/ventas/:id  -> obtener un registro por id
-routerVenta.get('/:id', VentasController.obtenerVentaPorId);
+// GET    /api/v1/ventas                       — HU-61: historial de ventas
+router.get('/', autorizarPermiso('ventas', 'ver'), Controller.listar);
 
-// PUT    /api/ventas/:id  -> actualizar un registro existente
-routerVenta.put('/:id', VentasController.actualizarVenta);
+// GET    /api/v1/ventas/:id                   — HU-61: detalle venta
+router.get('/:id', autorizarPermiso('ventas', 'ver'), Controller.obtener);
 
-// DELETE /api/ventas/:id  -> eliminar un registro
-routerVenta.delete('/:id', VentasController.eliminarVenta);
+// POST   /api/v1/ventas/:id/pagos             — HU-60: registrar pago/abono
+router.post('/:id/pagos', autorizarPermiso('ventas', 'crear'), Controller.registrarPago);
 
-module.exports = routerVenta;
+// PATCH  /api/v1/ventas/:id/anulacion         — HU-62: anular venta
+router.patch('/:id/anulacion', autorizarPermiso('ventas', 'cambiar_estado'), Controller.anular);
+
+// GET    /api/v1/ventas/:id/comprobante.pdf   — HU-59: descargar comprobante (stub)
+router.get('/:id/comprobante.pdf', autorizarPermiso('ventas', 'ver'), Controller.comprobantePdf);
+
+module.exports = router;
