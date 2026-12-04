@@ -1,126 +1,134 @@
-// ==========================================================
-// controllers/PaquetesTuristicosController.js
-// Capa de controladores: maneja la entrada/salida HTTP de cada
-// endpoint (req/res), delega la logica de negocio al service y
-// se encarga de responder con el formato JSON estandar de la API.
-// ==========================================================
+/**
+ * controllers/PaquetesTuristicosController.js
+ * Endpoints de Paquetes Turisticos — Spec 004 (admin autenticado)
+ * HU-21 a HU-27, HU-29 (itinerario anidado), HU-49
+ */
 
+const { capturarAsync } = require('../middlewares/errorHandler');
 const PaquetesTuristicosServices = require('../services/PaquetesTuristicosServices');
-const CODIGOS_HTTP = require('../utils/codigosHttp');
+const AppError = require('../utils/AppError');
+const respuesta = require('../utils/respuesta');
 
-const paquetesTuristicosService = new PaquetesTuristicosServices();
+const service = new PaquetesTuristicosServices();
 
-const crearPaqueteTuristico = async (req, res) => {
-    try {
-        const nuevoPaqueteTuristico = await paquetesTuristicosService.crearPaqueteTuristico(req.body);
-
-        res.status(CODIGOS_HTTP.CREADO).json({
-            success: true,
-            message: 'PaqueteTuristico creado exitosamente.',
-            data: nuevoPaqueteTuristico,
-        });
-    } catch (error) {
-        res.status(error.estadoHttp || CODIGOS_HTTP.ERROR_INTERNO).json({
-            success: false,
-            message: error.message,
-            data: null,
-        });
-    }
+function _parsearId(valor, campo = 'id') {
+  const id = parseInt(valor, 10);
+  if (!Number.isInteger(id) || id <= 0) {
+    throw AppError.validacion(`El parametro "${campo}" debe ser un numero entero positivo.`);
+  }
+  return id;
 }
 
-const obtenerPaquetesTuristicos = async (req, res) => {
-    try {
-        const paquetesTuristicos = await paquetesTuristicosService.obtenerPaquetesTuristicos();
-        res.status(CODIGOS_HTTP.OBTENIDO).json({
-            success: true,
-            message: 'PaquetesTuristicos obtenidos exitosamente.',
-            data: paquetesTuristicos,
-        });
-    } catch (error) {
-        res.status(error.estadoHttp || CODIGOS_HTTP.ERROR_INTERNO).json({
-            success: false,
-            message: error.message,
-            data: null,
-        });
-    }
-}
+/**
+ * POST /api/v1/paquetes — HU-21
+ */
+const crear = capturarAsync(async (req, res) => {
+  const paquete = await service.crear(req.body ?? {});
+  return respuesta.creado(res, { mensaje: 'Paquete turistico creado correctamente.', data: paquete });
+});
 
-const obtenerPaqueteTuristicoPorId = async (req, res) => {
-    try {
-        const paqueteTuristico = await paquetesTuristicosService.obtenerPaqueteTuristicoPorId(req.params.id);
-        if (!paqueteTuristico) {
-            return res.status(CODIGOS_HTTP.NO_ENCONTRADO).json({
-                success: false,
-                message: 'PaqueteTuristico no encontrado.',
-                data: null,
-            });
-        }
-        res.status(CODIGOS_HTTP.OBTENIDO).json({
-            success: true,
-            message: 'PaqueteTuristico obtenido exitosamente.',
-            data: paqueteTuristico,
-        });
-    } catch (error) {
-        res.status(error.estadoHttp || CODIGOS_HTTP.ERROR_INTERNO).json({
-            success: false,
-            message: error.message,
-            data: null,
-        });
-    }
-}
+/**
+ * GET /api/v1/paquetes?page&limit&q&estado — HU-22 / HU-23
+ */
+const listar = capturarAsync(async (req, res) => {
+  const { filas, total, pagina, limite } = await service.listar(req.query);
+  return respuesta.exito(res, {
+    mensaje: 'Lista de paquetes turisticos obtenida correctamente.',
+    data: filas,
+    meta: respuesta.construirMeta({ total, pagina, limite, devueltos: filas.length })
+  });
+});
 
-const actualizarPaqueteTuristico = async (req, res) => {
-    try {
-        const paqueteTuristicoActualizado = await paquetesTuristicosService.actualizarPaqueteTuristico(req.params.id, req.body);
-        if (!paqueteTuristicoActualizado) {
-            return res.status(CODIGOS_HTTP.NO_ENCONTRADO).json({
-                success: false,
-                message: 'PaqueteTuristico no encontrado.',
-                data: null,
-            });
-        }
-        res.status(CODIGOS_HTTP.CREADO).json({
-            success: true,
-            message: 'PaqueteTuristico actualizado exitosamente.',
-            data: paqueteTuristicoActualizado,
-        });
-    } catch (error) {
-        res.status(error.estadoHttp || CODIGOS_HTTP.ERROR_INTERNO).json({
-            success: false,
-            message: error.message,
-            data: null,
-        });
-    }
-}
+/**
+ * GET /api/v1/paquetes/:id — HU-24 / HU-25
+ */
+const obtener = capturarAsync(async (req, res) => {
+  const id = _parsearId(req.params.id);
+  const paquete = await service.obtenerPorId(id);
+  return respuesta.exito(res, { mensaje: 'Paquete turistico obtenido correctamente.', data: paquete });
+});
 
-const eliminarPaqueteTuristico = async (req, res) => {
-    try {
-        const paqueteTuristicoEliminado = await paquetesTuristicosService.eliminarPaqueteTuristico(req.params.id);
-        if (!paqueteTuristicoEliminado) {
-            return res.status(CODIGOS_HTTP.NO_ENCONTRADO).json({
-                success: false,
-                message: 'PaqueteTuristico no encontrado.',
-                data: null,
-            });
-        }
-        res.status(CODIGOS_HTTP.OBTENIDO).json({
-            success: true,
-            message: 'PaqueteTuristico eliminado exitosamente.',
-            data: paqueteTuristicoEliminado,
-        });
-    } catch (error) {
-        res.status(error.estadoHttp || CODIGOS_HTTP.ERROR_INTERNO).json({
-            success: false,
-            message: error.message,
-            data: null,
-        });
-    }
-}
+/**
+ * PUT /api/v1/paquetes/:id — HU-24
+ */
+const actualizar = capturarAsync(async (req, res) => {
+  const id = _parsearId(req.params.id);
+  const paquete = await service.actualizar(id, req.body ?? {});
+  return respuesta.exito(res, { mensaje: 'Paquete turistico actualizado correctamente.', data: paquete });
+});
+
+/**
+ * PATCH /api/v1/paquetes/:id/estado — HU-26
+ */
+const cambiarEstado = capturarAsync(async (req, res) => {
+  const id = _parsearId(req.params.id);
+  const { estado } = req.body ?? {};
+  if (!estado) {
+    throw AppError.validacion('El campo "estado" es obligatorio.');
+  }
+  const paquete = await service.cambiarEstado(id, { estado });
+  return respuesta.exito(res, { mensaje: 'Estado del paquete actualizado correctamente.', data: paquete });
+});
+
+/**
+ * POST /api/v1/paquetes/:id/servicios — HU-27
+ */
+const asociarServicio = capturarAsync(async (req, res) => {
+  const idPaquete = _parsearId(req.params.id);
+  const servicio = await service.asociarServicio(idPaquete, req.body ?? {});
+  return respuesta.creado(res, { mensaje: 'Servicio asociado al paquete correctamente.', data: servicio });
+});
+
+/**
+ * DELETE /api/v1/paquetes/:id/servicios/:idServicio — HU-27
+ */
+const eliminarServicio = capturarAsync(async (req, res) => {
+  const idPaquete = _parsearId(req.params.id);
+  const idServicio = _parsearId(req.params.idServicio, 'idServicio');
+  const resultado = await service.eliminarServicio(idPaquete, idServicio);
+  return respuesta.exito(res, { mensaje: 'Servicio eliminado del paquete correctamente.', data: resultado });
+});
+
+/**
+ * POST /api/v1/paquetes/:id/itinerarios — HU-29
+ */
+const crearItinerario = capturarAsync(async (req, res) => {
+  const idPaquete = _parsearId(req.params.id);
+  const itinerario = await service.crearItinerario(idPaquete, req.body ?? {});
+  return respuesta.creado(res, { mensaje: 'Itinerario creado correctamente.', data: itinerario });
+});
+
+/**
+ * GET /api/v1/paquetes/:id/transportes — HU-49
+ */
+const listarTransportes = capturarAsync(async (req, res) => {
+  const idPaquete = _parsearId(req.params.id);
+  const transportes = await service.listarTransportes(idPaquete);
+  return respuesta.exito(res, {
+    mensaje: 'Transportes del paquete obtenidos correctamente.',
+    data: transportes,
+    meta: respuesta.construirMeta({ total: transportes.length, pagina: 1, limite: transportes.length, devueltos: transportes.length })
+  });
+});
+
+/**
+ * POST /api/v1/paquetes/:id/transportes — HU-49
+ */
+const programarTransporte = capturarAsync(async (req, res) => {
+  const idPaquete = _parsearId(req.params.id);
+  const programacion = await service.programarTransporte(idPaquete, req.body ?? {});
+  return respuesta.creado(res, { mensaje: 'Transporte programado correctamente.', data: programacion });
+});
 
 module.exports = {
-    crearPaqueteTuristico,
-    obtenerPaquetesTuristicos,
-    obtenerPaqueteTuristicoPorId,
-    actualizarPaqueteTuristico,
-    eliminarPaqueteTuristico
-}
+  crear,
+  listar,
+  obtener,
+  actualizar,
+  cambiarEstado,
+  asociarServicio,
+  eliminarServicio,
+  crearItinerario,
+  listarTransportes,
+  programarTransporte
+};

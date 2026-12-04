@@ -1,106 +1,74 @@
-// ==========================================================
-// controllers/ItinerariosController.js
-// Capa de controladores: maneja la entrada/salida HTTP de cada
-// endpoint (req/res), delega la logica de negocio al service y
-// se encarga de responder con el formato JSON estandar de la API.
-// ==========================================================
+/**
+ * controllers/ItinerariosController.js
+ * Endpoints de Itinerarios — Spec 005
+ * HU-30 a HU-35
+ */
 
+const { capturarAsync } = require('../middlewares/errorHandler');
 const ItinerariosServices = require('../services/ItinerariosServices');
-const CODIGOS_HTTP = require('../utils/codigosHttp');
+const AppError = require('../utils/AppError');
+const respuesta = require('../utils/respuesta');
 
-const itinerariosService = new ItinerariosServices();
+const service = new ItinerariosServices();
 
-const crearItinerario = async (req, res) => {
-    try {
-        const nuevoItinerario = await itinerariosService.crearItinerario(req.body);
-
-        res.status(CODIGOS_HTTP.CREADO).json({
-            success: true,
-            message: 'Itinerario creado exitosamente.',
-            data: nuevoItinerario,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
+function _parsearId(valor, campo = 'id') {
+  const id = parseInt(valor, 10);
+  if (!Number.isInteger(id) || id <= 0) {
+    throw AppError.validacion(`El parametro "${campo}" debe ser un numero entero positivo.`);
+  }
+  return id;
 }
 
-const obtenerItinerarios = async (req, res) => {
-    try {
-        const itinerarios = await itinerariosService.obtenerItinerarios();
-        res.status(CODIGOS_HTTP.OBTENIDO).json({
-            success: true,
-            message: 'Itinerarios obtenidos exitosamente.',
-            data: itinerarios,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
+/**
+ * GET /api/v1/itinerarios?page&limit&paquete&estado — HU-30 / HU-31
+ */
+const listar = capturarAsync(async (req, res) => {
+  const { filas, total, pagina, limite } = await service.listar(req.query);
+  return respuesta.exito(res, {
+    mensaje: 'Lista de itinerarios obtenida correctamente.',
+    data: filas,
+    meta: respuesta.construirMeta({ total, pagina, limite, devueltos: filas.length })
+  });
+});
 
-const obtenerItinerarioPorId = async (req, res) => {
-    try {
-        const itinerario = await itinerariosService.obtenerItinerarioPorId(req.params.id);
-        if (!itinerario) {
-            return res.status(CODIGOS_HTTP.NO_ENCONTRADO).json({
-                success: false,
-                message: 'Itinerario no encontrado.',
-                data: null,
-            });
-        }
-        res.status(CODIGOS_HTTP.OBTENIDO).json({
-            success: true,
-            message: 'Itinerario obtenido exitosamente.',
-            data: itinerario,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
+/**
+ * GET /api/v1/itinerarios/:id — HU-33
+ */
+const obtener = capturarAsync(async (req, res) => {
+  const id = _parsearId(req.params.id);
+  const itinerario = await service.obtenerPorId(id);
+  return respuesta.exito(res, { mensaje: 'Itinerario obtenido correctamente.', data: itinerario });
+});
 
-const actualizarItinerario = async (req, res) => {
-    try {
-        const itinerarioActualizado = await itinerariosService.actualizarItinerario(req.params.id, req.body);
-        if (!itinerarioActualizado) {
-            return res.status(CODIGOS_HTTP.NO_ENCONTRADO).json({
-                success: false,
-                message: 'Itinerario no encontrado.',
-                data: null,
-            });
-        }
-        res.status(CODIGOS_HTTP.CREADO).json({
-            success: true,
-            message: 'Itinerario actualizado exitosamente.',
-            data: itinerarioActualizado,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
+/**
+ * PUT /api/v1/itinerarios/:id — HU-32
+ */
+const actualizar = capturarAsync(async (req, res) => {
+  const id = _parsearId(req.params.id);
+  const itinerario = await service.actualizar(id, req.body ?? {});
+  return respuesta.exito(res, { mensaje: 'Itinerario actualizado correctamente.', data: itinerario });
+});
 
-const eliminarItinerario = async (req, res) => {
-    try {
-        const itinerarioEliminado = await itinerariosService.eliminarItinerario(req.params.id);
-        if (!itinerarioEliminado) {
-            return res.status(CODIGOS_HTTP.NO_ENCONTRADO).json({
-                success: false,
-                message: 'Itinerario no encontrado.',
-                data: null,
-            });
-        }
-        res.status(CODIGOS_HTTP.OBTENIDO).json({
-            success: true,
-            message: 'Itinerario eliminado exitosamente.',
-            data: itinerarioEliminado,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
+/**
+ * PATCH /api/v1/itinerarios/:id/estado — HU-34
+ */
+const cambiarEstado = capturarAsync(async (req, res) => {
+  const id = _parsearId(req.params.id);
+  const { estado } = req.body ?? {};
+  if (!estado) {
+    throw AppError.validacion('El campo "estado" es obligatorio.');
+  }
+  const itinerario = await service.cambiarEstado(id, { estado });
+  return respuesta.exito(res, { mensaje: 'Estado del itinerario actualizado correctamente.', data: itinerario });
+});
 
-module.exports = {
-    crearItinerario,
-    obtenerItinerarios,
-    obtenerItinerarioPorId,
-    actualizarItinerario,
-    eliminarItinerario
-}
+/**
+ * POST /api/v1/itinerarios/:id/actividades — HU-35
+ */
+const agregarActividad = capturarAsync(async (req, res) => {
+  const idItinerario = _parsearId(req.params.id);
+  const actividad = await service.agregarActividad(idItinerario, req.body ?? {});
+  return respuesta.creado(res, { mensaje: 'Actividad agregada al itinerario correctamente.', data: actividad });
+});
+
+module.exports = { listar, obtener, actualizar, cambiarEstado, agregarActividad };

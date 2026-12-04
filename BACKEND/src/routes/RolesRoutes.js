@@ -1,28 +1,34 @@
-// ==========================================================
-// routes/RolesRoutes.js
-// Define los endpoints del recurso "roles" y los conecta
-// con su respectivo metodo del controller. Este router se monta
-// en config/app.js bajo el prefijo "/api/roles".
-// ==========================================================
-
-const express = require('express');
+const { Router } = require('express');
 const RolesController = require('../controllers/RolesController');
+const { verificarToken, autorizarPermiso } = require('../middlewares/autenticacion');
 
-const routerRol = express.Router();
+const router = Router();
 
-// POST   /api/roles      -> crear un registro
-routerRol.post('/', RolesController.crearRol);
+// Todas las rutas de roles requieren token valido.
+router.use(verificarToken);
 
-// GET    /api/roles      -> listar todos los registros
-routerRol.get('/', RolesController.obtenerRoles);
+// POST   /api/v1/roles                           — HU-01: crear rol
+router.post('/', autorizarPermiso('roles', 'crear'), RolesController.crear);
 
-// GET    /api/roles/:id  -> obtener un registro por id
-routerRol.get('/:id', RolesController.obtenerRolPorId);
+// GET    /api/v1/roles?page&limit&q&estado        — HU-03: listar y filtrar
+router.get('/', autorizarPermiso('roles', 'ver'), RolesController.listar);
 
-// PUT    /api/roles/:id  -> actualizar un registro existente
-routerRol.put('/:id', RolesController.actualizarRol);
+// GET    /api/v1/roles/:id                        — HU-05: detalle del rol
+router.get('/:id', autorizarPermiso('roles', 'ver'), RolesController.detalle);
 
-// DELETE /api/roles/:id  -> eliminar un registro
-routerRol.delete('/:id', RolesController.eliminarRol);
+// PUT    /api/v1/roles/:id                        — HU-02: editar rol
+router.put('/:id', autorizarPermiso('roles', 'editar'), RolesController.actualizar);
 
-module.exports = routerRol;
+// PATCH  /api/v1/roles/:id/estado                 — HU-04: cambiar estado
+router.patch('/:id/estado', autorizarPermiso('roles', 'cambiar_estado'), RolesController.cambiarEstado);
+
+// POST   /api/v1/roles/:id/modulos                — HU-06: asignar modulo
+router.post('/:id/modulos', autorizarPermiso('roles', 'editar'), RolesController.asignarModulo);
+
+// GET    /api/v1/roles/:id/modulos                — HU-07: listar modulos del rol
+router.get('/:id/modulos', autorizarPermiso('roles', 'ver'), RolesController.listarModulos);
+
+// DELETE /api/v1/roles/:id/modulos/:idModulo      — HU-08: retirar modulo
+router.delete('/:id/modulos/:idModulo', autorizarPermiso('roles', 'editar'), RolesController.retirarModulo);
+
+module.exports = router;

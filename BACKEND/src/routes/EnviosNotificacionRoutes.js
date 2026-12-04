@@ -1,28 +1,21 @@
 // ==========================================================
 // routes/EnviosNotificacionRoutes.js
-// Define los endpoints del recurso "envios-notificacion" y los conecta
-// con su respectivo metodo del controller. Este router se monta
-// en config/app.js bajo el prefijo "/api/envios-notificacion".
+// HU-58: Historial de envios y reenvio de notificaciones
+// Montado en app.js bajo /api/v1/envios-notificacion
 // ==========================================================
 
-const express = require('express');
+const { Router } = require('express');
 const EnviosNotificacionController = require('../controllers/EnviosNotificacionController');
+const { verificarToken, autorizarPermiso } = require('../middlewares/autenticacion');
 
-const routerEnvioNotificacion = express.Router();
+const router = Router();
 
-// POST   /api/envios-notificacion      -> crear un registro
-routerEnvioNotificacion.post('/', EnviosNotificacionController.crearEnvioNotificacion);
+router.use(verificarToken);
 
-// GET    /api/envios-notificacion      -> listar todos los registros
-routerEnvioNotificacion.get('/', EnviosNotificacionController.obtenerEnviosNotificacion);
+// GET  /api/v1/envios-notificacion?estado&tipo
+router.get('/', autorizarPermiso('notificaciones', 'ver'), EnviosNotificacionController.listar);
 
-// GET    /api/envios-notificacion/:id  -> obtener un registro por id
-routerEnvioNotificacion.get('/:id', EnviosNotificacionController.obtenerEnvioNotificacionPorId);
+// POST /api/v1/envios-notificacion/:id/reenvio
+router.post('/:id/reenvio', autorizarPermiso('notificaciones', 'editar'), EnviosNotificacionController.reenviar);
 
-// PUT    /api/envios-notificacion/:id  -> actualizar un registro existente
-routerEnvioNotificacion.put('/:id', EnviosNotificacionController.actualizarEnvioNotificacion);
-
-// DELETE /api/envios-notificacion/:id  -> eliminar un registro
-routerEnvioNotificacion.delete('/:id', EnviosNotificacionController.eliminarEnvioNotificacion);
-
-module.exports = routerEnvioNotificacion;
+module.exports = router;

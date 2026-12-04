@@ -1,28 +1,35 @@
 // ==========================================================
 // routes/ProveedoresRoutes.js
-// Define los endpoints del recurso "proveedores" y los conecta
-// con su respectivo metodo del controller. Este router se monta
-// en config/app.js bajo el prefijo "/api/proveedores".
+// Montado en /api/v1/proveedores
+// Specs 006 — HU-36, HU-37, HU-38, HU-39, HU-40
 // ==========================================================
 
-const express = require('express');
-const ProveedoresController = require('../controllers/ProveedoresController');
+const { Router } = require('express');
+const Controller = require('../controllers/ProveedoresController');
+const { verificarToken, autorizarPermiso } = require('../middlewares/autenticacion');
 
-const routerProveedor = express.Router();
+const router = Router();
+router.use(verificarToken);
 
-// POST   /api/proveedores      -> crear un registro
-routerProveedor.post('/', ProveedoresController.crearProveedor);
+// HU-36: Registrar proveedor
+router.post('/', autorizarPermiso('proveedores', 'crear'), Controller.registrarProveedor);
 
-// GET    /api/proveedores      -> listar todos los registros
-routerProveedor.get('/', ProveedoresController.obtenerProveedores);
+// HU-37: Consultar proveedores
+router.get('/', autorizarPermiso('proveedores', 'ver'), Controller.listarProveedores);
 
-// GET    /api/proveedores/:id  -> obtener un registro por id
-routerProveedor.get('/:id', ProveedoresController.obtenerProveedorPorId);
+// HU-37: Detalle proveedor
+router.get('/:id', autorizarPermiso('proveedores', 'ver'), Controller.obtenerProveedor);
 
-// PUT    /api/proveedores/:id  -> actualizar un registro existente
-routerProveedor.put('/:id', ProveedoresController.actualizarProveedor);
+// HU-38: Actualizar proveedor
+router.put('/:id', autorizarPermiso('proveedores', 'editar'), Controller.actualizarProveedor);
 
-// DELETE /api/proveedores/:id  -> eliminar un registro
-routerProveedor.delete('/:id', ProveedoresController.eliminarProveedor);
+// HU-39: Cambiar estado
+router.patch('/:id/estado', autorizarPermiso('proveedores', 'cambiar_estado'), Controller.cambiarEstadoProveedor);
 
-module.exports = routerProveedor;
+// HU-40: Listar servicios de un proveedor
+router.get('/:id/servicios', autorizarPermiso('proveedores', 'ver'), Controller.listarServiciosProveedor);
+
+// HU-40: Registrar servicio en un proveedor
+router.post('/:id/servicios', autorizarPermiso('proveedores', 'crear'), Controller.registrarServicioProveedor);
+
+module.exports = router;

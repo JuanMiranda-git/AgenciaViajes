@@ -1,32 +1,30 @@
-// ==========================================================
-// routes/ItinerariosRoutes.js
-// Define los endpoints del recurso "itinerarios" y los conecta
-// con su respectivo metodo del controller. Este router se monta
-// en config/app.js bajo el prefijo "/api/itinerarios".
-// ==========================================================
+/**
+ * routes/ItinerariosRoutes.js
+ * Endpoints de Itinerarios — Spec 005
+ * Montado en /api/v1/itinerarios
+ */
 
-const express = require('express');
-const ItinerariosController = require('../controllers/ItinerariosController');
-const WeatherController = require('../../open_meteo/controllers/WeatherController');
+const { Router } = require('express');
+const Controller = require('../controllers/ItinerariosController');
+const { verificarToken, autorizarPermiso } = require('../middlewares/autenticacion');
 
-const routerItinerario = express.Router();
+const router = Router();
 
-// POST   /api/itinerarios      -> crear un registro
-routerItinerario.post('/', ItinerariosController.crearItinerario);
+router.use(verificarToken);
 
-// GET    /api/itinerarios      -> listar todos los registros
-routerItinerario.get('/', ItinerariosController.obtenerItinerarios);
+// GET    /api/v1/itinerarios?page&limit&paquete&estado — HU-30/31: listar/buscar
+router.get('/', autorizarPermiso('/itinerarios', 'ver'), Controller.listar);
 
-// GET    /api/itinerarios/:id/weather -> clima del itinerario
-routerItinerario.get('/:id/weather', WeatherController.obtenerClimaItinerario);
+// GET    /api/v1/itinerarios/:id                       — HU-33: detalle
+router.get('/:id', autorizarPermiso('/itinerarios', 'ver'), Controller.obtener);
 
-// GET    /api/itinerarios/:id  -> obtener un registro por id
-routerItinerario.get('/:id', ItinerariosController.obtenerItinerarioPorId);
+// PUT    /api/v1/itinerarios/:id                       — HU-32: editar
+router.put('/:id', autorizarPermiso('/itinerarios', 'editar'), Controller.actualizar);
 
-// PUT    /api/itinerarios/:id  -> actualizar un registro existente
-routerItinerario.put('/:id', ItinerariosController.actualizarItinerario);
+// PATCH  /api/v1/itinerarios/:id/estado                — HU-34: cambiar estado
+router.patch('/:id/estado', autorizarPermiso('/itinerarios', 'cambiar_estado'), Controller.cambiarEstado);
 
-// DELETE /api/itinerarios/:id  -> eliminar un registro
-routerItinerario.delete('/:id', ItinerariosController.eliminarItinerario);
+// POST   /api/v1/itinerarios/:id/actividades           — HU-35: agregar actividad
+router.post('/:id/actividades', autorizarPermiso('/itinerarios', 'editar'), Controller.agregarActividad);
 
-module.exports = routerItinerario;
+module.exports = router;

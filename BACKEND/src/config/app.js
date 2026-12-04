@@ -1,14 +1,8 @@
-// ==========================================================
-// config/app.js
-// Configuracion de la aplicacion Express: aqui se registran los
-// middlewares globales y se montan las rutas. Se separa de
-// index.js para mantener la configuracion de la app aislada del
-// arranque del servidor (buena practica muy comun en Express).
-// ==========================================================
-
 const express = require('express');
 const cors = require('cors');
 const morgan = require('morgan');
+
+const { rutaNoEncontrada, manejadorErrores } = require('../middlewares/errorHandler');
 
 const app = express();
 
@@ -17,8 +11,6 @@ const app = express();
 // ----------------------------------------------------------
 app.use(cors());
 
-// En pruebas no se registra cada peticion: mantiene la salida de
-// `npm test` limpia y evita ruido en la CI.
 if (process.env.NODE_ENV !== 'test') {
   app.use(morgan('dev'));
 }
@@ -27,69 +19,52 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // ----------------------------------------------------------
-// Rutas de la API
-// Cada router define sus endpoints relativos y aqui se monta
-// bajo el prefijo "/api/<recurso>".
+// Rutas de la API v1
 // ----------------------------------------------------------
-app.use('/api/actividades-itinerario', require('../routes/ActividadesItinerarioRoutes'));
-app.use('/api/alertas-contrato', require('../routes/AlertasContratoRoutes'));
-app.use('/api/bitacora', require('../routes/BitacoraRoutes'));
-app.use('/api/categorias-interes', require('../routes/CategoriasInteresRoutes'));
-app.use('/api/cliente-categorias', require('../routes/ClienteCategoriasRoutes'));
-app.use('/api/clientes', require('../routes/ClientesRoutes'));
-app.use('/api/configuracion-notificaciones', require('../routes/ConfiguracionNotificacionesRoutes'));
-app.use('/api/contratos', require('../routes/ContratosRoutes'));
-app.use('/api/encuestas', require('../routes/EncuestasRoutes'));
-app.use('/api/envios-notificacion', require('../routes/EnviosNotificacionRoutes'));
-app.use('/api/informes-desempeno', require('../routes/InformesDesempenoRoutes'));
-app.use('/api/informes-envio', require('../routes/InformesEnvioRoutes'));
-app.use('/api/interacciones', require('../routes/InteraccionesRoutes'));
-app.use('/api/itinerarios', require('../routes/ItinerariosRoutes'));
-app.use('/api/modulos', require('../routes/ModulosRoutes'));
-app.use('/api/otrosies', require('../routes/OtrosiesRoutes'));
-app.use('/api/pagos', require('../routes/PagosRoutes'));
-app.use('/api/paquetes-turisticos', require('../routes/PaquetesTuristicosRoutes'));
-app.use('/api/pasajeros', require('../routes/PasajerosRoutes'));
-app.use('/api/permisos', require('../routes/PermisosRoutes'));
-app.use('/api/plantillas-notificacion', require('../routes/PlantillasNotificacionRoutes'));
-app.use('/api/pqr', require('../routes/PQRRoutes'));
-app.use('/api/programaciones-transporte', require('../routes/ProgramacionesTransporteRoutes'));
-app.use('/api/proveedores', require('../routes/ProveedoresRoutes'));
-app.use('/api/reservas', require('../routes/ReservasRoutes'));
-app.use('/api/roles', require('../routes/RolesRoutes'));
-app.use('/api/servicios-paquete', require('../routes/ServiciosPaqueteRoutes'));
-app.use('/api/servicios-proveedor', require('../routes/ServiciosProveedorRoutes'));
-app.use('/api/tokens-recuperacion', require('../routes/TokensRecuperacionRoutes'));
-app.use('/api/tokens-revocados', require('../routes/TokensRevocadosRoutes'));
-app.use('/api/transportes', require('../routes/TransportesRoutes'));
-app.use('/api/usuarios', require('../routes/UsuariosRoutes'));
-app.use('/api/ventas', require('../routes/VentasRoutes'));
+const v1 = express.Router();
 
-// Modulo de clima (Open-Meteo). Toda su implementacion vive en
-// BACKEND/open_meteo/; aqui solo se monta el router.
+// Autenticacion (publica — sin verificarToken)
+v1.use('/auth', require('../routes/AuthRoutes'));
+
+// Reportes transversales
+v1.use('/reportes', require('../routes/ReportesRoutes'));
+
+// Catalogo publico (sin autenticacion)
+v1.use('/catalogo', require('../routes/CatalogoRoutes'));
+
+// Recursos de negocio
+v1.use('/paquetes', require('../routes/PaquetesTuristicosRoutes'));
+v1.use('/itinerarios', require('../routes/ItinerariosRoutes'));
+v1.use('/actividades-itinerario', require('../routes/ActividadesItinerarioRoutes'));
+v1.use('/proveedores', require('../routes/ProveedoresRoutes'));
+v1.use('/servicios-proveedor', require('../routes/ServiciosProveedorRoutes'));
+v1.use('/contratos', require('../routes/ContratosRoutes'));
+v1.use('/transportes', require('../routes/TransportesRoutes'));
+v1.use('/reservas', require('../routes/ReservasRoutes'));
+v1.use('/ventas', require('../routes/VentasRoutes'));
+v1.use('/clientes', require('../routes/ClientesRoutes'));
+v1.use('/pqr', require('../routes/PQRRoutes'));
+v1.use('/categorias-interes', require('../routes/CategoriasInteresRoutes'));
+v1.use('/notificaciones', require('../routes/NotificacionesRoutes'));
+v1.use('/envios-notificacion', require('../routes/EnviosNotificacionRoutes'));
+v1.use('/desempeno', require('../routes/DesempenoRoutes'));
+v1.use('/encuestas', require('../routes/EncuestasRoutes'));
+v1.use('/indicadores', require('../routes/IndicadoresRoutes'));
+v1.use('/modulos', require('../routes/ModulosRoutes'));
+v1.use('/bitacora', require('../routes/BitacoraRoutes'));
+v1.use('/roles', require('../routes/RolesRoutes'));
+v1.use('/usuarios', require('../routes/UsuariosRoutes'));
+
+app.use('/api/v1', v1);
+
+// Open-Meteo (clima) — mantiene su prefijo propio
 app.use('/api/weather', require('../../open_meteo/routes/WeatherRoutes'));
 
 // ----------------------------------------------------------
-// Ruta no encontrada
+// Ruta no encontrada y manejador global de errores
+// DEBEN ser los ultimos app.use() registrados.
 // ----------------------------------------------------------
-app.use((req, res) => {
-  res.status(404).json({
-    success: false,
-    message: 'Ruta no encontrada.',
-    data: null,
-  });
-});
-
-// ----------------------------------------------------------
-// Manejo global de errores
-// ----------------------------------------------------------
-app.use((error, req, res, next) => {
-  console.error('Error no controlado:', error);
-  res.status(error.status || 500).json({
-    success: false,
-    message: error.message || 'Error interno del servidor.',
-    data: null,
-  });
-});
+app.use(rutaNoEncontrada);
+app.use(manejadorErrores);
 
 module.exports = app;

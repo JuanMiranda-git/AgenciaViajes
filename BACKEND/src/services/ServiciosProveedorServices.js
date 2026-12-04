@@ -1,164 +1,101 @@
-const ServiciosProveedor = require('../models/ServiciosProveedor');
+// ==========================================================
+// services/ServiciosProveedorServices.js
+// Logica de negocio para /servicios-proveedor/:id
+// Specs 006 — HU-40
+// ==========================================================
+
 const Database = require('../config/database');
+const AppError = require('../utils/AppError');
 
 class ServiciosProveedorServices {
-    constructor() {
-        this.serviciosProveedor = [];
-        this.database = new Database();
+  constructor() {
+    this.db = new Database();
+  }
+
+  // ----------------------------------------------------------------
+  // HU-40: Obtener servicio por id
+  // ----------------------------------------------------------------
+  async obtenerPorId(id) {
+    const rows = await this.db.ejecutarConsulta(
+      'SELECT * FROM servicios_proveedor WHERE id_servicio_proveedor = ? LIMIT 1',
+      [id]
+    );
+
+    if (rows.length === 0) {
+      throw AppError.noEncontrado(`No existe un servicio de proveedor con id ${id}.`);
     }
 
-    /**
-     * Crea un nuevo registro en la tabla 'servicios_proveedor'.
-     */
-    async crearServicioProveedor(data) {
-        try {
-            const nuevoServicioProveedor = new ServiciosProveedor(
-                data.id ?? null,
-                data.idProveedor,
-                data.nombre,
-                data.tipo,
-                data.tarifa ?? 0,
-                data.unidad ?? 'servicio',
-                data.estado ?? 'activo',
-                data.createdAt ?? null,
-                data.updatedAt ?? null
-            );
+    return this._mapear(rows[0]);
+  }
 
-            const result = await this.database.ejecutarConsulta(
-                'INSERT INTO servicios_proveedor (id_proveedor, nombre, tipo, tarifa, unidad, estado) VALUES (?, ?, ?, ?, ?, ?)',
-                [
-                    nuevoServicioProveedor.getIdProveedor(),
-                    nuevoServicioProveedor.getNombre(),
-                    nuevoServicioProveedor.getTipo(),
-                    nuevoServicioProveedor.getTarifa(),
-                    nuevoServicioProveedor.getUnidad(),
-                    nuevoServicioProveedor.getEstado()
-                ]
-            );
+  // ----------------------------------------------------------------
+  // HU-40: Actualizar servicio
+  // ----------------------------------------------------------------
+  async actualizarServicio(id, data) {
+    await this.obtenerPorId(id); // lanza noEncontrado si no existe
 
-            return {
-                success: true,
-                message: 'ServicioProveedor creado correctamente',
-                id: result.insertId
-            };
-        } catch (error) {
-            console.error('Error al crear ServicioProveedor:', error);
-            throw error;
-        }
+    const { nombre, tipo, tarifa, unidad } = data;
+
+    if (!nombre || !tipo) {
+      throw AppError.validacion('Los campos nombre y tipo son obligatorios.');
     }
 
-    /**
-     * Obtiene todos los registros de la tabla 'servicios_proveedor' como un array de objetos JSON.
-     */
-    async obtenerServiciosProveedor() {
-        try {
-            const rows = await this.database.ejecutarConsulta('SELECT * FROM servicios_proveedor');
-            return rows.map(row => new ServiciosProveedor(
-                row.id_servicio_proveedor,
-                row.id_proveedor,
-                row.nombre,
-                row.tipo,
-                row.tarifa,
-                row.unidad,
-                row.estado,
-                row.created_at,
-                row.updated_at
-            ).toJSON());
-        } catch (error) {
-            console.error('Error al obtener ServiciosProveedor:', error);
-            throw error;
-        }
+    const tiposValidos = ['vuelo', 'hotel', 'actividad', 'traslado', 'seguro', 'alimentacion'];
+    if (!tiposValidos.includes(tipo)) {
+      throw AppError.validacion(`El tipo de servicio debe ser uno de: ${tiposValidos.join(', ')}.`);
     }
 
-    /**
-     * Obtiene un registro de la tabla 'servicios_proveedor' por su id.
-     */
-    async obtenerServicioProveedorPorId(id) {
-        try {
-            const rows = await this.database.ejecutarConsulta(
-                'SELECT * FROM servicios_proveedor WHERE id_servicio_proveedor = ?',
-                [id]
-            );
-
-            if (!rows || rows.length === 0) {
-                return null;
-            }
-
-            const row = rows[0];
-            return new ServiciosProveedor(
-                row.id_servicio_proveedor,
-                row.id_proveedor,
-                row.nombre,
-                row.tipo,
-                row.tarifa,
-                row.unidad,
-                row.estado,
-                row.created_at,
-                row.updated_at
-            ).toJSON();
-        } catch (error) {
-            console.error('Error al obtener ServicioProveedor por id:', error);
-            throw error;
-        }
+    const unidadesValidas = ['persona', 'noche', 'trayecto', 'servicio'];
+    const unidadFinal = unidad ?? 'servicio';
+    if (!unidadesValidas.includes(unidadFinal)) {
+      throw AppError.validacion(`La unidad debe ser una de: ${unidadesValidas.join(', ')}.`);
     }
 
-    /**
-     * Actualiza un registro de la tabla 'servicios_proveedor' y retorna el objeto actualizado como JSON.
-     */
-    async actualizarServicioProveedor(id, data) {
-        try {
-            const registroActualizado = new ServiciosProveedor(
-                id,
-                data.idProveedor,
-                data.nombre,
-                data.tipo,
-                data.tarifa ?? 0,
-                data.unidad ?? 'servicio',
-                data.estado ?? 'activo',
-                data.createdAt ?? null,
-                data.updatedAt ?? null
-            );
+    await this.db.ejecutarConsulta(
+      `UPDATE servicios_proveedor
+          SET nombre = ?, tipo = ?, tarifa = ?, unidad = ?
+        WHERE id_servicio_proveedor = ?`,
+      [nombre, tipo, tarifa ?? 0, unidadFinal, id]
+    );
 
-            const result = await this.database.ejecutarConsulta(
-                'UPDATE servicios_proveedor SET id_proveedor = ?, nombre = ?, tipo = ?, tarifa = ?, unidad = ?, estado = ? WHERE id_servicio_proveedor = ?',
-                [
-                    registroActualizado.getIdProveedor(),
-                    registroActualizado.getNombre(),
-                    registroActualizado.getTipo(),
-                    registroActualizado.getTarifa(),
-                    registroActualizado.getUnidad(),
-                    registroActualizado.getEstado(),
-                    id
-                ]
-            );
+    return this.obtenerPorId(id);
+  }
 
-            if (result.affectedRows === 0) {
-                return null;
-            }
-
-            return registroActualizado.toJSON();
-        } catch (error) {
-            console.error('Error al actualizar ServicioProveedor:', error);
-            throw error;
-        }
+  // ----------------------------------------------------------------
+  // HU-40: Cambiar estado (inactivar)
+  // ----------------------------------------------------------------
+  async cambiarEstado(id, estado) {
+    const estadosValidos = ['activo', 'inactivo'];
+    if (!estadosValidos.includes(estado)) {
+      throw AppError.validacion(`El estado debe ser uno de: ${estadosValidos.join(', ')}.`);
     }
 
-    /**
-     * Elimina un registro de la tabla 'servicios_proveedor' y retorna true si la eliminación fue exitosa.
-     */
-    async eliminarServicioProveedor(id) {
-        try {
-            const result = await this.database.ejecutarConsulta(
-                'DELETE FROM servicios_proveedor WHERE id_servicio_proveedor = ?',
-                [id]
-            );
+    await this.obtenerPorId(id); // lanza noEncontrado si no existe
 
-            return result.affectedRows > 0;
-        } catch (error) {
-            console.error('Error al eliminar ServicioProveedor:', error);
-            throw error;
-        }
-    }
+    await this.db.ejecutarConsulta(
+      'UPDATE servicios_proveedor SET estado = ? WHERE id_servicio_proveedor = ?',
+      [estado, id]
+    );
+
+    return this.obtenerPorId(id);
+  }
+
+  // ----------------------------------------------------------------
+  // Helper interno
+  // ----------------------------------------------------------------
+  _mapear(row) {
+    return {
+      id_servicio_proveedor: row.id_servicio_proveedor,
+      id_proveedor: row.id_proveedor,
+      nombre: row.nombre,
+      tipo: row.tipo,
+      tarifa: row.tarifa,
+      unidad: row.unidad,
+      estado: row.estado,
+      created_at: row.created_at,
+      updated_at: row.updated_at,
+    };
+  }
 }
 
 module.exports = ServiciosProveedorServices;

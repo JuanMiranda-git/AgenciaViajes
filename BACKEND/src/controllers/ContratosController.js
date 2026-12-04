@@ -1,106 +1,87 @@
 // ==========================================================
 // controllers/ContratosController.js
-// Capa de controladores: maneja la entrada/salida HTTP de cada
-// endpoint (req/res), delega la logica de negocio al service y
-// se encarga de responder con el formato JSON estandar de la API.
+// Specs 007 — HU-41, HU-42, HU-43, HU-44
 // ==========================================================
 
+const { capturarAsync } = require('../middlewares/errorHandler');
 const ContratosServices = require('../services/ContratosServices');
-const CODIGOS_HTTP = require('../utils/codigosHttp');
+const AppError = require('../utils/AppError');
+const { exito, creado, construirMeta } = require('../utils/respuesta');
 
-const contratosService = new ContratosServices();
+const service = new ContratosServices();
 
-const crearContrato = async (req, res) => {
-    try {
-        const nuevoContrato = await contratosService.crearContrato(req.body);
-
-        res.status(CODIGOS_HTTP.CREADO).json({
-            success: true,
-            message: 'Contrato creado exitosamente.',
-            data: nuevoContrato,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
+function _parsearId(valor) {
+  const id = parseInt(valor, 10);
+  if (!Number.isInteger(id) || id <= 0) {
+    throw AppError.validacion('El parametro "id" debe ser un numero entero positivo.');
+  }
+  return id;
 }
 
-const obtenerContratos = async (req, res) => {
-    try {
-        const contratos = await contratosService.obtenerContratos();
-        res.status(CODIGOS_HTTP.OBTENIDO).json({
-            success: true,
-            message: 'Contratos obtenidos exitosamente.',
-            data: contratos,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
+// POST /contratos
+const registrarContrato = capturarAsync(async (req, res) => {
+  const contrato = await service.crearContrato(req.body);
+  return creado(res, {
+    mensaje: 'Contrato registrado correctamente.',
+    data: contrato,
+  });
+});
 
-const obtenerContratoPorId = async (req, res) => {
-    try {
-        const contrato = await contratosService.obtenerContratoPorId(req.params.id);
-        if (!contrato) {
-            return res.status(CODIGOS_HTTP.NO_ENCONTRADO).json({
-                success: false,
-                message: 'Contrato no encontrado.',
-                data: null,
-            });
-        }
-        res.status(CODIGOS_HTTP.OBTENIDO).json({
-            success: true,
-            message: 'Contrato obtenido exitosamente.',
-            data: contrato,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
+// GET /contratos
+const listarContratos = capturarAsync(async (req, res) => {
+  const { data, total, pagina, limite } = await service.listarContratos(req.query);
+  return exito(res, {
+    mensaje: 'Contratos obtenidos correctamente.',
+    data,
+    meta: construirMeta({ total, pagina, limite, devueltos: data.length }),
+  });
+});
 
-const actualizarContrato = async (req, res) => {
-    try {
-        const contratoActualizado = await contratosService.actualizarContrato(req.params.id, req.body);
-        if (!contratoActualizado) {
-            return res.status(CODIGOS_HTTP.NO_ENCONTRADO).json({
-                success: false,
-                message: 'Contrato no encontrado.',
-                data: null,
-            });
-        }
-        res.status(CODIGOS_HTTP.CREADO).json({
-            success: true,
-            message: 'Contrato actualizado exitosamente.',
-            data: contratoActualizado,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
+// GET /contratos/por-vencer — DEBE registrarse ANTES de /:id
+const contratosProximosAVencer = capturarAsync(async (req, res) => {
+  const dias = req.query.dias ?? 30;
+  const contratos = await service.contratosProximosAVencer(dias);
+  return exito(res, {
+    mensaje: 'Contratos proximos a vencer obtenidos correctamente.',
+    data: contratos,
+  });
+});
 
-const eliminarContrato = async (req, res) => {
-    try {
-        const contratoEliminado = await contratosService.eliminarContrato(req.params.id);
-        if (!contratoEliminado) {
-            return res.status(CODIGOS_HTTP.NO_ENCONTRADO).json({
-                success: false,
-                message: 'Contrato no encontrado.',
-                data: null,
-            });
-        }
-        res.status(CODIGOS_HTTP.OBTENIDO).json({
-            success: true,
-            message: 'Contrato eliminado exitosamente.',
-            data: contratoEliminado,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
+// GET /contratos/:id
+const obtenerContrato = capturarAsync(async (req, res) => {
+  const id = _parsearId(req.params.id);
+  const contrato = await service.obtenerPorId(id);
+  return exito(res, {
+    mensaje: 'Contrato obtenido correctamente.',
+    data: contrato,
+  });
+});
+
+// PUT /contratos/:id
+const actualizarContrato = capturarAsync(async (req, res) => {
+  const id = _parsearId(req.params.id);
+  const contrato = await service.actualizarContrato(id, req.body);
+  return exito(res, {
+    mensaje: 'Contrato actualizado correctamente.',
+    data: contrato,
+  });
+});
+
+// POST /contratos/:id/otrosies
+const registrarOtrosi = capturarAsync(async (req, res) => {
+  const id = _parsearId(req.params.id);
+  const otrosi = await service.crearOtrosi(id, req.body);
+  return creado(res, {
+    mensaje: 'Otrosi registrado correctamente.',
+    data: otrosi,
+  });
+});
 
 module.exports = {
-    crearContrato,
-    obtenerContratos,
-    obtenerContratoPorId,
-    actualizarContrato,
-    eliminarContrato
-}
+  registrarContrato,
+  listarContratos,
+  obtenerContrato,
+  actualizarContrato,
+  registrarOtrosi,
+  contratosProximosAVencer,
+};
