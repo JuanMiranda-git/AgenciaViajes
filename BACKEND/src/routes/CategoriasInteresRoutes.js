@@ -1,28 +1,21 @@
 // ==========================================================
 // routes/CategoriasInteresRoutes.js
-// Define los endpoints del recurso "categorias-interes" y los conecta
-// con su respectivo metodo del controller. Este router se monta
-// en config/app.js bajo el prefijo "/api/categorias-interes".
+// HU-64: Categorias de interes para clientes
+// Montado en app.js bajo /api/v1/categorias-interes
 // ==========================================================
 
-const express = require('express');
+const { Router } = require('express');
 const CategoriasInteresController = require('../controllers/CategoriasInteresController');
+const { verificarToken, autorizarPermiso } = require('../middlewares/autenticacion');
 
-const routerCategoriaInteres = express.Router();
+const router = Router();
 
-// POST   /api/categorias-interes      -> crear un registro
-routerCategoriaInteres.post('/', CategoriasInteresController.crearCategoriaInteres);
+router.use(verificarToken);
 
-// GET    /api/categorias-interes      -> listar todos los registros
-routerCategoriaInteres.get('/', CategoriasInteresController.obtenerCategoriasInteres);
+// GET /api/v1/categorias-interes — HU-64
+router.get('/', autorizarPermiso('clientes', 'ver'), CategoriasInteresController.listar);
 
-// GET    /api/categorias-interes/:id  -> obtener un registro por id
-routerCategoriaInteres.get('/:id', CategoriasInteresController.obtenerCategoriaInteresPorId);
+// POST /api/v1/categorias-interes — HU-64
+router.post('/', autorizarPermiso('clientes', 'crear'), CategoriasInteresController.crear);
 
-// PUT    /api/categorias-interes/:id  -> actualizar un registro existente
-routerCategoriaInteres.put('/:id', CategoriasInteresController.actualizarCategoriaInteres);
-
-// DELETE /api/categorias-interes/:id  -> eliminar un registro
-routerCategoriaInteres.delete('/:id', CategoriasInteresController.eliminarCategoriaInteres);
-
-module.exports = routerCategoriaInteres;
+module.exports = router;
