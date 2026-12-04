@@ -1,28 +1,27 @@
 // ==========================================================
 // routes/EncuestasRoutes.js
-// Define los endpoints del recurso "encuestas" y los conecta
-// con su respectivo metodo del controller. Este router se monta
-// en config/app.js bajo el prefijo "/api/encuestas".
+// HU-69, HU-70: Encuestas de satisfaccion
+// Montado en app.js bajo /api/v1/encuestas
+//
+// IMPORTANTE: /pendientes debe ir ANTES de /:id para que
+// Express no trate "pendientes" como parametro dinamico.
 // ==========================================================
 
-const express = require('express');
+const { Router } = require('express');
 const EncuestasController = require('../controllers/EncuestasController');
+const { verificarToken, autorizarPermiso } = require('../middlewares/autenticacion');
 
-const routerEncuesta = express.Router();
+const router = Router();
 
-// POST   /api/encuestas      -> crear un registro
-routerEncuesta.post('/', EncuestasController.crearEncuesta);
+router.use(verificarToken);
 
-// GET    /api/encuestas      -> listar todos los registros
-routerEncuesta.get('/', EncuestasController.obtenerEncuestas);
+// GET /api/v1/encuestas/pendientes — HU-69 (ANTES de /:id)
+router.get('/pendientes', autorizarPermiso('desempeno', 'ver'), EncuestasController.listarPendientes);
 
-// GET    /api/encuestas/:id  -> obtener un registro por id
-routerEncuesta.get('/:id', EncuestasController.obtenerEncuestaPorId);
+// POST /api/v1/encuestas — HU-69
+router.post('/', EncuestasController.crear);
 
-// PUT    /api/encuestas/:id  -> actualizar un registro existente
-routerEncuesta.put('/:id', EncuestasController.actualizarEncuesta);
+// PATCH /api/v1/encuestas/:id/categoria — HU-70
+router.patch('/:id/categoria', autorizarPermiso('desempeno', 'editar'), EncuestasController.categorizar);
 
-// DELETE /api/encuestas/:id  -> eliminar un registro
-routerEncuesta.delete('/:id', EncuestasController.eliminarEncuesta);
-
-module.exports = routerEncuesta;
+module.exports = router;

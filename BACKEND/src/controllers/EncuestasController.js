@@ -1,106 +1,45 @@
 // ==========================================================
 // controllers/EncuestasController.js
-// Capa de controladores: maneja la entrada/salida HTTP de cada
-// endpoint (req/res), delega la logica de negocio al service y
-// se encarga de responder con el formato JSON estandar de la API.
+// HU-69, HU-70: Encuestas de satisfaccion
 // ==========================================================
 
+const { capturarAsync } = require('../middlewares/errorHandler');
 const EncuestasServices = require('../services/EncuestasServices');
-const CODIGOS_HTTP = require('../utils/codigosHttp');
+const AppError = require('../utils/AppError');
+const respuesta = require('../utils/respuesta');
 
-const encuestasService = new EncuestasServices();
+const service = new EncuestasServices();
 
-const crearEncuesta = async (req, res) => {
-    try {
-        const nuevaEncuesta = await encuestasService.crearEncuesta(req.body);
+// POST /api/v1/encuestas — HU-69
+const crear = capturarAsync(async (req, res) => {
+  const encuesta = await service.crear(req.body ?? {});
+  return respuesta.creado(res, { mensaje: 'Encuesta registrada correctamente.', data: encuesta });
+});
 
-        res.status(CODIGOS_HTTP.CREADO).json({
-            success: true,
-            message: 'Encuesta creada exitosamente.',
-            data: nuevaEncuesta,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
+// GET /api/v1/encuestas/pendientes — HU-69
+// DEBE ir ANTES de /:id en el router
+const listarPendientes = capturarAsync(async (req, res) => {
+  const { filas, total, pagina, limite } = await service.listarPendientes(req.query);
+  return respuesta.exito(res, {
+    mensaje: 'Encuestas pendientes obtenidas correctamente.',
+    data: filas,
+    meta: respuesta.construirMeta({ total, pagina, limite, devueltos: filas.length })
+  });
+});
+
+// PATCH /api/v1/encuestas/:id/categoria — HU-70
+const categorizar = capturarAsync(async (req, res) => {
+  const id = _parsearId(req.params.id);
+  const encuesta = await service.categorizar(id, req.body ?? {});
+  return respuesta.exito(res, { mensaje: 'Encuesta categorizada correctamente.', data: encuesta });
+});
+
+function _parsearId(valor) {
+  const id = parseInt(valor, 10);
+  if (!Number.isInteger(id) || id <= 0) {
+    throw AppError.validacion('El parametro "id" debe ser un numero entero positivo.');
+  }
+  return id;
 }
 
-const obtenerEncuestas = async (req, res) => {
-    try {
-        const encuestas = await encuestasService.obtenerEncuestas();
-        res.status(CODIGOS_HTTP.OBTENIDO).json({
-            success: true,
-            message: 'Encuestas obtenidas exitosamente.',
-            data: encuestas,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
-
-const obtenerEncuestaPorId = async (req, res) => {
-    try {
-        const encuesta = await encuestasService.obtenerEncuestaPorId(req.params.id);
-        if (!encuesta) {
-            return res.status(CODIGOS_HTTP.NO_ENCONTRADO).json({
-                success: false,
-                message: 'Encuesta no encontrada.',
-                data: null,
-            });
-        }
-        res.status(CODIGOS_HTTP.OBTENIDO).json({
-            success: true,
-            message: 'Encuesta obtenida exitosamente.',
-            data: encuesta,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
-
-const actualizarEncuesta = async (req, res) => {
-    try {
-        const encuestaActualizada = await encuestasService.actualizarEncuesta(req.params.id, req.body);
-        if (!encuestaActualizada) {
-            return res.status(CODIGOS_HTTP.NO_ENCONTRADO).json({
-                success: false,
-                message: 'Encuesta no encontrada.',
-                data: null,
-            });
-        }
-        res.status(CODIGOS_HTTP.CREADO).json({
-            success: true,
-            message: 'Encuesta actualizada exitosamente.',
-            data: encuestaActualizada,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
-
-const eliminarEncuesta = async (req, res) => {
-    try {
-        const encuestaEliminada = await encuestasService.eliminarEncuesta(req.params.id);
-        if (!encuestaEliminada) {
-            return res.status(CODIGOS_HTTP.NO_ENCONTRADO).json({
-                success: false,
-                message: 'Encuesta no encontrada.',
-                data: null,
-            });
-        }
-        res.status(CODIGOS_HTTP.OBTENIDO).json({
-            success: true,
-            message: 'Encuesta eliminada exitosamente.',
-            data: encuestaEliminada,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
-
-module.exports = {
-    crearEncuesta,
-    obtenerEncuestas,
-    obtenerEncuestaPorId,
-    actualizarEncuesta,
-    eliminarEncuesta
-}
+module.exports = { crear, listarPendientes, categorizar };
