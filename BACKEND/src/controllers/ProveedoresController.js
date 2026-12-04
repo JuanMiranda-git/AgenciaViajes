@@ -1,106 +1,102 @@
 // ==========================================================
 // controllers/ProveedoresController.js
-// Capa de controladores: maneja la entrada/salida HTTP de cada
-// endpoint (req/res), delega la logica de negocio al service y
-// se encarga de responder con el formato JSON estandar de la API.
+// Specs 006 — HU-36, HU-37, HU-38, HU-39, HU-40
 // ==========================================================
 
+const { capturarAsync } = require('../middlewares/errorHandler');
 const ProveedoresServices = require('../services/ProveedoresServices');
-const CODIGOS_HTTP = require('../utils/codigosHttp');
+const AppError = require('../utils/AppError');
+const { exito, creado, construirMeta } = require('../utils/respuesta');
 
-const proveedoresService = new ProveedoresServices();
+const service = new ProveedoresServices();
 
-const crearProveedor = async (req, res) => {
-    try {
-        const nuevoProveedor = await proveedoresService.crearProveedor(req.body);
-
-        res.status(CODIGOS_HTTP.CREADO).json({
-            success: true,
-            message: 'Proveedor creado exitosamente.',
-            data: nuevoProveedor,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
+function _parsearId(valor) {
+  const id = parseInt(valor, 10);
+  if (!Number.isInteger(id) || id <= 0) {
+    throw AppError.validacion('El parametro "id" debe ser un numero entero positivo.');
+  }
+  return id;
 }
 
-const obtenerProveedores = async (req, res) => {
-    try {
-        const proveedores = await proveedoresService.obtenerProveedores();
-        res.status(CODIGOS_HTTP.OBTENIDO).json({
-            success: true,
-            message: 'Proveedores obtenidos exitosamente.',
-            data: proveedores,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
+// POST /proveedores
+const registrarProveedor = capturarAsync(async (req, res) => {
+  const proveedor = await service.crearProveedor(req.body);
+  return creado(res, {
+    mensaje: 'Proveedor registrado correctamente.',
+    data: proveedor,
+  });
+});
 
-const obtenerProveedorPorId = async (req, res) => {
-    try {
-        const proveedor = await proveedoresService.obtenerProveedorPorId(req.params.id);
-        if (!proveedor) {
-            return res.status(CODIGOS_HTTP.NO_ENCONTRADO).json({
-                success: false,
-                message: 'Proveedor no encontrado.',
-                data: null,
-            });
-        }
-        res.status(CODIGOS_HTTP.OBTENIDO).json({
-            success: true,
-            message: 'Proveedor obtenido exitosamente.',
-            data: proveedor,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
+// GET /proveedores
+const listarProveedores = capturarAsync(async (req, res) => {
+  const { data, total, pagina, limite } = await service.listarProveedores(req.query);
+  return exito(res, {
+    mensaje: 'Proveedores obtenidos correctamente.',
+    data,
+    meta: construirMeta({ total, pagina, limite, devueltos: data.length }),
+  });
+});
 
-const actualizarProveedor = async (req, res) => {
-    try {
-        const proveedorActualizado = await proveedoresService.actualizarProveedor(req.params.id, req.body);
-        if (!proveedorActualizado) {
-            return res.status(CODIGOS_HTTP.NO_ENCONTRADO).json({
-                success: false,
-                message: 'Proveedor no encontrado.',
-                data: null,
-            });
-        }
-        res.status(CODIGOS_HTTP.CREADO).json({
-            success: true,
-            message: 'Proveedor actualizado exitosamente.',
-            data: proveedorActualizado,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
+// GET /proveedores/:id
+const obtenerProveedor = capturarAsync(async (req, res) => {
+  const id = _parsearId(req.params.id);
+  const proveedor = await service.obtenerPorId(id);
+  return exito(res, {
+    mensaje: 'Proveedor obtenido correctamente.',
+    data: proveedor,
+  });
+});
 
-const eliminarProveedor = async (req, res) => {
-    try {
-        const proveedorEliminado = await proveedoresService.eliminarProveedor(req.params.id);
-        if (!proveedorEliminado) {
-            return res.status(CODIGOS_HTTP.NO_ENCONTRADO).json({
-                success: false,
-                message: 'Proveedor no encontrado.',
-                data: null,
-            });
-        }
-        res.status(CODIGOS_HTTP.OBTENIDO).json({
-            success: true,
-            message: 'Proveedor eliminado exitosamente.',
-            data: proveedorEliminado,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
+// PUT /proveedores/:id
+const actualizarProveedor = capturarAsync(async (req, res) => {
+  const id = _parsearId(req.params.id);
+  const proveedor = await service.actualizarProveedor(id, req.body);
+  return exito(res, {
+    mensaje: 'Proveedor actualizado correctamente.',
+    data: proveedor,
+  });
+});
+
+// PATCH /proveedores/:id/estado
+const cambiarEstadoProveedor = capturarAsync(async (req, res) => {
+  const id = _parsearId(req.params.id);
+  const { estado } = req.body;
+  if (!estado) {
+    throw AppError.validacion('El campo "estado" es obligatorio.');
+  }
+  const proveedor = await service.cambiarEstado(id, estado);
+  return exito(res, {
+    mensaje: 'Estado del proveedor actualizado correctamente.',
+    data: proveedor,
+  });
+});
+
+// GET /proveedores/:id/servicios
+const listarServiciosProveedor = capturarAsync(async (req, res) => {
+  const id = _parsearId(req.params.id);
+  const servicios = await service.listarServicios(id);
+  return exito(res, {
+    mensaje: 'Servicios del proveedor obtenidos correctamente.',
+    data: servicios,
+  });
+});
+
+// POST /proveedores/:id/servicios
+const registrarServicioProveedor = capturarAsync(async (req, res) => {
+  const id = _parsearId(req.params.id);
+  const servicio = await service.crearServicio(id, req.body);
+  return creado(res, {
+    mensaje: 'Servicio del proveedor registrado correctamente.',
+    data: servicio,
+  });
+});
 
 module.exports = {
-    crearProveedor,
-    obtenerProveedores,
-    obtenerProveedorPorId,
-    actualizarProveedor,
-    eliminarProveedor
-}
+  registrarProveedor,
+  listarProveedores,
+  obtenerProveedor,
+  actualizarProveedor,
+  cambiarEstadoProveedor,
+  listarServiciosProveedor,
+  registrarServicioProveedor,
+};

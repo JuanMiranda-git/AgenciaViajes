@@ -1,106 +1,48 @@
 // ==========================================================
 // controllers/ServiciosProveedorController.js
-// Capa de controladores: maneja la entrada/salida HTTP de cada
-// endpoint (req/res), delega la logica de negocio al service y
-// se encarga de responder con el formato JSON estandar de la API.
+// Specs 006 — HU-40
 // ==========================================================
 
+const { capturarAsync } = require('../middlewares/errorHandler');
 const ServiciosProveedorServices = require('../services/ServiciosProveedorServices');
-const CODIGOS_HTTP = require('../utils/codigosHttp');
+const AppError = require('../utils/AppError');
+const { exito } = require('../utils/respuesta');
 
-const serviciosProveedorService = new ServiciosProveedorServices();
+const service = new ServiciosProveedorServices();
 
-const crearServicioProveedor = async (req, res) => {
-    try {
-        const nuevoServicioProveedor = await serviciosProveedorService.crearServicioProveedor(req.body);
-
-        res.status(CODIGOS_HTTP.CREADO).json({
-            success: true,
-            message: 'ServicioProveedor creado exitosamente.',
-            data: nuevoServicioProveedor,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
+function _parsearId(valor) {
+  const id = parseInt(valor, 10);
+  if (!Number.isInteger(id) || id <= 0) {
+    throw AppError.validacion('El parametro "id" debe ser un numero entero positivo.');
+  }
+  return id;
 }
 
-const obtenerServiciosProveedor = async (req, res) => {
-    try {
-        const serviciosProveedor = await serviciosProveedorService.obtenerServiciosProveedor();
-        res.status(CODIGOS_HTTP.OBTENIDO).json({
-            success: true,
-            message: 'ServiciosProveedor obtenidos exitosamente.',
-            data: serviciosProveedor,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
+// PUT /servicios-proveedor/:id
+const actualizarServicio = capturarAsync(async (req, res) => {
+  const id = _parsearId(req.params.id);
+  const servicio = await service.actualizarServicio(id, req.body);
+  return exito(res, {
+    mensaje: 'Servicio de proveedor actualizado correctamente.',
+    data: servicio,
+  });
+});
 
-const obtenerServicioProveedorPorId = async (req, res) => {
-    try {
-        const servicioProveedor = await serviciosProveedorService.obtenerServicioProveedorPorId(req.params.id);
-        if (!servicioProveedor) {
-            return res.status(CODIGOS_HTTP.NO_ENCONTRADO).json({
-                success: false,
-                message: 'ServicioProveedor no encontrado.',
-                data: null,
-            });
-        }
-        res.status(CODIGOS_HTTP.OBTENIDO).json({
-            success: true,
-            message: 'ServicioProveedor obtenido exitosamente.',
-            data: servicioProveedor,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
-
-const actualizarServicioProveedor = async (req, res) => {
-    try {
-        const servicioProveedorActualizado = await serviciosProveedorService.actualizarServicioProveedor(req.params.id, req.body);
-        if (!servicioProveedorActualizado) {
-            return res.status(CODIGOS_HTTP.NO_ENCONTRADO).json({
-                success: false,
-                message: 'ServicioProveedor no encontrado.',
-                data: null,
-            });
-        }
-        res.status(CODIGOS_HTTP.CREADO).json({
-            success: true,
-            message: 'ServicioProveedor actualizado exitosamente.',
-            data: servicioProveedorActualizado,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
-
-const eliminarServicioProveedor = async (req, res) => {
-    try {
-        const servicioProveedorEliminado = await serviciosProveedorService.eliminarServicioProveedor(req.params.id);
-        if (!servicioProveedorEliminado) {
-            return res.status(CODIGOS_HTTP.NO_ENCONTRADO).json({
-                success: false,
-                message: 'ServicioProveedor no encontrado.',
-                data: null,
-            });
-        }
-        res.status(CODIGOS_HTTP.OBTENIDO).json({
-            success: true,
-            message: 'ServicioProveedor eliminado exitosamente.',
-            data: servicioProveedorEliminado,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
+// PATCH /servicios-proveedor/:id/estado
+const cambiarEstadoServicio = capturarAsync(async (req, res) => {
+  const id = _parsearId(req.params.id);
+  const { estado } = req.body;
+  if (!estado) {
+    throw AppError.validacion('El campo "estado" es obligatorio.');
+  }
+  const servicio = await service.cambiarEstado(id, estado);
+  return exito(res, {
+    mensaje: 'Estado del servicio actualizado correctamente.',
+    data: servicio,
+  });
+});
 
 module.exports = {
-    crearServicioProveedor,
-    obtenerServiciosProveedor,
-    obtenerServicioProveedorPorId,
-    actualizarServicioProveedor,
-    eliminarServicioProveedor
-}
+  actualizarServicio,
+  cambiarEstadoServicio,
+};
