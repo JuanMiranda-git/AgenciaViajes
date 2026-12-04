@@ -1,28 +1,24 @@
-// ==========================================================
-// routes/UsuariosRoutes.js
-// Define los endpoints del recurso "usuarios" y los conecta
-// con su respectivo metodo del controller. Este router se monta
-// en config/app.js bajo el prefijo "/api/usuarios".
-// ==========================================================
-
-const express = require('express');
+const { Router } = require('express');
 const UsuariosController = require('../controllers/UsuariosController');
+const { verificarToken, autorizarPermiso } = require('../middlewares/autenticacion');
 
-const routerUsuario = express.Router();
+const router = Router();
 
-// POST   /api/usuarios      -> crear un usuario
-routerUsuario.post('/', UsuariosController.crearUsuario);
+router.use(verificarToken);
 
-// GET    /api/usuarios      -> listar todos los usuarios
-routerUsuario.get('/', UsuariosController.obtenerUsuarios);
+// POST   /api/v1/usuarios                        — HU-09: crear usuario
+router.post('/', autorizarPermiso('usuarios', 'crear'), UsuariosController.crear);
 
-// GET    /api/usuarios/:id  -> obtener una persona por id
-routerUsuario.get('/:id', UsuariosController.obtenerUsuarioPorId);
+// GET    /api/v1/usuarios?page&limit&q&estado&rol — HU-10 / HU-11
+router.get('/', autorizarPermiso('usuarios', 'ver'), UsuariosController.listar);
 
-// PUT    /api/usuarios/:id  -> actualizar una persona existente
-routerUsuario.put('/:id', UsuariosController.actualizarUsuario);
+// GET    /api/v1/usuarios/:id                     — HU-13: detalle
+router.get('/:id', autorizarPermiso('usuarios', 'ver'), UsuariosController.detalle);
 
-// DELETE /api/usuarios/:id  -> eliminar una persona
-routerUsuario.delete('/:id', UsuariosController.eliminarUsuario);
+// PUT    /api/v1/usuarios/:id                     — HU-12: editar
+router.put('/:id', autorizarPermiso('usuarios', 'editar'), UsuariosController.actualizar);
 
-module.exports = routerUsuario;
+// PATCH  /api/v1/usuarios/:id/estado              — HU-14: cambiar estado
+router.patch('/:id/estado', autorizarPermiso('usuarios', 'cambiar_estado'), UsuariosController.cambiarEstado);
+
+module.exports = router;
