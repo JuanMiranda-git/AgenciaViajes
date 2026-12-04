@@ -1,188 +1,111 @@
-const Encuestas = require('../models/Encuestas');
+// ==========================================================
+// services/EncuestasServices.js
+// HU-69, HU-70: Encuestas de satisfaccion
+// ==========================================================
+
 const Database = require('../config/database');
+const AppError = require('../utils/AppError');
+const { LIMITES } = require('../utils/constants');
 
 class EncuestasServices {
-    constructor() {
-        this.encuestas = [];
-        this.database = new Database();
+  constructor() {
+    this.database = new Database();
+  }
+
+  // ---- Crear encuesta (cliente envia survey) ----
+
+  async crear(data) {
+    const { id_reserva, id_cliente, calificacion, comentario } = data;
+
+    if (!id_reserva) {
+      throw AppError.validacion('El id_reserva es obligatorio.');
+    }
+    if (!id_cliente) {
+      throw AppError.validacion('El id_cliente es obligatorio.');
+    }
+    const cal = parseInt(calificacion, 10);
+    if (!Number.isInteger(cal) || cal < 1 || cal > 5) {
+      throw AppError.validacion('La calificacion debe ser un numero entero entre 1 y 5.');
     }
 
-    /**
-     * Crea un nuevo registro en la tabla 'encuestas'.
-     */
-    async crearEncuesta(data) {
-        try {
-            const nuevaEncuesta = new Encuestas(
-                data.id ?? null,
-                data.idReserva,
-                data.idCliente ?? null,
-                data.anonima ?? 0,
-                data.calificacionGeneral,
-                data.calificacionTransporte ?? null,
-                data.calificacionAlojamiento ?? null,
-                data.calificacionItinerario ?? null,
-                data.comentario ?? null,
-                data.categoria ?? null,
-                data.fecha ?? new Date(),
-                data.createdAt ?? null,
-                data.updatedAt ?? null
-            );
-
-            const result = await this.database.ejecutarConsulta(
-                'INSERT INTO encuestas (id_reserva, id_cliente, anonima, calificacion_general, calificacion_transporte, calificacion_alojamiento, calificacion_itinerario, comentario, categoria, fecha) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-                [
-                    nuevaEncuesta.getIdReserva(),
-                    nuevaEncuesta.getIdCliente(),
-                    nuevaEncuesta.getAnonima(),
-                    nuevaEncuesta.getCalificacionGeneral(),
-                    nuevaEncuesta.getCalificacionTransporte(),
-                    nuevaEncuesta.getCalificacionAlojamiento(),
-                    nuevaEncuesta.getCalificacionItinerario(),
-                    nuevaEncuesta.getComentario(),
-                    nuevaEncuesta.getCategoria(),
-                    nuevaEncuesta.getFecha()
-                ]
-            );
-
-            return {
-                success: true,
-                message: 'Encuesta creada correctamente',
-                id: result.insertId
-            };
-        } catch (error) {
-            console.error('Error al crear Encuesta:', error);
-            throw error;
-        }
+    // Verificar que la reserva existe
+    const reservaRows = await this.database.ejecutarConsulta(
+      'SELECT id_reserva FROM reservas WHERE id_reserva = ?',
+      [id_reserva]
+    );
+    if (!reservaRows || reservaRows.length === 0) {
+      throw AppError.noEncontrado(`No se encontro la reserva con id ${id_reserva}.`);
     }
 
-    /**
-     * Obtiene todos los registros de la tabla 'encuestas' como un array de objetos JSON.
-     */
-    async obtenerEncuestas() {
-        try {
-            const rows = await this.database.ejecutarConsulta('SELECT * FROM encuestas');
-            return rows.map(row => new Encuestas(
-                row.id_encuesta,
-                row.id_reserva,
-                row.id_cliente,
-                row.anonima,
-                row.calificacion_general,
-                row.calificacion_transporte,
-                row.calificacion_alojamiento,
-                row.calificacion_itinerario,
-                row.comentario,
-                row.categoria,
-                row.fecha,
-                row.created_at,
-                row.updated_at
-            ).toJSON());
-        } catch (error) {
-            console.error('Error al obtener Encuestas:', error);
-            throw error;
-        }
+    const result = await this.database.ejecutarConsulta(
+      `INSERT INTO encuestas (id_reserva, id_cliente, calificacion, comentario, fecha_envio)
+       VALUES (?, ?, ?, ?, NOW())`,
+      [id_reserva, id_cliente, cal, comentario ?? null]
+    );
+
+    return this._obtenerPorId(result.insertId);
+  }
+
+  // ---- Encuestas pendientes (sin categoria) ----
+
+  async listarPendientes(query) {
+    const pagina = Math.max(1, parseInt(query.pagina ?? query.page, 10) || LIMITES.PAGINA_DEFECTO);
+    const limite = Math.min(
+      parseInt(query.limite ?? query.limit, 10) || LIMITES.LIMITE_DEFECTO,
+      LIMITES.LIMITE_MAXIMO
+    );
+    const offset = (pagina - 1) * limite;
+
+    const [countRow] = await this.database.ejecutarConsulta(
+      'SELECT COUNT(*) AS total FROM encuestas WHERE categoria IS NULL'
+    );
+    const total = countRow.total;
+
+    const filas = await this.database.ejecutarConsulta(
+      `SELECT e.id_encuesta, e.id_reserva, e.id_cliente, e.calificacion, e.comentario,
+              e.fecha_envio, e.fecha_respuesta,
+              c.nombre_completo AS cliente
+       FROM encuestas e
+       LEFT JOIN clientes c ON c.id_cliente = e.id_cliente
+       WHERE e.categoria IS NULL
+       ORDER BY e.fecha_envio ASC
+       LIMIT ? OFFSET ?`,
+      [limite, offset]
+    );
+
+    return { filas, total, pagina, limite };
+  }
+
+  // ---- Categorizar encuesta ----
+
+  async categorizar(id, data) {
+    const encuesta = await this._obtenerPorId(id);
+
+    const categoriasValidas = ['excelente', 'bueno', 'regular', 'malo'];
+    if (!data.categoria || !categoriasValidas.includes(data.categoria)) {
+      throw AppError.validacion(`La categoria debe ser una de: ${categoriasValidas.join(', ')}.`);
     }
 
-    /**
-     * Obtiene un registro de la tabla 'encuestas' por su id.
-     */
-    async obtenerEncuestaPorId(id) {
-        try {
-            const rows = await this.database.ejecutarConsulta(
-                'SELECT * FROM encuestas WHERE id_encuesta = ?',
-                [id]
-            );
+    await this.database.ejecutarConsulta(
+      `UPDATE encuestas SET categoria = ?, fecha_respuesta = NOW() WHERE id_encuesta = ?`,
+      [data.categoria, id]
+    );
 
-            if (!rows || rows.length === 0) {
-                return null;
-            }
+    return this._obtenerPorId(id);
+  }
 
-            const row = rows[0];
-            return new Encuestas(
-                row.id_encuesta,
-                row.id_reserva,
-                row.id_cliente,
-                row.anonima,
-                row.calificacion_general,
-                row.calificacion_transporte,
-                row.calificacion_alojamiento,
-                row.calificacion_itinerario,
-                row.comentario,
-                row.categoria,
-                row.fecha,
-                row.created_at,
-                row.updated_at
-            ).toJSON();
-        } catch (error) {
-            console.error('Error al obtener Encuesta por id:', error);
-            throw error;
-        }
+  // ---- Privado ----
+
+  async _obtenerPorId(id) {
+    const rows = await this.database.ejecutarConsulta(
+      'SELECT * FROM encuestas WHERE id_encuesta = ?',
+      [id]
+    );
+    if (!rows || rows.length === 0) {
+      throw AppError.noEncontrado(`No se encontro la encuesta con id ${id}.`);
     }
-
-    /**
-     * Actualiza un registro de la tabla 'encuestas' y retorna el objeto actualizado como JSON.
-     */
-    async actualizarEncuesta(id, data) {
-        try {
-            const registroActualizado = new Encuestas(
-                id,
-                data.idReserva,
-                data.idCliente ?? null,
-                data.anonima ?? 0,
-                data.calificacionGeneral,
-                data.calificacionTransporte ?? null,
-                data.calificacionAlojamiento ?? null,
-                data.calificacionItinerario ?? null,
-                data.comentario ?? null,
-                data.categoria ?? null,
-                data.fecha ?? new Date(),
-                data.createdAt ?? null,
-                data.updatedAt ?? null
-            );
-
-            const result = await this.database.ejecutarConsulta(
-                'UPDATE encuestas SET id_reserva = ?, id_cliente = ?, anonima = ?, calificacion_general = ?, calificacion_transporte = ?, calificacion_alojamiento = ?, calificacion_itinerario = ?, comentario = ?, categoria = ?, fecha = ? WHERE id_encuesta = ?',
-                [
-                    registroActualizado.getIdReserva(),
-                    registroActualizado.getIdCliente(),
-                    registroActualizado.getAnonima(),
-                    registroActualizado.getCalificacionGeneral(),
-                    registroActualizado.getCalificacionTransporte(),
-                    registroActualizado.getCalificacionAlojamiento(),
-                    registroActualizado.getCalificacionItinerario(),
-                    registroActualizado.getComentario(),
-                    registroActualizado.getCategoria(),
-                    registroActualizado.getFecha(),
-                    id
-                ]
-            );
-
-            if (result.affectedRows === 0) {
-                return null;
-            }
-
-            return registroActualizado.toJSON();
-        } catch (error) {
-            console.error('Error al actualizar Encuesta:', error);
-            throw error;
-        }
-    }
-
-    /**
-     * Elimina un registro de la tabla 'encuestas' y retorna true si la eliminación fue exitosa.
-     */
-    async eliminarEncuesta(id) {
-        try {
-            const result = await this.database.ejecutarConsulta(
-                'DELETE FROM encuestas WHERE id_encuesta = ?',
-                [id]
-            );
-
-            return result.affectedRows > 0;
-        } catch (error) {
-            console.error('Error al eliminar Encuesta:', error);
-            throw error;
-        }
-    }
+    return rows[0];
+  }
 }
 
 module.exports = EncuestasServices;
