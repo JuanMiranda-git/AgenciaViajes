@@ -1,106 +1,127 @@
-// ==========================================================
-// controllers/ReservasController.js
-// Capa de controladores: maneja la entrada/salida HTTP de cada
-// endpoint (req/res), delega la logica de negocio al service y
-// se encarga de responder con el formato JSON estandar de la API.
-// ==========================================================
+/**
+ * controllers/ReservasController.js
+ * Capa de controladores de Reservas — Spec 009
+ * HU-50 a HU-54
+ */
 
+const { capturarAsync } = require('../middlewares/errorHandler');
 const ReservasServices = require('../services/ReservasServices');
-const CODIGOS_HTTP = require('../utils/codigosHttp');
+const AppError = require('../utils/AppError');
+const respuesta = require('../utils/respuesta');
 
-const reservasService = new ReservasServices();
+const service = new ReservasServices();
 
-const crearReserva = async (req, res) => {
-    try {
-        const nuevaReserva = await reservasService.crearReserva(req.body);
-
-        res.status(CODIGOS_HTTP.CREADO).json({
-            success: true,
-            message: 'Reserva creada exitosamente.',
-            data: nuevaReserva,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
+function _parsearId(valor, campo = 'id') {
+  const id = parseInt(valor, 10);
+  if (!Number.isInteger(id) || id <= 0) {
+    throw AppError.validacion(`El parametro "${campo}" debe ser un numero entero positivo.`);
+  }
+  return id;
 }
 
-const obtenerReservas = async (req, res) => {
-    try {
-        const reservas = await reservasService.obtenerReservas();
-        res.status(CODIGOS_HTTP.OBTENIDO).json({
-            success: true,
-            message: 'Reservas obtenidas exitosamente.',
-            data: reservas,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
+/**
+ * POST /api/v1/reservas — HU-50: crear reserva
+ */
+const crear = capturarAsync(async (req, res) => {
+  const reserva = await service.crear(req.body ?? {}, req.usuario);
+  return respuesta.creado(res, { mensaje: 'Reserva creada correctamente.', data: reserva });
+});
 
-const obtenerReservaPorId = async (req, res) => {
-    try {
-        const reserva = await reservasService.obtenerReservaPorId(req.params.id);
-        if (!reserva) {
-            return res.status(CODIGOS_HTTP.NO_ENCONTRADO).json({
-                success: false,
-                message: 'Reserva no encontrada.',
-                data: null,
-            });
-        }
-        res.status(CODIGOS_HTTP.OBTENIDO).json({
-            success: true,
-            message: 'Reserva obtenida exitosamente.',
-            data: reserva,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
+/**
+ * GET /api/v1/reservas — HU-51: panel de reservas
+ */
+const listar = capturarAsync(async (req, res) => {
+  const { filas, total, pagina, limite } = await service.listar(req.query);
+  return respuesta.exito(res, {
+    mensaje: 'Lista de reservas obtenida correctamente.',
+    data: filas,
+    meta: respuesta.construirMeta({ total, pagina, limite, devueltos: filas.length })
+  });
+});
 
-const actualizarReserva = async (req, res) => {
-    try {
-        const reservaActualizada = await reservasService.actualizarReserva(req.params.id, req.body);
-        if (!reservaActualizada) {
-            return res.status(CODIGOS_HTTP.NO_ENCONTRADO).json({
-                success: false,
-                message: 'Reserva no encontrada.',
-                data: null,
-            });
-        }
-        res.status(CODIGOS_HTTP.CREADO).json({
-            success: true,
-            message: 'Reserva actualizada exitosamente.',
-            data: reservaActualizada,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
+/**
+ * GET /api/v1/reservas/:id — HU-51: detalle reserva
+ */
+const obtener = capturarAsync(async (req, res) => {
+  const id = _parsearId(req.params.id);
+  const reserva = await service.obtenerPorId(id);
+  return respuesta.exito(res, { mensaje: 'Reserva obtenida correctamente.', data: reserva });
+});
 
-const eliminarReserva = async (req, res) => {
-    try {
-        const reservaEliminada = await reservasService.eliminarReserva(req.params.id);
-        if (!reservaEliminada) {
-            return res.status(CODIGOS_HTTP.NO_ENCONTRADO).json({
-                success: false,
-                message: 'Reserva no encontrada.',
-                data: null,
-            });
-        }
-        res.status(CODIGOS_HTTP.OBTENIDO).json({
-            success: true,
-            message: 'Reserva eliminada exitosamente.',
-            data: reservaEliminada,
-        });
-    } catch (error) {
-        res.status(CODIGOS_HTTP.ERROR_INTERNO).json({ message: error.message });
-    }
-}
+/**
+ * PATCH /api/v1/reservas/:id/confirmacion — HU-52: confirmar reserva
+ */
+const confirmar = capturarAsync(async (req, res) => {
+  const id = _parsearId(req.params.id);
+  const reserva = await service.confirmar(id, req.usuario);
+  return respuesta.exito(res, { mensaje: 'Reserva confirmada correctamente.', data: reserva });
+});
+
+/**
+ * PUT /api/v1/reservas/:id — HU-52: modificar reserva
+ */
+const actualizar = capturarAsync(async (req, res) => {
+  const id = _parsearId(req.params.id);
+  const reserva = await service.actualizar(id, req.body ?? {});
+  return respuesta.exito(res, { mensaje: 'Reserva actualizada correctamente.', data: reserva });
+});
+
+/**
+ * PATCH /api/v1/reservas/:id/cancelacion — HU-52/54: cancelar reserva
+ */
+const cancelar = capturarAsync(async (req, res) => {
+  const id = _parsearId(req.params.id);
+  const reserva = await service.cancelar(id, req.body ?? {}, req.usuario);
+  return respuesta.exito(res, { mensaje: 'Reserva cancelada correctamente.', data: reserva });
+});
+
+/**
+ * GET /api/v1/clientes/me/reservas — HU-53: mis reservas (cliente autenticado)
+ * Este metodo se usa desde ClientesRoutes.js (spec CRM).
+ */
+const misReservas = capturarAsync(async (req, res) => {
+  const { filas, total, pagina, limite } = await service.misReservas(req.usuario, req.query);
+  return respuesta.exito(res, {
+    mensaje: 'Mis reservas obtenidas correctamente.',
+    data: filas,
+    meta: respuesta.construirMeta({ total, pagina, limite, devueltos: filas.length })
+  });
+});
+
+/**
+ * GET /api/v1/reservas/:id/informe.pdf — HU-53: generar informe de viaje (stub)
+ */
+const informePdf = capturarAsync(async (req, res) => {
+  const id = _parsearId(req.params.id);
+  // Verificar que la reserva exista
+  await service.obtenerPorId(id);
+  return respuesta.exito(res, {
+    mensaje: 'La generacion del informe de viaje aun no esta implementada.',
+    data: { implementado: false, id_reserva: id }
+  });
+});
+
+/**
+ * POST /api/v1/reservas/:id/voucher/envio — HU-51: reenviar voucher (stub)
+ */
+const enviarVoucher = capturarAsync(async (req, res) => {
+  const id = _parsearId(req.params.id);
+  // Verificar que la reserva exista
+  await service.obtenerPorId(id);
+  return respuesta.exito(res, {
+    mensaje: 'El envio del voucher aun no esta implementado.',
+    data: { implementado: false, id_reserva: id }
+  });
+});
 
 module.exports = {
-    crearReserva,
-    obtenerReservas,
-    obtenerReservaPorId,
-    actualizarReserva,
-    eliminarReserva
-}
+  crear,
+  listar,
+  obtener,
+  confirmar,
+  actualizar,
+  cancelar,
+  misReservas,
+  informePdf,
+  enviarVoucher
+};
