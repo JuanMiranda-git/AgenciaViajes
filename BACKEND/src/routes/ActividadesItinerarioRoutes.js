@@ -1,28 +1,22 @@
-// ==========================================================
-// routes/ActividadesItinerarioRoutes.js
-// Define los endpoints del recurso "actividades-itinerario" y los conecta
-// con su respectivo metodo del controller. Este router se monta
-// en config/app.js bajo el prefijo "/api/actividades-itinerario".
-// ==========================================================
+/**
+ * routes/ActividadesItinerarioRoutes.js
+ * Endpoints de Actividades de Itinerario — Spec 005
+ * Montado en /api/v1/actividades-itinerario
+ * HU-35: actualizar y eliminar actividades
+ */
 
-const express = require('express');
-const ActividadesItinerarioController = require('../controllers/ActividadesItinerarioController');
+const { Router } = require('express');
+const Controller = require('../controllers/ActividadesItinerarioController');
+const { verificarToken, autorizarPermiso } = require('../middlewares/autenticacion');
 
-const routerActividadItinerario = express.Router();
+const router = Router();
 
-// POST   /api/actividades-itinerario      -> crear un registro
-routerActividadItinerario.post('/', ActividadesItinerarioController.crearActividadItinerario);
+router.use(verificarToken);
 
-// GET    /api/actividades-itinerario      -> listar todos los registros
-routerActividadItinerario.get('/', ActividadesItinerarioController.obtenerActividadesItinerario);
+// PUT    /api/v1/actividades-itinerario/:id — HU-35: actualizar actividad
+router.put('/:id', autorizarPermiso('/itinerarios', 'editar'), Controller.actualizar);
 
-// GET    /api/actividades-itinerario/:id  -> obtener un registro por id
-routerActividadItinerario.get('/:id', ActividadesItinerarioController.obtenerActividadItinerarioPorId);
+// DELETE /api/v1/actividades-itinerario/:id — HU-35: eliminar actividad
+router.delete('/:id', autorizarPermiso('/itinerarios', 'editar'), Controller.eliminar);
 
-// PUT    /api/actividades-itinerario/:id  -> actualizar un registro existente
-routerActividadItinerario.put('/:id', ActividadesItinerarioController.actualizarActividadItinerario);
-
-// DELETE /api/actividades-itinerario/:id  -> eliminar un registro
-routerActividadItinerario.delete('/:id', ActividadesItinerarioController.eliminarActividadItinerario);
-
-module.exports = routerActividadItinerario;
+module.exports = router;
