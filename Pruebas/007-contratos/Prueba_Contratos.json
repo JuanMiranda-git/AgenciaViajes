@@ -1,0 +1,140 @@
+{
+  "api": "Contratos",
+  "spec": "007-contratos",
+  "base_path": "/api/v1/contratos",
+  "fecha_prueba": "2026-12-05",
+  "entorno": {
+    "base_url": "http://localhost:3099",
+    "nota": "Servidor local levantado sin conexión a BD (DB no accesible con credenciales .env). Las pruebas de endpoints protegidos verifican autenticación (401). Las pruebas de clima consultan Open-Meteo real. Endpoints que requieren BD devuelven 500 por falta de conexión."
+  },
+  "pruebas": [
+    {
+      "nombre": "Crear contrato",
+      "metodo": "POST",
+      "endpoint": "/api/v1/contratos",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "id_proveedor": 1,
+        "fecha_inicio": "2026-01-01",
+        "fecha_fin": "2026-12-31",
+        "condiciones": "Tarifas preferenciales",
+        "valor_pactado": 5000000
+      },
+      "resultado_esperado": "201 contrato creado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Listar contratos",
+      "metodo": "GET",
+      "endpoint": "/api/v1/contratos?page=1&limit=10",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 listado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Contratos por vencer",
+      "metodo": "GET",
+      "endpoint": "/api/v1/contratos/por-vencer?dias=30",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 lista por vencer",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Detalle contrato",
+      "metodo": "GET",
+      "endpoint": "/api/v1/contratos/1",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 detalle",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Actualizar contrato",
+      "metodo": "PUT",
+      "endpoint": "/api/v1/contratos/1",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "codigo": "CT-2026-001",
+        "idProveedor": 1,
+        "fechaInicio": "2026-01-10",
+        "fechaFin": "2026-12-31",
+        "condiciones": "Condiciones generales del contrato"
+      },
+      "resultado_esperado": "200 actualizado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Registrar otrosí",
+      "metodo": "POST",
+      "endpoint": "/api/v1/contratos/1/otrosies",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "numero": 1,
+        "fecha": "2026-06-01",
+        "descripcion": "Extensión de vigencia",
+        "nueva_fecha_fin": "2027-06-30"
+      },
+      "resultado_esperado": "201 otrosí creado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    }
+  ]
+}

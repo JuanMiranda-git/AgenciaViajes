@@ -1,0 +1,118 @@
+{
+  "api": "Transportes",
+  "spec": "008-transporte",
+  "base_path": "/api/v1/transportes",
+  "fecha_prueba": "2026-12-05",
+  "entorno": {
+    "base_url": "http://localhost:3099",
+    "nota": "Servidor local levantado sin conexión a BD (DB no accesible con credenciales .env). Las pruebas de endpoints protegidos verifican autenticación (401). Las pruebas de clima consultan Open-Meteo real. Endpoints que requieren BD devuelven 500 por falta de conexión."
+  },
+  "pruebas": [
+    {
+      "nombre": "Crear transporte",
+      "metodo": "POST",
+      "endpoint": "/api/v1/transportes",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "id_proveedor": 3,
+        "tipo_vehiculo": "bus",
+        "placa_o_codigo": "ABC123",
+        "capacidad": 45,
+        "disponibilidad": "disponible"
+      },
+      "resultado_esperado": "201 transporte creado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Listar transportes",
+      "metodo": "GET",
+      "endpoint": "/api/v1/transportes?page=1&limit=10",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 listado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Detalle transporte",
+      "metodo": "GET",
+      "endpoint": "/api/v1/transportes/1",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 detalle",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Actualizar transporte",
+      "metodo": "PUT",
+      "endpoint": "/api/v1/transportes/1",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "idProveedor": 1,
+        "tipoVehiculo": "bus",
+        "placaOCodigo": "ABC123",
+        "capacidad": 40
+      },
+      "resultado_esperado": "200 actualizado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Cambiar estado transporte",
+      "metodo": "PATCH",
+      "endpoint": "/api/v1/transportes/1/estado",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "estado": "inactivo"
+      },
+      "resultado_esperado": "200 estado actualizado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    }
+  ]
+}

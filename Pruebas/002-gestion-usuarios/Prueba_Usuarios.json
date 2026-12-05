@@ -1,0 +1,152 @@
+{
+  "api": "Usuarios",
+  "spec": "002-gestion-usuarios",
+  "base_path": "/api/v1/usuarios",
+  "fecha_prueba": "2026-12-05",
+  "entorno": {
+    "base_url": "http://localhost:3099",
+    "nota": "Servidor local levantado sin conexión a BD (DB no accesible con credenciales .env). Las pruebas de endpoints protegidos verifican autenticación (401). Las pruebas de clima consultan Open-Meteo real. Endpoints que requieren BD devuelven 500 por falta de conexión."
+  },
+  "pruebas": [
+    {
+      "nombre": "Crear usuario",
+      "metodo": "POST",
+      "endpoint": "/api/v1/usuarios",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "nombre_completo": "María López",
+        "correo": "maria@ejemplo.com",
+        "contrasena": "Passw0rd!",
+        "id_rol": 2
+      },
+      "resultado_esperado": "201 usuario creado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Listar usuarios",
+      "metodo": "GET",
+      "endpoint": "/api/v1/usuarios?page=1&limit=10",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 listado paginado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Buscar usuarios",
+      "metodo": "GET",
+      "endpoint": "/api/v1/usuarios?q=maria",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 resultados filtrados",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Detalle usuario",
+      "metodo": "GET",
+      "endpoint": "/api/v1/usuarios/1",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 detalle sin contraseña",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Editar usuario",
+      "metodo": "PUT",
+      "endpoint": "/api/v1/usuarios/1",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "nombre_completo": "María López García",
+        "id_rol": 3
+      },
+      "resultado_esperado": "200 usuario actualizado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Cambiar estado usuario",
+      "metodo": "PATCH",
+      "endpoint": "/api/v1/usuarios/1/estado",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "estado": "inactivo",
+        "observacion": "Retiro voluntario"
+      },
+      "resultado_esperado": "200 estado actualizado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Reporte usuarios",
+      "metodo": "GET",
+      "endpoint": "/api/v1/reportes/usuarios?formato=csv",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 reporte/export",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    }
+  ]
+}

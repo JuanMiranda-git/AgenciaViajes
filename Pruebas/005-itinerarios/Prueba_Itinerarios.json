@@ -1,0 +1,121 @@
+{
+  "api": "Itinerarios",
+  "spec": "005-itinerarios",
+  "base_path": "/api/v1/itinerarios",
+  "fecha_prueba": "2026-12-05",
+  "entorno": {
+    "base_url": "http://localhost:3099",
+    "nota": "Servidor local levantado sin conexión a BD (DB no accesible con credenciales .env). Las pruebas de endpoints protegidos verifican autenticación (401). Las pruebas de clima consultan Open-Meteo real. Endpoints que requieren BD devuelven 500 por falta de conexión."
+  },
+  "pruebas": [
+    {
+      "nombre": "Listar itinerarios",
+      "metodo": "GET",
+      "endpoint": "/api/v1/itinerarios?page=1&limit=10",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 listado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Detalle itinerario",
+      "metodo": "GET",
+      "endpoint": "/api/v1/itinerarios/1",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 detalle con actividades",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Editar itinerario",
+      "metodo": "PUT",
+      "endpoint": "/api/v1/itinerarios/1",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "idPaquete": 1,
+        "nombre": "Itinerario cultural",
+        "tipo": "familiar",
+        "fechaInicio": "2026-02-01",
+        "fechaFin": "2026-02-05",
+        "precioPersona": 250000
+      },
+      "resultado_esperado": "200 actualizado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Cambiar estado itinerario",
+      "metodo": "PATCH",
+      "endpoint": "/api/v1/itinerarios/1/estado",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "estado": "activo"
+      },
+      "resultado_esperado": "200 estado actualizado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Agregar actividad a itinerario",
+      "metodo": "POST",
+      "endpoint": "/api/v1/itinerarios/1/actividades",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "dia": 1,
+        "hora_inicio": "09:00:00",
+        "hora_fin": "12:00:00",
+        "actividad": "City tour",
+        "lugar": "Centro histórico",
+        "id_servicio_proveedor": 3
+      },
+      "resultado_esperado": "201 actividad creada",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "api": "Informes de desempeño (CRUD legado)",
+  "spec": "013-desempeno",
+  "base_path": "/api/v1/informes-desempeno",
+  "fecha_prueba": "2026-12-05",
+  "entorno": {
+    "base_url": "http://localhost:3099",
+    "nota": "Servidor local levantado sin conexión a BD (DB no accesible con credenciales .env). Las pruebas de endpoints protegidos verifican autenticación (401). Las pruebas de clima consultan Open-Meteo real. Endpoints que requieren BD devuelven 500 por falta de conexión."
+  },
+  "pruebas": [
+    {
+      "nombre": "Crear informe desempeño (legado)",
+      "metodo": "POST",
+      "endpoint": "/api/v1/informes-desempeno",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "titulo": "Informe de desempeño mensual",
+        "periodoInicio": "2026-01-01",
+        "periodoFin": "2026-01-31",
+        "metricas": {
+          "reservas": 10,
+          "ocupacion": 75,
+          "ingresos": 5000000
+        }
+      },
+      "resultado_esperado": "201 creado",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "message": "Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+      },
+      "estado": "OBSERVED_500"
+    },
+    {
+      "nombre": "Listar informes desempeño",
+      "metodo": "GET",
+      "endpoint": "/api/v1/informes-desempeno",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 lista",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "message": "Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+      },
+      "estado": "OBSERVED_500"
+    },
+    {
+      "nombre": "Obtener informe por id",
+      "metodo": "GET",
+      "endpoint": "/api/v1/informes-desempeno/1",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 registro",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "message": "Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+      },
+      "estado": "OBSERVED_500"
+    },
+    {
+      "nombre": "Actualizar informe",
+      "metodo": "PUT",
+      "endpoint": "/api/v1/informes-desempeno/1",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "titulo": "Informe de desempeño mensual",
+        "periodoInicio": "2026-01-01",
+        "periodoFin": "2026-01-31",
+        "metricas": {
+          "reservas": 10,
+          "ocupacion": 75,
+          "ingresos": 5000000
+        }
+      },
+      "resultado_esperado": "200 actualizado",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "message": "Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+      },
+      "estado": "OBSERVED_500"
+    },
+    {
+      "nombre": "Eliminar informe",
+      "metodo": "DELETE",
+      "endpoint": "/api/v1/informes-desempeno/1",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200/204 eliminado",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "message": "Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+      },
+      "estado": "OBSERVED_500"
+    }
+  ]
+}

@@ -34,26 +34,41 @@ v1.use('/catalogo', require('../routes/CatalogoRoutes'));
 
 // Recursos de negocio
 v1.use('/paquetes', require('../routes/PaquetesTuristicosRoutes'));
+v1.use('/servicios-paquete', require('../routes/ServiciosPaqueteRoutes'));
 v1.use('/itinerarios', require('../routes/ItinerariosRoutes'));
 v1.use('/actividades-itinerario', require('../routes/ActividadesItinerarioRoutes'));
 v1.use('/proveedores', require('../routes/ProveedoresRoutes'));
 v1.use('/servicios-proveedor', require('../routes/ServiciosProveedorRoutes'));
 v1.use('/contratos', require('../routes/ContratosRoutes'));
+v1.use('/otrosies', require('../routes/OtrosiesRoutes'));
+v1.use('/alertas-contrato', require('../routes/AlertasContratoRoutes'));
 v1.use('/transportes', require('../routes/TransportesRoutes'));
+v1.use('/programaciones-transporte', require('../routes/ProgramacionesTransporteRoutes'));
 v1.use('/reservas', require('../routes/ReservasRoutes'));
+v1.use('/pasajeros', require('../routes/PasajerosRoutes'));
+v1.use('/pagos', require('../routes/PagosRoutes'));
 v1.use('/ventas', require('../routes/VentasRoutes'));
 v1.use('/clientes', require('../routes/ClientesRoutes'));
+v1.use('/cliente-categorias', require('../routes/ClienteCategoriasRoutes'));
+v1.use('/interacciones', require('../routes/InteraccionesRoutes'));
 v1.use('/pqr', require('../routes/PQRRoutes'));
 v1.use('/categorias-interes', require('../routes/CategoriasInteresRoutes'));
 v1.use('/notificaciones', require('../routes/NotificacionesRoutes'));
+v1.use('/plantillas-notificacion', require('../routes/PlantillasNotificacionRoutes'));
+v1.use('/configuracion-notificaciones', require('../routes/ConfiguracionNotificacionesRoutes'));
 v1.use('/envios-notificacion', require('../routes/EnviosNotificacionRoutes'));
+v1.use('/informes-envio', require('../routes/InformesEnvioRoutes'));
 v1.use('/desempeno', require('../routes/DesempenoRoutes'));
+v1.use('/informes-desempeno', require('../routes/InformesDesempenoRoutes'));
 v1.use('/encuestas', require('../routes/EncuestasRoutes'));
 v1.use('/indicadores', require('../routes/IndicadoresRoutes'));
 v1.use('/modulos', require('../routes/ModulosRoutes'));
+v1.use('/permisos', require('../routes/PermisosRoutes'));
 v1.use('/bitacora', require('../routes/BitacoraRoutes'));
 v1.use('/roles', require('../routes/RolesRoutes'));
 v1.use('/usuarios', require('../routes/UsuariosRoutes'));
+v1.use('/tokens-recuperacion', require('../routes/TokensRecuperacionRoutes'));
+v1.use('/tokens-revocados', require('../routes/TokensRevocadosRoutes'));
 
 app.use('/api/v1', v1);
 

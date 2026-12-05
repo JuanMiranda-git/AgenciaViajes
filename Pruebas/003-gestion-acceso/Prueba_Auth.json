@@ -1,0 +1,144 @@
+{
+  "api": "Autenticación",
+  "spec": "003-gestion-acceso",
+  "base_path": "/api/v1/auth",
+  "fecha_prueba": "2026-12-05",
+  "entorno": {
+    "base_url": "http://localhost:3099",
+    "nota": "Servidor local levantado sin conexión a BD (DB no accesible con credenciales .env). Las pruebas de endpoints protegidos verifican autenticación (401). Las pruebas de clima consultan Open-Meteo real. Endpoints que requieren BD devuelven 500 por falta de conexión."
+  },
+  "pruebas": [
+    {
+      "nombre": "Login válido (estructura)",
+      "metodo": "POST",
+      "endpoint": "/api/v1/auth/login",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "correo": "usuario@ejemplo.com",
+        "contrasena": "Passw0rd!"
+      },
+      "resultado_esperado": "200 con token JWT (o 401 si credenciales inválidas)",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "BASE_DATOS",
+            "mensaje": "Credenciales de base de datos incorrectas. Revisa DB_USUARIO y DB_CLAVE en tu archivo .env"
+          }
+        }
+      },
+      "estado": "BLOCKED_BY_DB"
+    },
+    {
+      "nombre": "Login campos faltantes",
+      "metodo": "POST",
+      "endpoint": "/api/v1/auth/login",
+      "fecha_prueba": "2026-12-05",
+      "body": {},
+      "resultado_esperado": "400 validación campos obligatorios",
+      "resultado_obtenido": {
+        "http_status": 400,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "VALIDACION",
+            "mensaje": "Los campos \"correo\" y \"contrasena\" son obligatorios."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Logout",
+      "metodo": "POST",
+      "endpoint": "/api/v1/auth/logout",
+      "fecha_prueba": "2026-12-05",
+      "body": {},
+      "resultado_esperado": "200/401 logout (requiere token)",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Solicitar recuperación",
+      "metodo": "POST",
+      "endpoint": "/api/v1/auth/recuperar",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "correo": "usuario@ejemplo.com"
+      },
+      "resultado_esperado": "200 solicitud aceptada",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "BASE_DATOS",
+            "mensaje": "Credenciales de base de datos incorrectas. Revisa DB_USUARIO y DB_CLAVE en tu archivo .env"
+          }
+        }
+      },
+      "estado": "BLOCKED_BY_DB"
+    },
+    {
+      "nombre": "Restablecer contraseña",
+      "metodo": "POST",
+      "endpoint": "/api/v1/auth/restablecer",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "token": "abc123",
+        "contrasena": "NewPass1!",
+        "confirmacion": "NewPass1!"
+      },
+      "resultado_esperado": "200/400 según token",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "BASE_DATOS",
+            "mensaje": "Credenciales de base de datos incorrectas. Revisa DB_USUARIO y DB_CLAVE en tu archivo .env"
+          }
+        }
+      },
+      "estado": "BLOCKED_BY_DB"
+    },
+    {
+      "nombre": "Registro cliente",
+      "metodo": "POST",
+      "endpoint": "/api/v1/auth/registro",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "nombre_completo": "Juan Pérez",
+        "tipo_documento": "CC",
+        "numero_documento": "1020304050",
+        "correo": "juan@ejemplo.com",
+        "celular": "3001234567",
+        "contrasena": "Passw0rd!",
+        "confirmacion": "Passw0rd!",
+        "acepta_tratamiento_datos": true
+      },
+      "resultado_esperado": "201 usuario+cliente creado",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "BASE_DATOS",
+            "mensaje": "Credenciales de base de datos incorrectas. Revisa DB_USUARIO y DB_CLAVE en tu archivo .env"
+          }
+        }
+      },
+      "estado": "BLOCKED_BY_DB"
+    }
+  ]
+}

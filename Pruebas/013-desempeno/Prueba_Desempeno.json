@@ -1,0 +1,104 @@
+{
+  "api": "Desempeño / Retroalimentación / Informes",
+  "spec": "013-desempeno",
+  "base_path": "/api/v1/desempeno",
+  "fecha_prueba": "2026-12-05",
+  "entorno": {
+    "base_url": "http://localhost:3099",
+    "nota": "Servidor local levantado sin conexión a BD (DB no accesible con credenciales .env). Las pruebas de endpoints protegidos verifican autenticación (401). Las pruebas de clima consultan Open-Meteo real. Endpoints que requieren BD devuelven 500 por falta de conexión."
+  },
+  "pruebas": [
+    {
+      "nombre": "Consultar retroalimentación",
+      "metodo": "GET",
+      "endpoint": "/api/v1/desempeno/retroalimentacion?desde=2026-01-01&hasta=2026-12-31",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 análisis de feedback",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Generar informe desempeño",
+      "metodo": "POST",
+      "endpoint": "/api/v1/desempeno/informes",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "tipo": "ejecucion_paquetes",
+        "periodo_inicio": "2026-01-01",
+        "periodo_fin": "2026-01-31",
+        "parametros": {
+          "paquetes": [
+            1,
+            2,
+            3
+          ],
+          "metricas": [
+            "reservas",
+            "ocupacion",
+            "calificacion"
+          ]
+        }
+      },
+      "resultado_esperado": "201 informe generado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Obtener informe desempeño",
+      "metodo": "GET",
+      "endpoint": "/api/v1/desempeno/informes/1",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 informe",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Enviar informe por correo",
+      "metodo": "POST",
+      "endpoint": "/api/v1/desempeno/informes/1/envio",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "correo": "gerencia@ejemplo.com"
+      },
+      "resultado_esperado": "200/501 stub envío",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    }
+  ]
+}

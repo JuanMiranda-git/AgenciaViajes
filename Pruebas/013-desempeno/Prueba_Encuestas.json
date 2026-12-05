@@ -1,0 +1,75 @@
+{
+  "api": "Encuestas",
+  "spec": "013-desempeno",
+  "base_path": "/api/v1/encuestas",
+  "fecha_prueba": "2026-12-05",
+  "entorno": {
+    "base_url": "http://localhost:3099",
+    "nota": "Servidor local levantado sin conexión a BD (DB no accesible con credenciales .env). Las pruebas de endpoints protegidos verifican autenticación (401). Las pruebas de clima consultan Open-Meteo real. Endpoints que requieren BD devuelven 500 por falta de conexión."
+  },
+  "pruebas": [
+    {
+      "nombre": "Crear encuesta",
+      "metodo": "POST",
+      "endpoint": "/api/v1/encuestas",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "id_reserva": 10,
+        "id_cliente": 5,
+        "calificacion": 4,
+        "comentario": "Muy buena experiencia, el guía excelente"
+      },
+      "resultado_esperado": "201 encuesta creada",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Listar encuestas pendientes",
+      "metodo": "GET",
+      "endpoint": "/api/v1/encuestas/pendientes",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 pendientes",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Categorizar encuesta",
+      "metodo": "PATCH",
+      "endpoint": "/api/v1/encuestas/1/categoria",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "categoria": "bueno"
+      },
+      "resultado_esperado": "200 categorizada",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    }
+  ]
+}

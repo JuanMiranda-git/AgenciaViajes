@@ -1,0 +1,96 @@
+{
+  "api": "Programaciones de transporte (CRUD legado)",
+  "spec": "008-transporte",
+  "base_path": "/api/v1/programaciones-transporte",
+  "fecha_prueba": "2026-12-05",
+  "entorno": {
+    "base_url": "http://localhost:3099",
+    "nota": "Servidor local levantado sin conexión a BD (DB no accesible con credenciales .env). Las pruebas de endpoints protegidos verifican autenticación (401). Las pruebas de clima consultan Open-Meteo real. Endpoints que requieren BD devuelven 500 por falta de conexión."
+  },
+  "pruebas": [
+    {
+      "nombre": "Crear programación",
+      "metodo": "POST",
+      "endpoint": "/api/v1/programaciones-transporte",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "idTransporte": 1,
+        "idPaquete": 1,
+        "fechaHoraSalida": "2026-03-01 08:00:00",
+        "puntoEncuentro": "Terminal de transporte",
+        "fechaHoraRegreso": "2026-03-01 18:00:00"
+      },
+      "resultado_esperado": "201 creado",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "message": "Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+      },
+      "estado": "OBSERVED_500"
+    },
+    {
+      "nombre": "Listar programaciones",
+      "metodo": "GET",
+      "endpoint": "/api/v1/programaciones-transporte",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 lista",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "message": "Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+      },
+      "estado": "OBSERVED_500"
+    },
+    {
+      "nombre": "Obtener programación por id",
+      "metodo": "GET",
+      "endpoint": "/api/v1/programaciones-transporte/1",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 registro",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "message": "Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+      },
+      "estado": "OBSERVED_500"
+    },
+    {
+      "nombre": "Actualizar programación",
+      "metodo": "PUT",
+      "endpoint": "/api/v1/programaciones-transporte/1",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "idTransporte": 1,
+        "idPaquete": 1,
+        "fechaHoraSalida": "2026-03-01 08:00:00",
+        "puntoEncuentro": "Terminal de transporte",
+        "fechaHoraRegreso": "2026-03-01 18:00:00"
+      },
+      "resultado_esperado": "200 actualizado",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "message": "Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+      },
+      "estado": "OBSERVED_500"
+    },
+    {
+      "nombre": "Eliminar programación",
+      "metodo": "DELETE",
+      "endpoint": "/api/v1/programaciones-transporte/1",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200/204 eliminado",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "message": "Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+      },
+      "estado": "OBSERVED_500"
+    }
+  ]
+}

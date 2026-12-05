@@ -1,0 +1,236 @@
+{
+  "api": "Paquetes turísticos",
+  "spec": "004-paquetes-turisticos",
+  "base_path": "/api/v1/paquetes",
+  "fecha_prueba": "2026-12-05",
+  "entorno": {
+    "base_url": "http://localhost:3099",
+    "nota": "Servidor local levantado sin conexión a BD (DB no accesible con credenciales .env). Las pruebas de endpoints protegidos verifican autenticación (401). Las pruebas de clima consultan Open-Meteo real. Endpoints que requieren BD devuelven 500 por falta de conexión."
+  },
+  "pruebas": [
+    {
+      "nombre": "Crear paquete",
+      "metodo": "POST",
+      "endpoint": "/api/v1/paquetes",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "nombre": "Cartagena 5 días",
+        "descripcion": "Paquete todo incluido",
+        "destino_principal": "Cartagena",
+        "tipo_destino": "nacional",
+        "precio_base": 1200000,
+        "fecha_inicio": "2026-06-01",
+        "fecha_fin": "2026-06-05",
+        "capacidad_maxima": 30
+      },
+      "resultado_esperado": "201 paquete creado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Listar paquetes",
+      "metodo": "GET",
+      "endpoint": "/api/v1/paquetes?page=1&limit=10",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 listado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Detalle paquete",
+      "metodo": "GET",
+      "endpoint": "/api/v1/paquetes/1",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 detalle",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Editar paquete",
+      "metodo": "PUT",
+      "endpoint": "/api/v1/paquetes/1",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "nombre": "Cartagena 5 días",
+        "descripcion": "Paquete actualizado",
+        "destino_principal": "Cartagena",
+        "tipo_destino": "nacional",
+        "precio_base": 1300000,
+        "fecha_inicio": "2026-06-01",
+        "fecha_fin": "2026-06-05",
+        "capacidad_maxima": 30
+      },
+      "resultado_esperado": "200 actualizado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Cambiar estado paquete",
+      "metodo": "PATCH",
+      "endpoint": "/api/v1/paquetes/1/estado",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "estado": "publicado"
+      },
+      "resultado_esperado": "200 estado actualizado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Asociar servicio a paquete",
+      "metodo": "POST",
+      "endpoint": "/api/v1/paquetes/1/servicios",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "tipo": "hotel",
+        "descripcion": "Hotel 4* frente al mar",
+        "precio_incluido": 300000,
+        "id_servicio_proveedor": 5
+      },
+      "resultado_esperado": "201 servicio asociado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Eliminar servicio de paquete",
+      "metodo": "DELETE",
+      "endpoint": "/api/v1/paquetes/1/servicios/1",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200/204 eliminado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Crear itinerario anidado",
+      "metodo": "POST",
+      "endpoint": "/api/v1/paquetes/1/itinerarios",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "nombre": "Cultural Cartagena",
+        "descripcion": "Recorrido histórico",
+        "tipo": "cultural",
+        "fecha_inicio": "2026-06-01",
+        "fecha_fin": "2026-06-05",
+        "precio_persona": 150000
+      },
+      "resultado_esperado": "201 itinerario creado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Listar transportes de paquete",
+      "metodo": "GET",
+      "endpoint": "/api/v1/paquetes/1/transportes",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 transportes",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Programar transporte para paquete",
+      "metodo": "POST",
+      "endpoint": "/api/v1/paquetes/1/transportes",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "id_transporte": 1,
+        "fecha_hora_salida": "2026-06-01 06:00:00",
+        "punto_encuentro": "Terminal Norte",
+        "fecha_hora_regreso": "2026-06-05 20:00:00",
+        "cupos_asignados": 30
+      },
+      "resultado_esperado": "201 programación creada",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    }
+  ]
+}

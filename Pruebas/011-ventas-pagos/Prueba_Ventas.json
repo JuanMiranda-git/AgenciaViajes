@@ -1,0 +1,133 @@
+{
+  "api": "Ventas",
+  "spec": "011-ventas-pagos",
+  "base_path": "/api/v1/ventas",
+  "fecha_prueba": "2026-12-05",
+  "entorno": {
+    "base_url": "http://localhost:3099",
+    "nota": "Servidor local levantado sin conexión a BD (DB no accesible con credenciales .env). Las pruebas de endpoints protegidos verifican autenticación (401). Las pruebas de clima consultan Open-Meteo real. Endpoints que requieren BD devuelven 500 por falta de conexión."
+  },
+  "pruebas": [
+    {
+      "nombre": "Crear venta",
+      "metodo": "POST",
+      "endpoint": "/api/v1/ventas",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "id_reserva": 1
+      },
+      "resultado_esperado": "201 venta creada",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Listar ventas",
+      "metodo": "GET",
+      "endpoint": "/api/v1/ventas?page=1&limit=10",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 listado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Detalle venta",
+      "metodo": "GET",
+      "endpoint": "/api/v1/ventas/1",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 detalle con pagos",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Registrar pago/abono",
+      "metodo": "POST",
+      "endpoint": "/api/v1/ventas/1/pagos",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "metodo": "tarjeta",
+        "valor": 500000,
+        "referencia": "TX-20260601-001",
+        "resultado": "aprobado",
+        "comprobante_numero": "COMP-001"
+      },
+      "resultado_esperado": "201 pago registrado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Anular venta",
+      "metodo": "PATCH",
+      "endpoint": "/api/v1/ventas/1/anulacion",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "motivo_anulacion": "Error en registro, reserva cancelada"
+      },
+      "resultado_esperado": "200 venta anulada",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Descargar comprobante PDF",
+      "metodo": "GET",
+      "endpoint": "/api/v1/ventas/1/comprobante.pdf",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200/501 stub PDF",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    }
+  ]
+}

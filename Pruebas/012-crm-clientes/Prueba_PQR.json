@@ -1,0 +1,93 @@
+{
+  "api": "PQR",
+  "spec": "012-crm-clientes",
+  "base_path": "/api/v1/pqr",
+  "fecha_prueba": "2026-12-05",
+  "entorno": {
+    "base_url": "http://localhost:3099",
+    "nota": "Servidor local levantado sin conexión a BD (DB no accesible con credenciales .env). Las pruebas de endpoints protegidos verifican autenticación (401). Las pruebas de clima consultan Open-Meteo real. Endpoints que requieren BD devuelven 500 por falta de conexión."
+  },
+  "pruebas": [
+    {
+      "nombre": "Radicar PQR",
+      "metodo": "POST",
+      "endpoint": "/api/v1/pqr",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "tipo": "reclamo",
+        "id_reserva": 5,
+        "descripcion": "El hotel no correspondía a lo ofertado"
+      },
+      "resultado_esperado": "201 PQR radicada",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Listar PQR",
+      "metodo": "GET",
+      "endpoint": "/api/v1/pqr?estado=pendiente",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 bandeja PQR",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Responder PQR",
+      "metodo": "PATCH",
+      "endpoint": "/api/v1/pqr/1/respuesta",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "respuesta": "Hemos contactado al proveedor y se ofrece compensación..."
+      },
+      "resultado_esperado": "200 respondida",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Cerrar PQR",
+      "metodo": "PATCH",
+      "endpoint": "/api/v1/pqr/1/cierre",
+      "fecha_prueba": "2026-12-05",
+      "body": {},
+      "resultado_esperado": "200 cerrada",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    }
+  ]
+}

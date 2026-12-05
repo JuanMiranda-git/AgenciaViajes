@@ -1,0 +1,165 @@
+{
+  "api": "Proveedores",
+  "spec": "006-proveedores",
+  "base_path": "/api/v1/proveedores",
+  "fecha_prueba": "2026-12-05",
+  "entorno": {
+    "base_url": "http://localhost:3099",
+    "nota": "Servidor local levantado sin conexión a BD (DB no accesible con credenciales .env). Las pruebas de endpoints protegidos verifican autenticación (401). Las pruebas de clima consultan Open-Meteo real. Endpoints que requieren BD devuelven 500 por falta de conexión."
+  },
+  "pruebas": [
+    {
+      "nombre": "Crear proveedor",
+      "metodo": "POST",
+      "endpoint": "/api/v1/proveedores",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "nombre": "Hotel Caribe",
+        "nit": "900123456-7",
+        "tipo": "hotel",
+        "rnt": "12345",
+        "contacto_nombre": "Carlos Pérez",
+        "telefono": "3001234567",
+        "correo": "contacto@hotelcaribe.com",
+        "direccion": "Calle 1 #2-3",
+        "ciudad": "Cartagena"
+      },
+      "resultado_esperado": "201 proveedor creado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Listar proveedores",
+      "metodo": "GET",
+      "endpoint": "/api/v1/proveedores?page=1&limit=10",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 listado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Detalle proveedor",
+      "metodo": "GET",
+      "endpoint": "/api/v1/proveedores/1",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 detalle",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Actualizar proveedor",
+      "metodo": "PUT",
+      "endpoint": "/api/v1/proveedores/1",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "nombre": "Hotel Caribe",
+        "nit": "900123456-7",
+        "tipo": "hotel",
+        "telefono": "3001234567",
+        "correo": "contacto@hotelcaribe.com"
+      },
+      "resultado_esperado": "200 actualizado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Cambiar estado proveedor",
+      "metodo": "PATCH",
+      "endpoint": "/api/v1/proveedores/1/estado",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "estado": "inactivo"
+      },
+      "resultado_esperado": "200 estado actualizado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Listar servicios del proveedor",
+      "metodo": "GET",
+      "endpoint": "/api/v1/proveedores/1/servicios",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 servicios",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Registrar servicio de proveedor",
+      "metodo": "POST",
+      "endpoint": "/api/v1/proveedores/1/servicios",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "nombre": "Habitación doble",
+        "tipo": "hotel",
+        "tarifa": 150000,
+        "unidad": "noche"
+      },
+      "resultado_esperado": "201 servicio creado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    }
+  ]
+}

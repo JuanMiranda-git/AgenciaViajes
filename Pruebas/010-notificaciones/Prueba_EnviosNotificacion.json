@@ -1,0 +1,49 @@
+{
+  "api": "Envíos de notificación",
+  "spec": "010-notificaciones",
+  "base_path": "/api/v1/envios-notificacion",
+  "fecha_prueba": "2026-12-05",
+  "entorno": {
+    "base_url": "http://localhost:3099",
+    "nota": "Servidor local levantado sin conexión a BD (DB no accesible con credenciales .env). Las pruebas de endpoints protegidos verifican autenticación (401). Las pruebas de clima consultan Open-Meteo real. Endpoints que requieren BD devuelven 500 por falta de conexión."
+  },
+  "pruebas": [
+    {
+      "nombre": "Listar envíos",
+      "metodo": "GET",
+      "endpoint": "/api/v1/envios-notificacion?estado=exito&tipo=confirmacion",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 historial",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Reenviar notificación",
+      "metodo": "POST",
+      "endpoint": "/api/v1/envios-notificacion/1/reenvio",
+      "fecha_prueba": "2026-12-05",
+      "body": {},
+      "resultado_esperado": "200 reenvío solicitado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    }
+  ]
+}

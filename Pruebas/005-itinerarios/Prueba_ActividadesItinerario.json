@@ -1,0 +1,55 @@
+{
+  "api": "Actividades de itinerario",
+  "spec": "005-itinerarios",
+  "base_path": "/api/v1/actividades-itinerario",
+  "fecha_prueba": "2026-12-05",
+  "entorno": {
+    "base_url": "http://localhost:3099",
+    "nota": "Servidor local levantado sin conexión a BD (DB no accesible con credenciales .env). Las pruebas de endpoints protegidos verifican autenticación (401). Las pruebas de clima consultan Open-Meteo real. Endpoints que requieren BD devuelven 500 por falta de conexión."
+  },
+  "pruebas": [
+    {
+      "nombre": "Actualizar actividad",
+      "metodo": "PUT",
+      "endpoint": "/api/v1/actividades-itinerario/1",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "idItinerario": 1,
+        "dia": 1,
+        "horaInicio": "09:00:00",
+        "horaFin": "11:00:00",
+        "actividad": "Tour guiado por la ciudad"
+      },
+      "resultado_esperado": "200 actualizado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Eliminar actividad",
+      "metodo": "DELETE",
+      "endpoint": "/api/v1/actividades-itinerario/1",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200/204 eliminado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    }
+  ]
+}

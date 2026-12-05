@@ -1,0 +1,66 @@
+{
+  "api": "Catálogo público",
+  "spec": "004-paquetes-turisticos",
+  "base_path": "/api/v1/catalogo",
+  "fecha_prueba": "2026-12-05",
+  "entorno": {
+    "base_url": "http://localhost:3099",
+    "nota": "Servidor local levantado sin conexión a BD (DB no accesible con credenciales .env). Las pruebas de endpoints protegidos verifican autenticación (401). Las pruebas de clima consultan Open-Meteo real. Endpoints que requieren BD devuelven 500 por falta de conexión."
+  },
+  "pruebas": [
+    {
+      "nombre": "Listar paquetes publicados",
+      "metodo": "GET",
+      "endpoint": "/api/v1/catalogo/paquetes",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 catálogo público (sin auth)",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "BASE_DATOS",
+            "mensaje": "Credenciales de base de datos incorrectas. Revisa DB_USUARIO y DB_CLAVE en tu archivo .env"
+          }
+        }
+      },
+      "estado": "BLOCKED_BY_DB"
+    },
+    {
+      "nombre": "Detalle paquete catálogo",
+      "metodo": "GET",
+      "endpoint": "/api/v1/catalogo/paquetes/1",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 detalle público",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "BASE_DATOS",
+            "mensaje": "Credenciales de base de datos incorrectas. Revisa DB_USUARIO y DB_CLAVE en tu archivo .env"
+          }
+        }
+      },
+      "estado": "BLOCKED_BY_DB"
+    },
+    {
+      "nombre": "Disponibilidad de paquete",
+      "metodo": "GET",
+      "endpoint": "/api/v1/catalogo/paquetes/1/disponibilidad",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 cupos disponibles",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "BASE_DATOS",
+            "mensaje": "Credenciales de base de datos incorrectas. Revisa DB_USUARIO y DB_CLAVE en tu archivo .env"
+          }
+        }
+      },
+      "estado": "BLOCKED_BY_DB"
+    }
+  ]
+}

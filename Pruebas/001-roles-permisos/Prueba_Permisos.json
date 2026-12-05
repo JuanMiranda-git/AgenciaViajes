@@ -1,0 +1,90 @@
+{
+  "api": "Permisos (CRUD legado)",
+  "spec": "001-roles-permisos",
+  "base_path": "/api/v1/permisos",
+  "fecha_prueba": "2026-12-05",
+  "entorno": {
+    "base_url": "http://localhost:3099",
+    "nota": "Servidor local levantado sin conexión a BD (DB no accesible con credenciales .env). Las pruebas de endpoints protegidos verifican autenticación (401). Las pruebas de clima consultan Open-Meteo real. Endpoints que requieren BD devuelven 500 por falta de conexión."
+  },
+  "pruebas": [
+    {
+      "nombre": "Crear permiso",
+      "metodo": "POST",
+      "endpoint": "/api/v1/permisos",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "idRol": 2,
+        "idModulo": 2
+      },
+      "resultado_esperado": "201 permiso creado",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "message": "Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+      },
+      "estado": "OBSERVED_500"
+    },
+    {
+      "nombre": "Listar permisos",
+      "metodo": "GET",
+      "endpoint": "/api/v1/permisos",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 lista de permisos",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "message": "Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+      },
+      "estado": "OBSERVED_500"
+    },
+    {
+      "nombre": "Obtener permiso por id",
+      "metodo": "GET",
+      "endpoint": "/api/v1/permisos/1",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 permiso",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "message": "Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+      },
+      "estado": "OBSERVED_500"
+    },
+    {
+      "nombre": "Actualizar permiso",
+      "metodo": "PUT",
+      "endpoint": "/api/v1/permisos/1",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "idRol": 2,
+        "idModulo": 2
+      },
+      "resultado_esperado": "200 permiso actualizado",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "message": "Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+      },
+      "estado": "OBSERVED_500"
+    },
+    {
+      "nombre": "Eliminar permiso",
+      "metodo": "DELETE",
+      "endpoint": "/api/v1/permisos/1",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200/204 permiso eliminado",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "message": "Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+      },
+      "estado": "OBSERVED_500"
+    }
+  ]
+}
