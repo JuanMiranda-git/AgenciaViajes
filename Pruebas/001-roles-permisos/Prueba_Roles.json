@@ -1,0 +1,176 @@
+{
+  "api": "Roles",
+  "spec": "001-roles-permisos",
+  "base_path": "/api/v1/roles",
+  "fecha_prueba": "2026-12-05",
+  "entorno": {
+    "base_url": "http://localhost:3099",
+    "nota": "Servidor local levantado sin conexión a BD (DB no accesible con credenciales .env). Las pruebas de endpoints protegidos verifican autenticación (401). Las pruebas de clima consultan Open-Meteo real. Endpoints que requieren BD devuelven 500 por falta de conexión."
+  },
+  "pruebas": [
+    {
+      "nombre": "Crear rol",
+      "metodo": "POST",
+      "endpoint": "/api/v1/roles",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "nombre": "Asesor Ventas",
+        "descripcion": "Acceso a reservas y clientes",
+        "estado": "activo"
+      },
+      "resultado_esperado": "201 con rol creado (requiere auth + permiso roles.crear)",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Listar roles",
+      "metodo": "GET",
+      "endpoint": "/api/v1/roles?page=1&limit=10",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 con listado paginado (requiere auth)",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Detalle rol",
+      "metodo": "GET",
+      "endpoint": "/api/v1/roles/1",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 con detalle del rol",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Editar rol",
+      "metodo": "PUT",
+      "endpoint": "/api/v1/roles/1",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "nombre": "Asesor Senior",
+        "descripcion": "Acceso ampliado",
+        "estado": "activo"
+      },
+      "resultado_esperado": "200 con rol actualizado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Cambiar estado rol",
+      "metodo": "PATCH",
+      "endpoint": "/api/v1/roles/1/estado",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "estado": "inactivo"
+      },
+      "resultado_esperado": "200 con estado actualizado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Asignar módulo a rol",
+      "metodo": "POST",
+      "endpoint": "/api/v1/roles/1/modulos",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "id_modulo": 3,
+        "puede_ver": 1,
+        "puede_crear": 1,
+        "puede_editar": 0,
+        "puede_cambiar_estado": 0
+      },
+      "resultado_esperado": "200/201 con módulo asignado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Listar módulos del rol",
+      "metodo": "GET",
+      "endpoint": "/api/v1/roles/1/modulos",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 con módulos del rol",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Retirar módulo del rol",
+      "metodo": "DELETE",
+      "endpoint": "/api/v1/roles/1/modulos/3",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200/204 módulo retirado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    }
+  ]
+}

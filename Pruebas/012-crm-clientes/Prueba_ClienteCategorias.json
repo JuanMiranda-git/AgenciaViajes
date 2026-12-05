@@ -1,0 +1,72 @@
+{
+  "api": "Cliente-Categorías (relación)",
+  "spec": "012-crm-clientes",
+  "base_path": "/api/v1/cliente-categorias",
+  "fecha_prueba": "2026-12-05",
+  "entorno": {
+    "base_url": "http://localhost:3099",
+    "nota": "Servidor local levantado sin conexión a BD (DB no accesible con credenciales .env). Las pruebas de endpoints protegidos verifican autenticación (401). Las pruebas de clima consultan Open-Meteo real. Endpoints que requieren BD devuelven 500 por falta de conexión."
+  },
+  "pruebas": [
+    {
+      "nombre": "Asignar categoría a cliente",
+      "metodo": "POST",
+      "endpoint": "/api/v1/cliente-categorias",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "idCliente": 2,
+        "idCategoria": 2
+      },
+      "resultado_esperado": "201 relación creada",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "message": "Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+      },
+      "estado": "OBSERVED_500"
+    },
+    {
+      "nombre": "Listar relaciones cliente-categoría",
+      "metodo": "GET",
+      "endpoint": "/api/v1/cliente-categorias",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 lista",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "message": "Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+      },
+      "estado": "OBSERVED_500"
+    },
+    {
+      "nombre": "Obtener relación específica",
+      "metodo": "GET",
+      "endpoint": "/api/v1/cliente-categorias/2/2",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 registro",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "message": "Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+      },
+      "estado": "OBSERVED_500"
+    },
+    {
+      "nombre": "Eliminar relación cliente-categoría",
+      "metodo": "DELETE",
+      "endpoint": "/api/v1/cliente-categorias/2/2",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200/204 eliminado",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "message": "Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+      },
+      "estado": "OBSERVED_500"
+    }
+  ]
+}

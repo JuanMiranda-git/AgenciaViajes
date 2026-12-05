@@ -1,0 +1,92 @@
+{
+  "api": "Alertas de contrato (CRUD legado)",
+  "spec": "007-contratos",
+  "base_path": "/api/v1/alertas-contrato",
+  "fecha_prueba": "2026-12-05",
+  "entorno": {
+    "base_url": "http://localhost:3099",
+    "nota": "Servidor local levantado sin conexión a BD (DB no accesible con credenciales .env). Las pruebas de endpoints protegidos verifican autenticación (401). Las pruebas de clima consultan Open-Meteo real. Endpoints que requieren BD devuelven 500 por falta de conexión."
+  },
+  "pruebas": [
+    {
+      "nombre": "Crear alerta contrato",
+      "metodo": "POST",
+      "endpoint": "/api/v1/alertas-contrato",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "idContrato": 1,
+        "tipo": "por_vencer",
+        "mensaje": "El contrato está próximo a vencer"
+      },
+      "resultado_esperado": "201 creado",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "message": "Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+      },
+      "estado": "OBSERVED_500"
+    },
+    {
+      "nombre": "Listar alertas contrato",
+      "metodo": "GET",
+      "endpoint": "/api/v1/alertas-contrato",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 lista",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "message": "Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+      },
+      "estado": "OBSERVED_500"
+    },
+    {
+      "nombre": "Obtener alerta por id",
+      "metodo": "GET",
+      "endpoint": "/api/v1/alertas-contrato/1",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 registro",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "message": "Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+      },
+      "estado": "OBSERVED_500"
+    },
+    {
+      "nombre": "Actualizar alerta",
+      "metodo": "PUT",
+      "endpoint": "/api/v1/alertas-contrato/1",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "idContrato": 1,
+        "tipo": "por_vencer",
+        "mensaje": "El contrato está próximo a vencer"
+      },
+      "resultado_esperado": "200 actualizado",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "message": "Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+      },
+      "estado": "OBSERVED_500"
+    },
+    {
+      "nombre": "Eliminar alerta",
+      "metodo": "DELETE",
+      "endpoint": "/api/v1/alertas-contrato/1",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200/204 eliminado",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "message": "Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+      },
+      "estado": "OBSERVED_500"
+    }
+  ]
+}

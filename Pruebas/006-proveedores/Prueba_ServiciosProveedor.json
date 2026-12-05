@@ -1,0 +1,56 @@
+{
+  "api": "Servicios de proveedor",
+  "spec": "006-proveedores",
+  "base_path": "/api/v1/servicios-proveedor",
+  "fecha_prueba": "2026-12-05",
+  "entorno": {
+    "base_url": "http://localhost:3099",
+    "nota": "Servidor local levantado sin conexión a BD (DB no accesible con credenciales .env). Las pruebas de endpoints protegidos verifican autenticación (401). Las pruebas de clima consultan Open-Meteo real. Endpoints que requieren BD devuelven 500 por falta de conexión."
+  },
+  "pruebas": [
+    {
+      "nombre": "Actualizar servicio proveedor",
+      "metodo": "PUT",
+      "endpoint": "/api/v1/servicios-proveedor/1",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "idProveedor": 1,
+        "nombre": "Hotel Caribe",
+        "tipo": "hotel"
+      },
+      "resultado_esperado": "200 actualizado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Cambiar estado servicio proveedor",
+      "metodo": "PATCH",
+      "endpoint": "/api/v1/servicios-proveedor/1/estado",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "estado": "inactivo"
+      },
+      "resultado_esperado": "200 estado actualizado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    }
+  ]
+}

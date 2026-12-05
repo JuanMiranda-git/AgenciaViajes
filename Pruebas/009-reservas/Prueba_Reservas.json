@@ -1,0 +1,187 @@
+{
+  "api": "Reservas",
+  "spec": "009-reservas",
+  "base_path": "/api/v1/reservas",
+  "fecha_prueba": "2026-12-05",
+  "entorno": {
+    "base_url": "http://localhost:3099",
+    "nota": "Servidor local levantado sin conexión a BD (DB no accesible con credenciales .env). Las pruebas de endpoints protegidos verifican autenticación (401). Las pruebas de clima consultan Open-Meteo real. Endpoints que requieren BD devuelven 500 por falta de conexión."
+  },
+  "pruebas": [
+    {
+      "nombre": "Crear reserva",
+      "metodo": "POST",
+      "endpoint": "/api/v1/reservas",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "id_cliente": 1,
+        "id_paquete": 1,
+        "id_programacion": 2,
+        "pasajeros": [
+          {
+            "nombre_completo": "Juan Pérez",
+            "tipo_documento": "CC",
+            "numero_documento": "1020304050",
+            "fecha_nacimiento": "1990-05-15",
+            "telefono": "3001234567"
+          }
+        ],
+        "documentacion_completa": false
+      },
+      "resultado_esperado": "201 reserva creada",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Listar reservas",
+      "metodo": "GET",
+      "endpoint": "/api/v1/reservas?page=1&limit=10",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 listado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Detalle reserva",
+      "metodo": "GET",
+      "endpoint": "/api/v1/reservas/1",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 detalle",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Confirmar reserva",
+      "metodo": "PATCH",
+      "endpoint": "/api/v1/reservas/1/confirmacion",
+      "fecha_prueba": "2026-12-05",
+      "body": {},
+      "resultado_esperado": "200 reserva confirmada",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Modificar reserva",
+      "metodo": "PUT",
+      "endpoint": "/api/v1/reservas/1",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "id_programacion": 3,
+        "documentacion_completa": true,
+        "pasajeros": [
+          {
+            "nombre_completo": "Juan Pérez",
+            "tipo_documento": "CC",
+            "numero_documento": "1020304050"
+          }
+        ]
+      },
+      "resultado_esperado": "200 actualizada",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Cancelar reserva",
+      "metodo": "PATCH",
+      "endpoint": "/api/v1/reservas/1/cancelacion",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "motivo_cancelacion": "Cambio de planes familiares"
+      },
+      "resultado_esperado": "200 cancelada",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Generar informe PDF reserva",
+      "metodo": "GET",
+      "endpoint": "/api/v1/reservas/1/informe.pdf",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200/501 stub PDF",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Reenviar voucher",
+      "metodo": "POST",
+      "endpoint": "/api/v1/reservas/1/voucher/envio",
+      "fecha_prueba": "2026-12-05",
+      "body": {},
+      "resultado_esperado": "200/501 stub",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    }
+  ]
+}

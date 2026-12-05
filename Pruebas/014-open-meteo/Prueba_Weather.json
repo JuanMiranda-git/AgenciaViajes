@@ -1,0 +1,793 @@
+{
+  "api": "Clima (Open-Meteo)",
+  "spec": "014-open-meteo",
+  "base_path": "/api/weather",
+  "fecha_prueba": "2026-12-05",
+  "entorno": {
+    "base_url": "http://localhost:3099",
+    "nota": "Servidor local levantado sin conexión a BD (DB no accesible con credenciales .env). Las pruebas de endpoints protegidos verifican autenticación (401). Las pruebas de clima consultan Open-Meteo real. Endpoints que requieren BD devuelven 500 por falta de conexión."
+  },
+  "pruebas": [
+    {
+      "nombre": "Clima por coordenada (forecastDays)",
+      "metodo": "GET",
+      "endpoint": "/api/weather?latitude=10.391&longitude=-75.479&forecastDays=3",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 con pronóstico disponible",
+      "resultado_obtenido": {
+        "http_status": 200,
+        "body": {
+          "success": true,
+          "message": "Pronostico disponible para las fechas solicitadas.",
+          "data": {
+            "status": "available",
+            "notice": "Pronostico disponible para las fechas solicitadas.",
+            "attribution": {
+              "provider": "Open-Meteo",
+              "url": "https://open-meteo.com/",
+              "license": "CC BY 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+              "notice": "Datos meteorologicos proporcionados por Open-Meteo (CC BY 4.0)."
+            },
+            "requested": {
+              "latitude": 10.391,
+              "longitude": -75.479,
+              "timezone": null,
+              "startDate": "2026-12-05",
+              "endDate": "2026-12-07",
+              "forecastDays": 3
+            },
+            "effective": {
+              "startDate": "2026-12-05",
+              "endDate": "2026-12-07",
+              "timezone": "auto",
+              "timezoneSource": "defecto",
+              "datesSource": "forecastDays"
+            },
+            "forecastAvailability": {
+              "status": "available",
+              "motivo": null,
+              "requestedStartDate": "2026-12-05",
+              "requestedEndDate": "2026-12-07",
+              "availableStartDate": "2026-12-05",
+              "availableEndDate": "2026-12-20",
+              "effectiveStartDate": "2026-12-05",
+              "effectiveEndDate": "2026-12-07",
+              "recommendedCheckDate": null,
+              "daysOutsideWindow": 0
+            },
+            "locations": [
+              {
+                "latitude": 10.439367,
+                "longitude": -75.50174,
+                "timezone": "America/Bogota",
+                "timezoneAbbreviation": "GMT-5",
+                "utcOffsetSeconds": -18000,
+                "elevation": 15,
+                "unidades": {
+                  "time": "iso8601",
+                  "temperature_2m_max": "°C",
+                  "temperature_2m_min": "°C",
+                  "precipitation_probability_max": "%",
+                  "precipitation_sum": "mm",
+                  "wind_speed_10m_max": "km/h",
+                  "weather_code": "wmo code"
+                },
+                "daily": [
+                  {
+                    "date": "2026-12-05",
+                    "temperatureMax": 34.1,
+                    "temperatureMin": 26.1,
+                    "precipitationProbabilityMax": 10,
+                    "precipitationSum": 0.4,
+                    "windSpeedMax": 18.8,
+                    "weatherCode": 51,
+                    "condition": "Llovizna ligera",
+                    "category": "llovizna",
+                    "advisory": "informativo",
+                    "travelNote": "Lleva impermeable para caminatas cortas.",
+                    "outdoorActivityRecommended": true
+                  },
+                  {
+                    "date": "2026-12-06",
+                    "temperatureMax": 31.8,
+                    "temperatureMin": 26.7,
+                    "precipitationProbabilityMax": 80,
+                    "precipitationSum": 2.9,
+                    "windSpeedMax": 12.5,
+                    "weatherCode": 80,
+                    "condition": "Chubascos ligeros",
+                    "category": "lluvia",
+                    "advisory": "informativo",
+                    "travelNote": "Lleva impermeable; los chubascos suelen ser cortos.",
+                    "outdoorActivityRecommended": true
+                  },
+                  {
+                    "date": "2026-12-07",
+                    "temperatureMax": 32.5,
+                    "temperatureMin": 26,
+                    "precipitationProbabilityMax": 88,
+                    "precipitationSum": 1.4,
+                    "windSpeedMax": 19.7,
+                    "weatherCode": 55,
+                    "condition": "Llovizna intensa",
+                    "category": "llovizna",
+                    "advisory": "precaucion",
+                    "travelNote": "Evita actividades prolongadas al aire libre.",
+                    "outdoorActivityRecommended": false
+                  }
+                ],
+                "resumen": {
+                  "diasConDatos": 3,
+                  "temperaturaMaxima": 34.1,
+                  "temperaturaMinima": 26,
+                  "precipitacionTotal": 4.7,
+                  "probabilidadMaximaPrecipitacion": 88,
+                  "vientoMaximo": 19.7,
+                  "diasConLluvia": 3,
+                  "codigoPredominante": 51,
+                  "condicionPredominante": "Llovizna ligera",
+                  "outdoorActivityRecommended": false
+                },
+                "avisos": [
+                  {
+                    "tipo": "precipitacion",
+                    "nivel": "precaucion",
+                    "mensaje": "Lluvia probable (88% y 4.7 mm acumulados). Lleva impermeable."
+                  }
+                ]
+              }
+            ],
+            "daily": [
+              {
+                "date": "2026-12-05",
+                "temperatureMax": 34.1,
+                "temperatureMin": 26.1,
+                "precipitationProbabilityMax": 10,
+                "precipitationSum": 0.4,
+                "windSpeedMax": 18.8,
+                "weatherCode": 51,
+                "condition": "Llovizna ligera",
+                "category": "llovizna",
+                "advisory": "informativo",
+                "travelNote": "Lleva impermeable para caminatas cortas.",
+                "outdoorActivityRecommended": true
+              },
+              {
+                "date": "2026-12-06",
+                "temperatureMax": 31.8,
+                "temperatureMin": 26.7,
+                "precipitationProbabilityMax": 80,
+                "precipitationSum": 2.9,
+                "windSpeedMax": 12.5,
+                "weatherCode": 80,
+                "condition": "Chubascos ligeros",
+                "category": "lluvia",
+                "advisory": "informativo",
+                "travelNote": "Lleva impermeable; los chubascos suelen ser cortos.",
+                "outdoorActivityRecommended": true
+              },
+              {
+                "date": "2026-12-07",
+                "temperatureMax": 32.5,
+                "temperatureMin": 26,
+                "precipitationProbabilityMax": 88,
+                "precipitationSum": 1.4,
+                "windSpeedMax": 19.7,
+                "weatherCode": 55,
+                "condition": "Llovizna intensa",
+                "category": "llovizna",
+                "advisory": "precaucion",
+                "travelNote": "Evita actividades prolongadas al aire libre.",
+                "outdoorActivityRecommended": false
+              }
+            ],
+            "error": null,
+            "cache": {
+              "hit": false,
+              "stale": false
+            }
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Clima múltiples coordenadas",
+      "metodo": "GET",
+      "endpoint": "/api/weather?latitude=10.391,4.637&longitude=-75.479,-75.570&forecastDays=2",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 con locations múltiples",
+      "resultado_obtenido": {
+        "http_status": 200,
+        "body": {
+          "success": true,
+          "message": "Pronostico disponible para las fechas solicitadas.",
+          "data": {
+            "status": "available",
+            "notice": "Pronostico disponible para las fechas solicitadas.",
+            "attribution": {
+              "provider": "Open-Meteo",
+              "url": "https://open-meteo.com/",
+              "license": "CC BY 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+              "notice": "Datos meteorologicos proporcionados por Open-Meteo (CC BY 4.0)."
+            },
+            "requested": {
+              "latitude": [
+                10.391,
+                4.637
+              ],
+              "longitude": [
+                -75.479,
+                -75.57
+              ],
+              "timezone": null,
+              "startDate": "2026-12-05",
+              "endDate": "2026-12-06",
+              "forecastDays": 2
+            },
+            "effective": {
+              "startDate": "2026-12-05",
+              "endDate": "2026-12-06",
+              "timezone": "auto",
+              "timezoneSource": "defecto",
+              "datesSource": "forecastDays"
+            },
+            "forecastAvailability": {
+              "status": "available",
+              "motivo": null,
+              "requestedStartDate": "2026-12-05",
+              "requestedEndDate": "2026-12-06",
+              "availableStartDate": "2026-12-05",
+              "availableEndDate": "2026-12-20",
+              "effectiveStartDate": "2026-12-05",
+              "effectiveEndDate": "2026-12-06",
+              "recommendedCheckDate": null,
+              "daysOutsideWindow": 0
+            },
+            "locations": [
+              {
+                "latitude": 10.439367,
+                "longitude": -75.50174,
+                "timezone": "America/Bogota",
+                "timezoneAbbreviation": "GMT-5",
+                "utcOffsetSeconds": -18000,
+                "elevation": 15,
+                "unidades": {
+                  "time": "iso8601",
+                  "temperature_2m_max": "°C",
+                  "temperature_2m_min": "°C",
+                  "precipitation_probability_max": "%",
+                  "precipitation_sum": "mm",
+                  "wind_speed_10m_max": "km/h",
+                  "weather_code": "wmo code"
+                },
+                "daily": [
+                  {
+                    "date": "2026-12-05",
+                    "temperatureMax": 34.1,
+                    "temperatureMin": 26.1,
+                    "precipitationProbabilityMax": 10,
+                    "precipitationSum": 0.4,
+                    "windSpeedMax": 18.8,
+                    "weatherCode": 51,
+                    "condition": "Llovizna ligera",
+                    "category": "llovizna",
+                    "advisory": "informativo",
+                    "travelNote": "Lleva impermeable para caminatas cortas.",
+                    "outdoorActivityRecommended": true
+                  },
+                  {
+                    "date": "2026-12-06",
+                    "temperatureMax": 31.8,
+                    "temperatureMin": 26.7,
+                    "precipitationProbabilityMax": 80,
+                    "precipitationSum": 2.9,
+                    "windSpeedMax": 12.5,
+                    "weatherCode": 80,
+                    "condition": "Chubascos ligeros",
+                    "category": "lluvia",
+                    "advisory": "informativo",
+                    "travelNote": "Lleva impermeable; los chubascos suelen ser cortos.",
+                    "outdoorActivityRecommended": true
+                  }
+                ],
+                "resumen": {
+                  "diasConDatos": 2,
+                  "temperaturaMaxima": 34.1,
+                  "temperaturaMinima": 26.1,
+                  "precipitacionTotal": 3.3,
+                  "probabilidadMaximaPrecipitacion": 80,
+                  "vientoMaximo": 18.8,
+                  "diasConLluvia": 2,
+                  "codigoPredominante": 51,
+                  "condicionPredominante": "Llovizna ligera",
+                  "outdoorActivityRecommended": true
+                },
+                "avisos": [
+                  {
+                    "tipo": "precipitacion",
+                    "nivel": "precaucion",
+                    "mensaje": "Lluvia probable (80% y 3.3 mm acumulados). Lleva impermeable."
+                  }
+                ]
+              },
+              {
+                "latitude": 4.674868,
+                "longitude": -75.591125,
+                "timezone": "America/Bogota",
+                "timezoneAbbreviation": "GMT-5",
+                "utcOffsetSeconds": -18000,
+                "elevation": 1995,
+                "unidades": {
+                  "time": "iso8601",
+                  "temperature_2m_max": "°C",
+                  "temperature_2m_min": "°C",
+                  "precipitation_probability_max": "%",
+                  "precipitation_sum": "mm",
+                  "wind_speed_10m_max": "km/h",
+                  "weather_code": "wmo code"
+                },
+                "daily": [
+                  {
+                    "date": "2026-12-05",
+                    "temperatureMax": 18.9,
+                    "temperatureMin": 13.9,
+                    "precipitationProbabilityMax": 100,
+                    "precipitationSum": 34.9,
+                    "windSpeedMax": 10,
+                    "weatherCode": 81,
+                    "condition": "Chubascos moderados",
+                    "category": "lluvia",
+                    "advisory": "precaucion",
+                    "travelNote": "Ten un plan bajo techo para las horas de lluvia.",
+                    "outdoorActivityRecommended": false
+                  },
+                  {
+                    "date": "2026-12-06",
+                    "temperatureMax": 19.5,
+                    "temperatureMin": 14.5,
+                    "precipitationProbabilityMax": 100,
+                    "precipitationSum": 7.1,
+                    "windSpeedMax": 8.3,
+                    "weatherCode": 61,
+                    "condition": "Lluvia ligera",
+                    "category": "lluvia",
+                    "advisory": "informativo",
+                    "travelNote": "Lleva paraguas y protege el equipaje.",
+                    "outdoorActivityRecommended": true
+                  }
+                ],
+                "resumen": {
+                  "diasConDatos": 2,
+                  "temperaturaMaxima": 19.5,
+                  "temperaturaMinima": 13.9,
+                  "precipitacionTotal": 42,
+                  "probabilidadMaximaPrecipitacion": 100,
+                  "vientoMaximo": 10,
+                  "diasConLluvia": 2,
+                  "codigoPredominante": 81,
+                  "condicionPredominante": "Chubascos moderados",
+                  "outdoorActivityRecommended": false
+                },
+                "avisos": [
+                  {
+                    "tipo": "precipitacion",
+                    "nivel": "alto",
+                    "mensaje": "Lluvia intensa probable (100% y 42 mm acumulados). Ten un plan bajo techo."
+                  }
+                ]
+              }
+            ],
+            "daily": null,
+            "error": null,
+            "cache": {
+              "hit": false,
+              "stale": false
+            }
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Clima por rango de fechas",
+      "metodo": "GET",
+      "endpoint": "/api/weather?latitude=10.391&longitude=-75.479&startDate=2026-12-05&endDate=2026-12-07&timezone=America/Bogota",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 con rango solicitado",
+      "resultado_obtenido": {
+        "http_status": 200,
+        "body": {
+          "success": true,
+          "message": "Pronostico disponible para las fechas solicitadas.",
+          "data": {
+            "status": "available",
+            "notice": "Pronostico disponible para las fechas solicitadas.",
+            "attribution": {
+              "provider": "Open-Meteo",
+              "url": "https://open-meteo.com/",
+              "license": "CC BY 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+              "notice": "Datos meteorologicos proporcionados por Open-Meteo (CC BY 4.0)."
+            },
+            "requested": {
+              "latitude": 10.391,
+              "longitude": -75.479,
+              "timezone": "America/Bogota",
+              "startDate": "2026-12-05",
+              "endDate": "2026-12-07",
+              "forecastDays": null
+            },
+            "effective": {
+              "startDate": "2026-12-05",
+              "endDate": "2026-12-07",
+              "timezone": "America/Bogota",
+              "timezoneSource": "query",
+              "datesSource": "query"
+            },
+            "forecastAvailability": {
+              "status": "available",
+              "motivo": null,
+              "requestedStartDate": "2026-12-05",
+              "requestedEndDate": "2026-12-07",
+              "availableStartDate": "2026-12-05",
+              "availableEndDate": "2026-12-20",
+              "effectiveStartDate": "2026-12-05",
+              "effectiveEndDate": "2026-12-07",
+              "recommendedCheckDate": null,
+              "daysOutsideWindow": 0
+            },
+            "locations": [
+              {
+                "latitude": 10.439367,
+                "longitude": -75.50174,
+                "timezone": "America/Bogota",
+                "timezoneAbbreviation": "GMT-5",
+                "utcOffsetSeconds": -18000,
+                "elevation": 15,
+                "unidades": {
+                  "time": "iso8601",
+                  "temperature_2m_max": "°C",
+                  "temperature_2m_min": "°C",
+                  "precipitation_probability_max": "%",
+                  "precipitation_sum": "mm",
+                  "wind_speed_10m_max": "km/h",
+                  "weather_code": "wmo code"
+                },
+                "daily": [
+                  {
+                    "date": "2026-12-05",
+                    "temperatureMax": 34.1,
+                    "temperatureMin": 26.1,
+                    "precipitationProbabilityMax": 10,
+                    "precipitationSum": 0.4,
+                    "windSpeedMax": 18.8,
+                    "weatherCode": 51,
+                    "condition": "Llovizna ligera",
+                    "category": "llovizna",
+                    "advisory": "informativo",
+                    "travelNote": "Lleva impermeable para caminatas cortas.",
+                    "outdoorActivityRecommended": true
+                  },
+                  {
+                    "date": "2026-12-06",
+                    "temperatureMax": 31.8,
+                    "temperatureMin": 26.7,
+                    "precipitationProbabilityMax": 80,
+                    "precipitationSum": 2.9,
+                    "windSpeedMax": 12.5,
+                    "weatherCode": 80,
+                    "condition": "Chubascos ligeros",
+                    "category": "lluvia",
+                    "advisory": "informativo",
+                    "travelNote": "Lleva impermeable; los chubascos suelen ser cortos.",
+                    "outdoorActivityRecommended": true
+                  },
+                  {
+                    "date": "2026-12-07",
+                    "temperatureMax": 32.5,
+                    "temperatureMin": 26,
+                    "precipitationProbabilityMax": 88,
+                    "precipitationSum": 1.4,
+                    "windSpeedMax": 19.7,
+                    "weatherCode": 55,
+                    "condition": "Llovizna intensa",
+                    "category": "llovizna",
+                    "advisory": "precaucion",
+                    "travelNote": "Evita actividades prolongadas al aire libre.",
+                    "outdoorActivityRecommended": false
+                  }
+                ],
+                "resumen": {
+                  "diasConDatos": 3,
+                  "temperaturaMaxima": 34.1,
+                  "temperaturaMinima": 26,
+                  "precipitacionTotal": 4.7,
+                  "probabilidadMaximaPrecipitacion": 88,
+                  "vientoMaximo": 19.7,
+                  "diasConLluvia": 3,
+                  "codigoPredominante": 51,
+                  "condicionPredominante": "Llovizna ligera",
+                  "outdoorActivityRecommended": false
+                },
+                "avisos": [
+                  {
+                    "tipo": "precipitacion",
+                    "nivel": "precaucion",
+                    "mensaje": "Lluvia probable (88% y 4.7 mm acumulados). Lleva impermeable."
+                  }
+                ]
+              }
+            ],
+            "daily": [
+              {
+                "date": "2026-12-05",
+                "temperatureMax": 34.1,
+                "temperatureMin": 26.1,
+                "precipitationProbabilityMax": 10,
+                "precipitationSum": 0.4,
+                "windSpeedMax": 18.8,
+                "weatherCode": 51,
+                "condition": "Llovizna ligera",
+                "category": "llovizna",
+                "advisory": "informativo",
+                "travelNote": "Lleva impermeable para caminatas cortas.",
+                "outdoorActivityRecommended": true
+              },
+              {
+                "date": "2026-12-06",
+                "temperatureMax": 31.8,
+                "temperatureMin": 26.7,
+                "precipitationProbabilityMax": 80,
+                "precipitationSum": 2.9,
+                "windSpeedMax": 12.5,
+                "weatherCode": 80,
+                "condition": "Chubascos ligeros",
+                "category": "lluvia",
+                "advisory": "informativo",
+                "travelNote": "Lleva impermeable; los chubascos suelen ser cortos.",
+                "outdoorActivityRecommended": true
+              },
+              {
+                "date": "2026-12-07",
+                "temperatureMax": 32.5,
+                "temperatureMin": 26,
+                "precipitationProbabilityMax": 88,
+                "precipitationSum": 1.4,
+                "windSpeedMax": 19.7,
+                "weatherCode": 55,
+                "condition": "Llovizna intensa",
+                "category": "llovizna",
+                "advisory": "precaucion",
+                "travelNote": "Evita actividades prolongadas al aire libre.",
+                "outdoorActivityRecommended": false
+              }
+            ],
+            "error": null,
+            "cache": {
+              "hit": false,
+              "stale": false
+            }
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Clima forzar refresh",
+      "metodo": "GET",
+      "endpoint": "/api/weather?latitude=10.391&longitude=-75.479&forecastDays=2&refresh=true",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 con cache.hit false",
+      "resultado_obtenido": {
+        "http_status": 200,
+        "body": {
+          "success": true,
+          "message": "Pronostico disponible para las fechas solicitadas.",
+          "data": {
+            "status": "available",
+            "notice": "Pronostico disponible para las fechas solicitadas.",
+            "attribution": {
+              "provider": "Open-Meteo",
+              "url": "https://open-meteo.com/",
+              "license": "CC BY 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+              "notice": "Datos meteorologicos proporcionados por Open-Meteo (CC BY 4.0)."
+            },
+            "requested": {
+              "latitude": 10.391,
+              "longitude": -75.479,
+              "timezone": null,
+              "startDate": "2026-12-05",
+              "endDate": "2026-12-06",
+              "forecastDays": 2
+            },
+            "effective": {
+              "startDate": "2026-12-05",
+              "endDate": "2026-12-06",
+              "timezone": "auto",
+              "timezoneSource": "defecto",
+              "datesSource": "forecastDays"
+            },
+            "forecastAvailability": {
+              "status": "available",
+              "motivo": null,
+              "requestedStartDate": "2026-12-05",
+              "requestedEndDate": "2026-12-06",
+              "availableStartDate": "2026-12-05",
+              "availableEndDate": "2026-12-20",
+              "effectiveStartDate": "2026-12-05",
+              "effectiveEndDate": "2026-12-06",
+              "recommendedCheckDate": null,
+              "daysOutsideWindow": 0
+            },
+            "locations": [
+              {
+                "latitude": 10.439367,
+                "longitude": -75.50174,
+                "timezone": "America/Bogota",
+                "timezoneAbbreviation": "GMT-5",
+                "utcOffsetSeconds": -18000,
+                "elevation": 15,
+                "unidades": {
+                  "time": "iso8601",
+                  "temperature_2m_max": "°C",
+                  "temperature_2m_min": "°C",
+                  "precipitation_probability_max": "%",
+                  "precipitation_sum": "mm",
+                  "wind_speed_10m_max": "km/h",
+                  "weather_code": "wmo code"
+                },
+                "daily": [
+                  {
+                    "date": "2026-12-05",
+                    "temperatureMax": 34.1,
+                    "temperatureMin": 26.1,
+                    "precipitationProbabilityMax": 10,
+                    "precipitationSum": 0.4,
+                    "windSpeedMax": 18.8,
+                    "weatherCode": 51,
+                    "condition": "Llovizna ligera",
+                    "category": "llovizna",
+                    "advisory": "informativo",
+                    "travelNote": "Lleva impermeable para caminatas cortas.",
+                    "outdoorActivityRecommended": true
+                  },
+                  {
+                    "date": "2026-12-06",
+                    "temperatureMax": 31.8,
+                    "temperatureMin": 26.7,
+                    "precipitationProbabilityMax": 80,
+                    "precipitationSum": 2.9,
+                    "windSpeedMax": 12.5,
+                    "weatherCode": 80,
+                    "condition": "Chubascos ligeros",
+                    "category": "lluvia",
+                    "advisory": "informativo",
+                    "travelNote": "Lleva impermeable; los chubascos suelen ser cortos.",
+                    "outdoorActivityRecommended": true
+                  }
+                ],
+                "resumen": {
+                  "diasConDatos": 2,
+                  "temperaturaMaxima": 34.1,
+                  "temperaturaMinima": 26.1,
+                  "precipitacionTotal": 3.3,
+                  "probabilidadMaximaPrecipitacion": 80,
+                  "vientoMaximo": 18.8,
+                  "diasConLluvia": 2,
+                  "codigoPredominante": 51,
+                  "condicionPredominante": "Llovizna ligera",
+                  "outdoorActivityRecommended": true
+                },
+                "avisos": [
+                  {
+                    "tipo": "precipitacion",
+                    "nivel": "precaucion",
+                    "mensaje": "Lluvia probable (80% y 3.3 mm acumulados). Lleva impermeable."
+                  }
+                ]
+              }
+            ],
+            "daily": [
+              {
+                "date": "2026-12-05",
+                "temperatureMax": 34.1,
+                "temperatureMin": 26.1,
+                "precipitationProbabilityMax": 10,
+                "precipitationSum": 0.4,
+                "windSpeedMax": 18.8,
+                "weatherCode": 51,
+                "condition": "Llovizna ligera",
+                "category": "llovizna",
+                "advisory": "informativo",
+                "travelNote": "Lleva impermeable para caminatas cortas.",
+                "outdoorActivityRecommended": true
+              },
+              {
+                "date": "2026-12-06",
+                "temperatureMax": 31.8,
+                "temperatureMin": 26.7,
+                "precipitationProbabilityMax": 80,
+                "precipitationSum": 2.9,
+                "windSpeedMax": 12.5,
+                "weatherCode": 80,
+                "condition": "Chubascos ligeros",
+                "category": "lluvia",
+                "advisory": "informativo",
+                "travelNote": "Lleva impermeable; los chubascos suelen ser cortos.",
+                "outdoorActivityRecommended": true
+              }
+            ],
+            "error": null,
+            "cache": {
+              "hit": false,
+              "stale": false
+            }
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Validación latitud inválida",
+      "metodo": "GET",
+      "endpoint": "/api/weather?latitude=999&longitude=-75.479",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "400 VALIDACION",
+      "resultado_obtenido": {
+        "http_status": 400,
+        "body": {
+          "success": false,
+          "message": "La latitud en la posicion 1 debe estar entre -90 y 90.",
+          "data": {
+            "error": {
+              "code": "VALIDACION",
+              "message": "La latitud en la posicion 1 debe estar entre -90 y 90.",
+              "httpStatus": 400
+            },
+            "attribution": {
+              "provider": "Open-Meteo",
+              "url": "https://open-meteo.com/",
+              "license": "CC BY 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+              "notice": "Datos meteorologicos proporcionados por Open-Meteo (CC BY 4.0)."
+            }
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Validación parámetro faltante",
+      "metodo": "GET",
+      "endpoint": "/api/weather?longitude=-75.479",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "400 VALIDACION latitude obligatorio",
+      "resultado_obtenido": {
+        "http_status": 400,
+        "body": {
+          "success": false,
+          "message": "El parametro \"latitude\" es obligatorio.",
+          "data": {
+            "error": {
+              "code": "VALIDACION",
+              "message": "El parametro \"latitude\" es obligatorio.",
+              "httpStatus": 400
+            },
+            "attribution": {
+              "provider": "Open-Meteo",
+              "url": "https://open-meteo.com/",
+              "license": "CC BY 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+              "notice": "Datos meteorologicos proporcionados por Open-Meteo (CC BY 4.0)."
+            }
+          }
+        }
+      },
+      "estado": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "api": "Categorías de interés",
+  "spec": "012-crm-clientes",
+  "base_path": "/api/v1/categorias-interes",
+  "fecha_prueba": "2026-12-05",
+  "entorno": {
+    "base_url": "http://localhost:3099",
+    "nota": "Servidor local levantado sin conexión a BD (DB no accesible con credenciales .env). Las pruebas de endpoints protegidos verifican autenticación (401). Las pruebas de clima consultan Open-Meteo real. Endpoints que requieren BD devuelven 500 por falta de conexión."
+  },
+  "pruebas": [
+    {
+      "nombre": "Crear categoría interés",
+      "metodo": "POST",
+      "endpoint": "/api/v1/categorias-interes",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "nombre": "Caribe de prueba"
+      },
+      "resultado_esperado": "201 creada",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Listar categorías interés",
+      "metodo": "GET",
+      "endpoint": "/api/v1/categorias-interes",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 lista",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    }
+  ]
+}

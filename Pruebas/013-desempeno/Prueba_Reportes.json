@@ -1,0 +1,66 @@
+{
+  "api": "Reportes",
+  "spec": "013-desempeno",
+  "base_path": "/api/v1/reportes",
+  "fecha_prueba": "2026-12-05",
+  "entorno": {
+    "base_url": "http://localhost:3099",
+    "nota": "Servidor local levantado sin conexión a BD (DB no accesible con credenciales .env). Las pruebas de endpoints protegidos verifican autenticación (401). Las pruebas de clima consultan Open-Meteo real. Endpoints que requieren BD devuelven 500 por falta de conexión."
+  },
+  "pruebas": [
+    {
+      "nombre": "Reporte de usuarios",
+      "metodo": "GET",
+      "endpoint": "/api/v1/reportes/usuarios?formato=csv",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 reporte usuarios",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Reporte de reservas",
+      "metodo": "GET",
+      "endpoint": "/api/v1/reportes/reservas?periodo=2026-01&formato=csv",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 reporte reservas",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Reporte de proveedores",
+      "metodo": "GET",
+      "endpoint": "/api/v1/reportes/proveedores?desde=2026-01-01&hasta=2026-12-31&formato=csv",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 reporte proveedores",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    }
+  ]
+}

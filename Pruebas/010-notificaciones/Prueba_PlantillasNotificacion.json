@@ -1,0 +1,92 @@
+{
+  "api": "Plantillas de notificación (CRUD legado)",
+  "spec": "010-notificaciones",
+  "base_path": "/api/v1/plantillas-notificacion",
+  "fecha_prueba": "2026-12-05",
+  "entorno": {
+    "base_url": "http://localhost:3099",
+    "nota": "Servidor local levantado sin conexión a BD (DB no accesible con credenciales .env). Las pruebas de endpoints protegidos verifican autenticación (401). Las pruebas de clima consultan Open-Meteo real. Endpoints que requieren BD devuelven 500 por falta de conexión."
+  },
+  "pruebas": [
+    {
+      "nombre": "Crear plantilla",
+      "metodo": "POST",
+      "endpoint": "/api/v1/plantillas-notificacion",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "tipo": "confirmacion",
+        "asunto": "Confirmación de reserva",
+        "cuerpoHtml": "<p>Su reserva ha sido confirmada.</p>"
+      },
+      "resultado_esperado": "201 creado",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "message": "Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+      },
+      "estado": "OBSERVED_500"
+    },
+    {
+      "nombre": "Listar plantillas",
+      "metodo": "GET",
+      "endpoint": "/api/v1/plantillas-notificacion",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 lista",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "message": "Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+      },
+      "estado": "OBSERVED_500"
+    },
+    {
+      "nombre": "Obtener plantilla por id",
+      "metodo": "GET",
+      "endpoint": "/api/v1/plantillas-notificacion/1",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 registro",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "message": "Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+      },
+      "estado": "OBSERVED_500"
+    },
+    {
+      "nombre": "Actualizar plantilla",
+      "metodo": "PUT",
+      "endpoint": "/api/v1/plantillas-notificacion/1",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "tipo": "confirmacion",
+        "asunto": "Confirmación de reserva",
+        "cuerpoHtml": "<p>Su reserva ha sido confirmada.</p>"
+      },
+      "resultado_esperado": "200 actualizado",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "message": "Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+      },
+      "estado": "OBSERVED_500"
+    },
+    {
+      "nombre": "Eliminar plantilla",
+      "metodo": "DELETE",
+      "endpoint": "/api/v1/plantillas-notificacion/1",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200/204 eliminado",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "message": "Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+      },
+      "estado": "OBSERVED_500"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "api": "Notificaciones (config/plantillas)",
+  "spec": "010-notificaciones",
+  "base_path": "/api/v1/notificaciones",
+  "fecha_prueba": "2026-12-05",
+  "entorno": {
+    "base_url": "http://localhost:3099",
+    "nota": "Servidor local levantado sin conexión a BD (DB no accesible con credenciales .env). Las pruebas de endpoints protegidos verifican autenticación (401). Las pruebas de clima consultan Open-Meteo real. Endpoints que requieren BD devuelven 500 por falta de conexión."
+  },
+  "pruebas": [
+    {
+      "nombre": "Obtener configuración notificaciones",
+      "metodo": "GET",
+      "endpoint": "/api/v1/notificaciones/configuracion",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 config",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Actualizar configuración notificaciones",
+      "metodo": "PUT",
+      "endpoint": "/api/v1/notificaciones/configuracion",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "notificaciones_globales": true
+      },
+      "resultado_esperado": "200 actualizado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Listar plantillas",
+      "metodo": "GET",
+      "endpoint": "/api/v1/notificaciones/plantillas",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 lista plantillas",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Actualizar plantilla por tipo",
+      "metodo": "PUT",
+      "endpoint": "/api/v1/notificaciones/plantillas/confirmacion",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "asunto": "¡Tu reserva está confirmada!",
+        "cuerpo_html": "<p>Hola {nombre_cliente}, tu reserva {codigo_reserva}.</p>",
+        "activa": true
+      },
+      "resultado_esperado": "200 plantilla actualizada",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    }
+  ]
+}

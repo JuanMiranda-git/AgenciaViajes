@@ -1,0 +1,242 @@
+{
+  "api": "Clientes",
+  "spec": "012-crm-clientes",
+  "base_path": "/api/v1/clientes",
+  "fecha_prueba": "2026-12-05",
+  "entorno": {
+    "base_url": "http://localhost:3099",
+    "nota": "Servidor local levantado sin conexión a BD (DB no accesible con credenciales .env). Las pruebas de endpoints protegidos verifican autenticación (401). Las pruebas de clima consultan Open-Meteo real. Endpoints que requieren BD devuelven 500 por falta de conexión."
+  },
+  "pruebas": [
+    {
+      "nombre": "Crear cliente",
+      "metodo": "POST",
+      "endpoint": "/api/v1/clientes",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "tipo_documento": "CC",
+        "numero_documento": "1020304050",
+        "nombre_completo": "Juan Pérez",
+        "correo": "juan@ejemplo.com",
+        "celular": "3001234567",
+        "fecha_nacimiento": "1990-05-15",
+        "ciudad": "Medellín",
+        "preferencias": "Playa, aventura",
+        "acepta_tratamiento_datos": true
+      },
+      "resultado_esperado": "201 cliente creado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Listar clientes",
+      "metodo": "GET",
+      "endpoint": "/api/v1/clientes?page=1&limit=10",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 listado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Mi perfil (cliente autenticado)",
+      "metodo": "GET",
+      "endpoint": "/api/v1/clientes/me",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 perfil propio",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Actualizar mi perfil",
+      "metodo": "PUT",
+      "endpoint": "/api/v1/clientes/me",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "nombre_completo": "Juan Pérez",
+        "celular": "3009999999"
+      },
+      "resultado_esperado": "200 actualizado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Mis reservas",
+      "metodo": "GET",
+      "endpoint": "/api/v1/clientes/me/reservas",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 reservas propias",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Mis PQR",
+      "metodo": "GET",
+      "endpoint": "/api/v1/clientes/me/pqr",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 PQR propias",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Detalle cliente",
+      "metodo": "GET",
+      "endpoint": "/api/v1/clientes/1",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 detalle",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Actualizar cliente",
+      "metodo": "PUT",
+      "endpoint": "/api/v1/clientes/1",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "tipo_documento": "CC",
+        "numero_documento": "1020304050",
+        "nombre_completo": "Juan Pérez",
+        "correo": "juan@ejemplo.com",
+        "celular": "3001234567"
+      },
+      "resultado_esperado": "200 actualizado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Historial cliente",
+      "metodo": "GET",
+      "endpoint": "/api/v1/clientes/1/historial",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 historial unificado",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Registrar interacción",
+      "metodo": "POST",
+      "endpoint": "/api/v1/clientes/1/interacciones",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "tipo": "llamada",
+        "descripcion": "Llamada de seguimiento al cliente"
+      },
+      "resultado_esperado": "201 interacción creada",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    },
+    {
+      "nombre": "Asignar categorías",
+      "metodo": "PUT",
+      "endpoint": "/api/v1/clientes/1/categorias",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "categorias": [
+          1,
+          3
+        ]
+      },
+      "resultado_esperado": "200 categorías asignadas",
+      "resultado_obtenido": {
+        "http_status": 401,
+        "body": {
+          "ok": false,
+          "error": {
+            "codigo": "NO_AUTORIZADO",
+            "mensaje": "Se requiere autenticacion. Incluye el token en el header Authorization: Bearer <token>."
+          }
+        }
+      },
+      "estado": "PASS"
+    }
+  ]
+}

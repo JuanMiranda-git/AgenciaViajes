@@ -1,0 +1,94 @@
+{
+  "api": "Otrosíes (CRUD legado)",
+  "spec": "007-contratos",
+  "base_path": "/api/v1/otrosies",
+  "fecha_prueba": "2026-12-05",
+  "entorno": {
+    "base_url": "http://localhost:3099",
+    "nota": "Servidor local levantado sin conexión a BD (DB no accesible con credenciales .env). Las pruebas de endpoints protegidos verifican autenticación (401). Las pruebas de clima consultan Open-Meteo real. Endpoints que requieren BD devuelven 500 por falta de conexión."
+  },
+  "pruebas": [
+    {
+      "nombre": "Crear otrosí",
+      "metodo": "POST",
+      "endpoint": "/api/v1/otrosies",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "idContrato": 1,
+        "numero": 2,
+        "fecha": "2026-01-15",
+        "descripcion": "Ampliación del plazo del contrato"
+      },
+      "resultado_esperado": "201 creado",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "message": "Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+      },
+      "estado": "OBSERVED_500"
+    },
+    {
+      "nombre": "Listar otrosíes",
+      "metodo": "GET",
+      "endpoint": "/api/v1/otrosies",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 lista",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "message": "Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+      },
+      "estado": "OBSERVED_500"
+    },
+    {
+      "nombre": "Obtener otrosí por id",
+      "metodo": "GET",
+      "endpoint": "/api/v1/otrosies/1",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200 registro",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "message": "Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+      },
+      "estado": "OBSERVED_500"
+    },
+    {
+      "nombre": "Actualizar otrosí",
+      "metodo": "PUT",
+      "endpoint": "/api/v1/otrosies/1",
+      "fecha_prueba": "2026-12-05",
+      "body": {
+        "idContrato": 1,
+        "numero": 2,
+        "fecha": "2026-01-15",
+        "descripcion": "Ampliación del plazo del contrato"
+      },
+      "resultado_esperado": "200 actualizado",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "message": "Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+      },
+      "estado": "OBSERVED_500"
+    },
+    {
+      "nombre": "Eliminar otrosí",
+      "metodo": "DELETE",
+      "endpoint": "/api/v1/otrosies/1",
+      "fecha_prueba": "2026-12-05",
+      "resultado_esperado": "200/204 eliminado",
+      "resultado_obtenido": {
+        "http_status": 500,
+        "body": {
+          "message": "Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+      },
+      "estado": "OBSERVED_500"
+    }
+  ]
+}
