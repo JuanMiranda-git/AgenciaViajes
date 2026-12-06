@@ -1,5 +1,7 @@
 # Plan de implementación — Gestión de usuarios
 
+> **Cómo leer este documento.** Las secciones iniciales son comunes. La **PARTE A — BACKEND** cubre la API REST y la **PARTE B — FRONTEND** cubre la interfaz web. Cada parte empieza con un encabezado de primer nivel y una franja de color.
+
 ## Información de la especificación
 
 - **Spec**: `002-gestion-usuarios`
@@ -21,6 +23,12 @@ Administra las cuentas del personal de la agencia y de los clientes. El correo e
 - Historia 5 — Ver el detalle de un usuario (Prioridad: P2) · HU-13
 - Historia 6 — Cambiar el estado de un usuario (Prioridad: P1) · HU-14
 - Historia 7 — Generar el reporte de usuarios (Prioridad: P3) · HU-15
+
+---
+
+# PARTE A — BACKEND (API REST · carpeta `BACKEND/`)
+
+> 🟦 **BACKEND.** Todo lo que sigue, hasta la línea «PARTE B — FRONTEND», describe la API REST (Node.js + Express + MySQL) de la carpeta `BACKEND/`.
 
 ## Plan de ejecución
 
@@ -93,3 +101,96 @@ Commits registrados en la rama de esta especificación (más reciente primero):
 | `e0ee000` | feat(002): gestion de usuarios - bcrypt, immutable email, last-admin guard, reports |
 | `4f95b7b` | feat(002-gestion-usuarios): gestion de usuarios |
 | `0cf0428` | chore: configuracion base, documentacion SRS y modulo Open-Meteo |
+
+---
+
+# PARTE B — FRONTEND (sitio web · carpeta `FRONTEND/`)
+
+> 🟩 **FRONTEND.** Desde aquí hasta el final, el documento describe la interfaz web de la carpeta `FRONTEND/`: HTML estático, CSS en tres capas y JavaScript con módulos ES, sin framework ni paso de compilación. Consume la API descrita en la Parte A.
+
+## B.1 Alcance del frontend
+
+Gestión de cuentas internas (crear, editar, activar o inactivar), consulta de la bitácora y del reporte de usuarios, y el perfil del administrador.
+
+## B.2 Pantallas
+
+| Página | Rol | Controlador (`HTML/JavaScript_Fetch/`) | Contenido |
+|---|---|---|---|
+| `HTML/Management_Dashboard/usuarios.html` | Administrador | `pages/mgmt-usuarios.page.js` + `core/bind.js` | Lista paginada (límite 20) con filtros `q`, `estado` y `rol`; columnas Nombre, Correo, Rol, Estado, Último acceso; modal `#modal-usuarios-crear`; Consultar por ID, Actualizar y Cambiar estado |
+| `HTML/Management_Dashboard/auditoria.html` | Administrador | `pages/mgmt-auditoria.page.js` | Reporte de usuarios y tabla CRUD de `bitacora` |
+| `HTML/Management_Dashboard/perfil.html` | Administrador | `pages/mgmt-perfil.page.js` | Datos de la cuenta propia con `usuarios.obtener` y el `sub` de la sesión |
+| `HTML/Management_Dashboard/index.html` | Administrador | `pages/mgmt-index.page.js` | Actividad reciente de la bitácora en el resumen |
+
+## B.3 Historias de usuario → interfaz
+
+| Historia | Dónde se resuelve en la interfaz | Operaciones |
+|---|---|---|
+| HU-09 Crear usuarios | Enlace «Nuevo registro en usuarios» → modal `#modal-usuarios-crear` | `usuarios.crear` |
+| HU-10 Listar usuarios | Gestión › Usuarios, lista paginada (20 por página) | `usuarios.listar` |
+| HU-11 Buscar usuarios | Filtros `q`, `estado` y `rol` de la lista | `usuarios.listar` |
+| HU-12 Editar un usuario | Formulario «Actualizar» | `usuarios.actualizar` |
+| HU-13 Ver el detalle | «Consultar por ID» y acción de fila; Gestión › Perfil para la cuenta propia | `usuarios.obtener` |
+| HU-14 Cambiar el estado | Formulario «Cambiar estado» con observación opcional | `usuarios.cambiarEstado` |
+| HU-15 Reporte de usuarios | Gestión › Auditoría, bloque «Reporte de usuarios» | `reportes.usuarios` |
+| Apoyo: bitácora de acciones | Gestión › Auditoría (tabla) y Resumen | `bitacora.*` |
+
+## B.4 Operaciones de la API consumidas
+
+Fuente: `FRONTEND/HTML/JavaScript_Fetch/endpoint-manifest.js` (11 operaciones de esta especificación). `PUBLIC*` = router genérico que hoy responde sin token. Cada operación tiene un wrapper y la consola de API de Gestión también puede ejecutarla.
+
+| Operación (`recurso.función`) | Método | Ruta | Acceso | Wrapper | Pantallas |
+|---|---|---|---|---|---|
+| `reportes.usuarios` | GET | `/api/v1/reportes/usuarios` | usuarios:ver | `reportes.fetch.js#usuarios` | `Management_Dashboard/auditoria.html` |
+| `usuarios.crear` | POST | `/api/v1/usuarios` | usuarios:crear | `usuarios.fetch.js#crear` | `Management_Dashboard/usuarios.html` |
+| `usuarios.listar` | GET | `/api/v1/usuarios` | usuarios:ver | `usuarios.fetch.js#listar` | `Management_Dashboard/usuarios.html` |
+| `usuarios.obtener` | GET | `/api/v1/usuarios/:id` | usuarios:ver | `usuarios.fetch.js#obtener` | `Management_Dashboard/perfil.html`, `Management_Dashboard/usuarios.html` |
+| `usuarios.actualizar` | PUT | `/api/v1/usuarios/:id` | usuarios:editar | `usuarios.fetch.js#actualizar` | `Management_Dashboard/usuarios.html` |
+| `usuarios.cambiarEstado` | PATCH | `/api/v1/usuarios/:id/estado` | usuarios:cambiar_estado | `usuarios.fetch.js#cambiarEstado` | `Management_Dashboard/usuarios.html` |
+| `bitacora.crear` | POST | `/api/v1/bitacora` | PUBLIC* | `bitacora.fetch.js#crear` | `Management_Dashboard/auditoria.html` |
+| `bitacora.listar` | GET | `/api/v1/bitacora` | PUBLIC* | `bitacora.fetch.js#listar` | `Management_Dashboard/auditoria.html`, `Management_Dashboard/index.html` |
+| `bitacora.obtener` | GET | `/api/v1/bitacora/:id` | PUBLIC* | `bitacora.fetch.js#obtener` | `Management_Dashboard/auditoria.html` |
+| `bitacora.actualizar` | PUT | `/api/v1/bitacora/:id` | PUBLIC* | `bitacora.fetch.js#actualizar` | `Management_Dashboard/auditoria.html` |
+| `bitacora.eliminar` | DELETE | `/api/v1/bitacora/:id` | PUBLIC* | `bitacora.fetch.js#eliminar` | `Management_Dashboard/auditoria.html` |
+
+## B.5 Plan de ejecución (frontend)
+
+### 1. Preparación
+Leer la Parte A y `spec.md`, confirmar en `BACKEND/src/config/app.js` y en `BACKEND/src/routes/` las rutas, permisos y cuerpos, y registrar cada operación en `endpoint-manifest.js`.
+
+### 2. Capa de acceso a la API
+Un wrapper por recurso (`bitacora.fetch.js`, `reportes.fetch.js`, `usuarios.fetch.js`). Cada función llama a `request()` de `core/http.js`, el único archivo con `fetch`. `http.js` normaliza el sobre (`main`, `crud` o `weather`) a `{ ok, status, data, meta, mensaje, error }` y devuelve `blob` para los PDF.
+
+### 3. Maquetación
+Páginas: `HTML/Management_Dashboard/usuarios.html`, `HTML/Management_Dashboard/auditoria.html`, `HTML/Management_Dashboard/perfil.html`, `HTML/Management_Dashboard/index.html`. HTML semántico con regiones `data-state` y vistas `[data-estado-vista]` (idle, loading, empty, error, ready), plantillas `<template>` para las filas y modales `:target` para crear.
+
+### 4. Enlace de datos
+Listas declarativas `section.o-crud[data-list="recurso.función"]` con `data-autoload`, `data-paginated` y filtros `form.m-filtros`; acciones `form[data-action]` con `data-params`, `data-refresh` y `data-result`. `core/bind.js` las conecta; el controlador de página solo agrega lo específico.
+
+### 5. Acceso y sesión
+Guarda de rol al cargar la página (`guard-*.page.js`, `requireRole`). El token viaja en `Authorization: Bearer`; ante un 401 se cierra la sesión y se vuelve a `login.html?motivo=sesion-expirada`. Los permisos finos los aplica el backend (403).
+
+### 6. Estilos
+Solo clases existentes de las capas `CSS/01_atoms`, `02_molecules` y `03_organisms`, con los tokens de `a01-root.css` (diseño Quiet Luxury, `FRONTEND/docs/design.md`). JavaScript no asigna clases ni estilos: solo texto, `data-*` y `aria-*`.
+
+### 7. Pruebas y verificación
+`node tools/verify-coverage.mjs` (191/191), recorrido manual con `FRONTEND/docs/qa-checklist.md`, estados vacío/error/cargando, anchos de 320 a 1440 px sin desbordamiento, y `sloplint` sin FAIL.
+
+### 8. Documentación y cierre
+Actualizar `FRONTEND/docs/endpoint-coverage.md`, `api-contract-notes.md` (hallazgos), el `README.md` de la raíz, `PROJECT_GUIDE.md` y este plan.
+
+## B.6 Reglas de interfaz
+
+- Cada región de datos expone su estado en `data-state`; los mensajes de error vienen del backend y se muestran sin inventar texto.
+- Las acciones destructivas exigen la casilla `_confirmar`.
+- La contraseña inicial se escribe en un campo `type="password"` y nunca se muestra en la lista.
+- «Cambiar estado» admite una observación opcional; el resultado se muestra en la región `data-result` del formulario.
+- El perfil del administrador lee `sub` desde `core/session.js`; no hay edición del perfil propio en esta pantalla.
+
+## B.7 Limitaciones y pendientes
+
+- El router genérico `/bitacora` responde sin token (G4).
+- Las pantallas de Gestión y Agente se verificaron en maquetación; falta la verificación en vivo con cuentas de administrador y agente.
+
+## B.8 Estado
+
+Implementado en `FRONTEND/`. Las 11 operaciones de esta especificación tienen wrapper y pantalla (verificado con `tools/verify-coverage.mjs`). Visión general en el `README.md` de la raíz; detalle técnico (consumo de la API, endpoints y pantallas) en `PROJECT_GUIDE.md`.

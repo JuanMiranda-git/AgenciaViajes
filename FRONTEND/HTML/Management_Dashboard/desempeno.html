@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desempeño | Panel de gestión | Tours Out Here</title>
+  <meta name="description" content="Reportes de reservas y proveedores, encuestas e informes de desempeño.">
+  <meta name="theme-color" content="#000338">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/playfair-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ebgaramond-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/CSS/01_atoms/a01-root.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a02-typography.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a03-buttons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a04-forms.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a05-badges.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a06-icons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a07-avatars.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a08-skeletons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a09-dividers.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a10-guard.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m01-nav.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m02-dropdown.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m03-hero.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m04-weather-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m05-package-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m06-search-filters.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m07-form-field.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m08-data-table.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m09-pagination.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m10-alert.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m11-modal.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m12-tabs.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m13-stat-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m14-empty-state.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m15-breadcrumb.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o01-site-header.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o02-site-footer.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o03-dashboard-shell.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o04-card-grid.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o05-crud-panel.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o06-auth-panel.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o07-weather-section.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o08-featured-packages.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o09-pqr-section.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o10-dashboard-overview.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o11-itinerary-timeline.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o12-notification-list.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o13-api-console.css">
+  <script type="module" src="/HTML/JavaScript_Fetch/pages/mgmt-desempeno.page.js"></script>
+</head>
+<body>
+<a class="a-saltar" href="#contenido">Saltar al contenido</a>
+<div class="o-panel">
+  <input class="o-panel__toggle" type="checkbox" id="menu-panel" aria-label="Mostrar el menú del panel">
+  <aside class="o-panel__lateral">
+    <div class="o-panel__cabeza-movil">
+      <a class="o-panel__marca" href="/index.html" aria-label="Tours Out Here, sitio público">
+        <img class="a-marca" src="/img/favicon.svg" alt="" width="36" height="36">
+        <span>
+          <span class="a-wordmark">Tours Out Here</span>
+          <span class="o-panel__area">Panel de gestión</span>
+        </span>
+      </a>
+      <label class="o-panel__abrir" for="menu-panel" aria-hidden="true">Menú</label>
+    </div>
+    <nav class="o-panel__nav" aria-label="Panel de gestión">
+        <div class="o-panel__grupo">
+          
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/index.html">Resumen</a></li>
+            <li><a href="/HTML/Management_Dashboard/api-console.html">Consola de API</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Comercial</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/paquetes.html">Paquetes</a></li>
+            <li><a href="/HTML/Management_Dashboard/itinerarios.html">Itinerarios</a></li>
+            <li><a href="/HTML/Management_Dashboard/reservas.html">Reservas</a></li>
+            <li><a href="/HTML/Management_Dashboard/ventas-pagos.html">Ventas y pagos</a></li>
+            <li><a href="/HTML/Management_Dashboard/clientes.html">Clientes</a></li>
+            <li><a href="/HTML/Management_Dashboard/pqr.html">PQR</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Operación</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/proveedores.html">Proveedores</a></li>
+            <li><a href="/HTML/Management_Dashboard/contratos.html">Contratos</a></li>
+            <li><a href="/HTML/Management_Dashboard/transporte.html">Transporte</a></li>
+            <li><a href="/HTML/Management_Dashboard/clima.html">Clima</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Sistema</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/usuarios.html">Usuarios</a></li>
+            <li><a href="/HTML/Management_Dashboard/roles-permisos.html">Roles y permisos</a></li>
+            <li><a href="/HTML/Management_Dashboard/notificaciones.html">Notificaciones</a></li>
+            <li><a href="/HTML/Management_Dashboard/desempeno.html" aria-current="page">Desempeño</a></li>
+            <li><a href="/HTML/Management_Dashboard/auditoria.html">Auditoría</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Cuenta</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/perfil.html">Mi perfil</a></li>
+          </ul>
+        </div>
+    </nav>
+    <div class="o-panel__lateral-pie">
+      <p><a href="/index.html">Volver al sitio público</a></p>
+    </div>
+  </aside>
+  <div class="o-panel__trabajo">
+    <header class="o-panel__barra">
+      <h1 class="o-panel__titulo">Desempeño</h1>
+      <div class="o-panel__usuario">
+        <span class="o-panel__quien">
+          <strong data-sesion-nombre></strong>
+          <small data-sesion-rol></small>
+        </span>
+        <span class="a-avatar" data-sesion-iniciales aria-hidden="true"></span>
+        <button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="logout">Cerrar sesión</button>
+      </div>
+    </header>
+    <main class="o-panel__contenido" id="contenido">
+<p class="o-panel__intro">Reportes de reservas y proveedores, encuestas e informes de desempeño.</p>
+    <div class="m-tabs">
+      <input type="radio" name="pestanas" id="tab-reportes" checked><label for="tab-reportes">Reportes</label>
+      <input type="radio" name="pestanas" id="tab-desempeno"><label for="tab-desempeno">Retroalimentación e informes</label>
+      <input type="radio" name="pestanas" id="tab-encuestas"><label for="tab-encuestas">Encuestas</label>
+      <input type="radio" name="pestanas" id="tab-informesDesempeno"><label for="tab-informesDesempeno">Informes (tabla)</label>
+      <div class="m-tabs__panel">
+      <div class="o-bloque">
+    
+    <section class="o-bloque" id="ops-reportes" aria-labelledby="ops-reportes-t">
+      <h2 id="ops-reportes-t">Operaciones: reportes</h2>
+      <div class="o-operaciones">
+      <article class="o-operacion o-operacion--ancha" id="op-reportes-reservas" aria-labelledby="op-reportes-reservas-t">
+        <h3 id="op-reportes-reservas-t">Reporte de reservas</h3>
+        <p class="o-operacion__ruta">GET /api/v1/reportes/reservas</p>
+        <form class="m-form m-form--app" id="form-reportes-reservas" data-action="reportes.reservas" data-result="det-reportes-reservas" data-autorun novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-reportes-reservas-desde">Desde <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="date" id="form-reportes-reservas-desde" name="desde" data-type="text" autocomplete="off" aria-describedby="form-reportes-reservas-desde-error">
+            
+            <p class="a-error" id="form-reportes-reservas-desde-error" data-error-for="desde"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-reportes-reservas-hasta">Hasta <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="date" id="form-reportes-reservas-hasta" name="hasta" data-type="text" autocomplete="off" aria-describedby="form-reportes-reservas-hasta-error">
+            
+            <p class="a-error" id="form-reportes-reservas-hasta-error" data-error-for="hasta"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-reportes-reservas-paquete">Paquete <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="number" id="form-reportes-reservas-paquete" name="paquete" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" aria-describedby="form-reportes-reservas-paquete-error">
+            
+            <p class="a-error" id="form-reportes-reservas-paquete-error" data-error-for="paquete"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-reportes-reservas-estado">Estado <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="form-reportes-reservas-estado" name="estado" data-type="text" autocomplete="off" aria-describedby="form-reportes-reservas-estado-error">
+            
+            <p class="a-error" id="form-reportes-reservas-estado-error" data-error-for="estado"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Consultar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <div class="o-detalle" id="det-reportes-reservas" aria-live="polite"><div data-role="detalle"></div></div>
+      </article>
+      <article class="o-operacion o-operacion--ancha" id="op-reportes-proveedores" aria-labelledby="op-reportes-proveedores-t">
+        <h3 id="op-reportes-proveedores-t">Reporte de proveedores</h3>
+        <p class="o-operacion__ruta">GET /api/v1/reportes/proveedores</p>
+        <form class="m-form m-form--app" id="form-reportes-proveedores" data-action="reportes.proveedores" data-result="det-reportes-proveedores" data-autorun novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-reportes-proveedores-desde">Desde <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="date" id="form-reportes-proveedores-desde" name="desde" data-type="text" autocomplete="off" aria-describedby="form-reportes-proveedores-desde-error">
+            
+            <p class="a-error" id="form-reportes-proveedores-desde-error" data-error-for="desde"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-reportes-proveedores-hasta">Hasta <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="date" id="form-reportes-proveedores-hasta" name="hasta" data-type="text" autocomplete="off" aria-describedby="form-reportes-proveedores-hasta-error">
+            
+            <p class="a-error" id="form-reportes-proveedores-hasta-error" data-error-for="hasta"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-reportes-proveedores-proveedor">Proveedor <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="number" id="form-reportes-proveedores-proveedor" name="proveedor" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" aria-describedby="form-reportes-proveedores-proveedor-error">
+            
+            <p class="a-error" id="form-reportes-proveedores-proveedor-error" data-error-for="proveedor"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Consultar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <div class="o-detalle" id="det-reportes-proveedores" aria-live="polite"><div data-role="detalle"></div></div>
+      </article>
+      </div>
+    </section>
+      </div>
+      </div>
+      <div class="m-tabs__panel">
+      <div class="o-bloque">
+    <section class="o-crud" id="lista-desempeno-retroalimentacion" data-list="desempeno.retroalimentacion" data-id-field="id_encuesta" data-autoload data-paginated data-limit="20" data-state="loading" aria-labelledby="lista-desempeno-retroalimentacion-titulo">
+      <div class="o-crud__cabeza">
+        <div>
+          <h2 id="lista-desempeno-retroalimentacion-titulo">Retroalimentación</h2>
+          <p><span class="o-crud__total" data-role="total">0</span> registros</p>
+          <p class="o-operacion__ruta">GET /api/v1/desempeno/retroalimentacion</p>
+        </div>
+        <div class="o-crud__acciones"></div>
+      </div>
+      <form class="m-filtros m-filtros--app" data-filter role="search" aria-label="Filtrar retroalimentación">
+        <div class="m-campo">
+            <label class="a-label" for="f-desempeno-retroalimentacion-desde">Desde <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="date" id="f-desempeno-retroalimentacion-desde" name="desde" data-type="text" autocomplete="off" aria-describedby="f-desempeno-retroalimentacion-desde-error">
+            
+            <p class="a-error" id="f-desempeno-retroalimentacion-desde-error" data-error-for="desde"></p>
+          </div>
+        <div class="m-campo">
+            <label class="a-label" for="f-desempeno-retroalimentacion-hasta">Hasta <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="date" id="f-desempeno-retroalimentacion-hasta" name="hasta" data-type="text" autocomplete="off" aria-describedby="f-desempeno-retroalimentacion-hasta-error">
+            
+            <p class="a-error" id="f-desempeno-retroalimentacion-hasta-error" data-error-for="hasta"></p>
+          </div>
+        <div class="m-campo">
+            <label class="a-label" for="f-desempeno-retroalimentacion-categoria">Categoría <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="f-desempeno-retroalimentacion-categoria" name="categoria" data-type="text" autocomplete="off" aria-describedby="f-desempeno-retroalimentacion-categoria-error">
+            
+            <p class="a-error" id="f-desempeno-retroalimentacion-categoria-error" data-error-for="categoria"></p>
+          </div>
+        <div class="m-campo">
+            <label class="a-label" for="f-desempeno-retroalimentacion-paquete">Paquete <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="number" id="f-desempeno-retroalimentacion-paquete" name="paquete" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" aria-describedby="f-desempeno-retroalimentacion-paquete-error">
+            
+            <p class="a-error" id="f-desempeno-retroalimentacion-paquete-error" data-error-for="paquete"></p>
+          </div>
+        <div class="m-filtros__accion"><button class="a-btn a-btn--secundario a-btn--compacto" type="submit">Filtrar</button></div>
+      </form>
+      <div data-estado-vista="idle" class="m-vacio"><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="loading" aria-hidden="true"><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--corta"></span></div>
+      <div data-estado-vista="empty" class="m-vacio"><p class="m-vacio__titulo">Sin registros</p><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
+      <div class="m-tabla m-tabla--apilable">
+        <table>
+          <thead><tr></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <nav class="m-paginacion" data-role="paginacion" aria-label="Paginación">
+        <span data-role="pagina-actual"></span>
+        <span class="m-paginacion__botones"><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-page="prev">Anterior</button><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-page="next">Siguiente</button></span>
+      </nav>
+    </section>
+    <section class="o-bloque" id="ops-desempeno" aria-labelledby="ops-desempeno-t">
+      <h2 id="ops-desempeno-t">Operaciones: retroalimentación e informes</h2>
+      <div class="o-operaciones">
+      <article class="o-operacion o-operacion--ancha" id="op-desempeno-generarInforme" aria-labelledby="op-desempeno-generarInforme-t">
+        <h3 id="op-desempeno-generarInforme-t">Generar un informe</h3>
+        <p class="o-operacion__ruta">POST /api/v1/desempeno/informes</p>
+        <form class="m-form m-form--app" id="form-desempeno-generarInforme" data-action="desempeno.generarInforme" data-refresh="lista-desempeno-retroalimentacion" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-desempeno-generarInforme-tipo">Tipo</label>
+            <input class="a-input" type="text" id="form-desempeno-generarInforme-tipo" name="tipo" data-type="text" autocomplete="off" required aria-describedby="form-desempeno-generarInforme-tipo-error">
+            
+            <p class="a-error" id="form-desempeno-generarInforme-tipo-error" data-error-for="tipo"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-desempeno-generarInforme-periodo_inicio">Período inicio</label>
+            <input class="a-input" type="date" id="form-desempeno-generarInforme-periodo_inicio" name="periodo_inicio" data-type="text" autocomplete="off" required aria-describedby="form-desempeno-generarInforme-periodo_inicio-error">
+            
+            <p class="a-error" id="form-desempeno-generarInforme-periodo_inicio-error" data-error-for="periodo_inicio"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-desempeno-generarInforme-periodo_fin">Período fin</label>
+            <input class="a-input" type="date" id="form-desempeno-generarInforme-periodo_fin" name="periodo_fin" data-type="text" autocomplete="off" required aria-describedby="form-desempeno-generarInforme-periodo_fin-error">
+            
+            <p class="a-error" id="form-desempeno-generarInforme-periodo_fin-error" data-error-for="periodo_fin"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-label" for="form-desempeno-generarInforme-recomendaciones">Recomendaciones <span class="a-label__opcional">(opcional)</span></label>
+            <textarea class="a-textarea" id="form-desempeno-generarInforme-recomendaciones" name="recomendaciones" data-type="text" rows="3" aria-describedby="form-desempeno-generarInforme-recomendaciones-error"></textarea>
+            
+            <p class="a-error" id="form-desempeno-generarInforme-recomendaciones-error" data-error-for="recomendaciones"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-label" for="form-desempeno-generarInforme-parametros">Parámetros (JSON) <span class="a-label__opcional">(opcional)</span></label>
+            <textarea class="a-textarea a-textarea--codigo" id="form-desempeno-generarInforme-parametros" name="parametros" data-type="json" rows="5" aria-describedby="form-desempeno-generarInforme-parametros-error"></textarea>
+            
+            <p class="a-error" id="form-desempeno-generarInforme-parametros-error" data-error-for="parametros"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Guardar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      <article class="o-operacion o-operacion--ancha" id="op-desempeno-obtenerInforme" aria-labelledby="op-desempeno-obtenerInforme-t">
+        <h3 id="op-desempeno-obtenerInforme-t">Consultar un informe</h3>
+        <p class="o-operacion__ruta">GET /api/v1/desempeno/informes/:id</p>
+        <form class="m-form m-form--app" id="form-desempeno-obtenerInforme" data-action="desempeno.obtenerInforme" data-params="id" data-result="det-desempeno-obtenerInforme" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-desempeno-obtenerInforme-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-desempeno-obtenerInforme-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-desempeno-obtenerInforme-id-error">
+            
+            <p class="a-error" id="form-desempeno-obtenerInforme-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-desempeno-obtenerInforme-formato">Formato <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="form-desempeno-obtenerInforme-formato" name="formato" data-type="text" autocomplete="off" aria-describedby="form-desempeno-obtenerInforme-formato-error">
+            
+            <p class="a-error" id="form-desempeno-obtenerInforme-formato-error" data-error-for="formato"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Consultar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <div class="o-detalle" id="det-desempeno-obtenerInforme" aria-live="polite"><div data-role="detalle"></div></div>
+      </article>
+      <article class="o-operacion" id="op-desempeno-enviarInforme" aria-labelledby="op-desempeno-enviarInforme-t">
+        <h3 id="op-desempeno-enviarInforme-t">Enviar un informe por correo</h3>
+        <p class="o-operacion__ruta">POST /api/v1/desempeno/informes/:id/envio</p>
+        <form class="m-form m-form--app" id="form-desempeno-enviarInforme" data-action="desempeno.enviarInforme" data-params="id" data-refresh="lista-desempeno-retroalimentacion" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-desempeno-enviarInforme-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-desempeno-enviarInforme-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-desempeno-enviarInforme-id-error">
+            
+            <p class="a-error" id="form-desempeno-enviarInforme-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-desempeno-enviarInforme-correo">Correo electrónico <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="email" id="form-desempeno-enviarInforme-correo" name="correo" data-type="text" autocomplete="email" aria-describedby="form-desempeno-enviarInforme-correo-error">
+            
+            <p class="a-error" id="form-desempeno-enviarInforme-correo-error" data-error-for="correo"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Guardar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      </div>
+    </section>
+      </div>
+      </div>
+      <div class="m-tabs__panel">
+      <div class="o-bloque">
+    <section class="o-crud" id="lista-encuestas-listarPendientes" data-list="encuestas.listarPendientes" data-id-field="id_encuesta" data-autoload data-paginated data-limit="20" data-state="loading" aria-labelledby="lista-encuestas-listarPendientes-titulo">
+      <div class="o-crud__cabeza">
+        <div>
+          <h2 id="lista-encuestas-listarPendientes-titulo">Encuestas por categorizar</h2>
+          <p><span class="o-crud__total" data-role="total">0</span> registros</p>
+          <p class="o-operacion__ruta">GET /api/v1/encuestas/pendientes</p>
+        </div>
+        <div class="o-crud__acciones"></div>
+      </div>
+      <div data-estado-vista="idle" class="m-vacio"><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="loading" aria-hidden="true"><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--corta"></span></div>
+      <div data-estado-vista="empty" class="m-vacio"><p class="m-vacio__titulo">Sin registros</p><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
+      <div class="m-tabla m-tabla--apilable">
+        <table>
+          <thead><tr><th scope="col" data-field="id_encuesta">ID</th><th scope="col" data-field="id_reserva">Reserva</th><th scope="col" data-field="calificacion" data-format="number">Calificación</th><th scope="col" data-field="comentario" data-format="truncate">Comentario</th><th scope="col" data-field="fecha" data-format="date">Fecha</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <nav class="m-paginacion" data-role="paginacion" aria-label="Paginación">
+        <span data-role="pagina-actual"></span>
+        <span class="m-paginacion__botones"><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-page="prev">Anterior</button><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-page="next">Siguiente</button></span>
+      </nav>
+    </section>
+    <section class="o-bloque" id="ops-encuestas" aria-labelledby="ops-encuestas-t">
+      <h2 id="ops-encuestas-t">Operaciones: encuestas</h2>
+      <div class="o-operaciones">
+      <article class="o-operacion" id="op-encuestas-categorizar" aria-labelledby="op-encuestas-categorizar-t">
+        <h3 id="op-encuestas-categorizar-t">Categorizar una encuesta</h3>
+        <p class="o-operacion__ruta">PATCH /api/v1/encuestas/:id/categoria</p>
+        <form class="m-form m-form--app" id="form-encuestas-categorizar" data-action="encuestas.categorizar" data-params="id" data-refresh="lista-encuestas-listarPendientes" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-encuestas-categorizar-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-encuestas-categorizar-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-encuestas-categorizar-id-error">
+            
+            <p class="a-error" id="form-encuestas-categorizar-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-encuestas-categorizar-categoria">Categoría</label>
+            <input class="a-input" type="text" id="form-encuestas-categorizar-categoria" name="categoria" data-type="text" autocomplete="off" required aria-describedby="form-encuestas-categorizar-categoria-error">
+            
+            <p class="a-error" id="form-encuestas-categorizar-categoria-error" data-error-for="categoria"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Guardar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      </div>
+    </section>
+      </div>
+      </div>
+      <div class="m-tabs__panel">
+      <div class="o-bloque">
+    <section class="o-crud" id="lista-informesDesempeno-listar" data-list="informesDesempeno.listar" data-id-field="id" data-autoload data-state="loading" aria-labelledby="lista-informesDesempeno-listar-titulo">
+      <div class="o-crud__cabeza">
+        <div>
+          <h2 id="lista-informesDesempeno-listar-titulo">Listado de informes (tabla)</h2>
+          <p><span class="o-crud__total" data-role="total">0</span> registros</p>
+          <p class="o-operacion__ruta">GET /api/v1/informes-desempeno</p>
+        </div>
+        <div class="o-crud__acciones"><a class="a-btn a-btn--compacto" href="#modal-informesDesempeno-crear">Nuevo registro en informes (tabla)</a></div>
+      </div>
+      <div data-estado-vista="idle" class="m-vacio"><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="loading" aria-hidden="true"><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--corta"></span></div>
+      <div data-estado-vista="empty" class="m-vacio"><p class="m-vacio__titulo">Sin registros</p><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
+      <div class="m-tabla m-tabla--apilable">
+        <table>
+          <thead><tr><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-informesDesempeno-obtener" data-fill-target="form-informesDesempeno-obtener" data-submit="form-informesDesempeno-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-informesDesempeno" data-fill-target="form-informesDesempeno-actualizar,form-informesDesempeno-eliminar">Seleccionar</a></template>
+      </div>
+      
+    </section>
+    <section class="o-bloque" id="ops-informesDesempeno" aria-labelledby="ops-informesDesempeno-t">
+      <h2 id="ops-informesDesempeno-t">Operaciones: informes (tabla)</h2>
+      <div class="o-operaciones">
+      <article class="o-operacion o-operacion--ancha" id="op-informesDesempeno-obtener" aria-labelledby="op-informesDesempeno-obtener-t">
+        <h3 id="op-informesDesempeno-obtener-t">Consultar por ID</h3>
+        <p class="o-operacion__ruta">GET /api/v1/informes-desempeno/:id</p>
+        <form class="m-form m-form--app" id="form-informesDesempeno-obtener" data-action="informesDesempeno.obtener" data-params="id" data-result="det-informesDesempeno-obtener" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-informesDesempeno-obtener-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-informesDesempeno-obtener-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-informesDesempeno-obtener-id-error">
+            
+            <p class="a-error" id="form-informesDesempeno-obtener-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Consultar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <div class="o-detalle" id="det-informesDesempeno-obtener" aria-live="polite"><div data-role="detalle"></div></div>
+      </article>
+      <article class="o-operacion o-operacion--ancha" id="op-informesDesempeno-actualizar" aria-labelledby="op-informesDesempeno-actualizar-t">
+        <h3 id="op-informesDesempeno-actualizar-t">Actualizar</h3>
+        <p class="o-operacion__ruta">PUT /api/v1/informes-desempeno/:id</p>
+        <form class="m-form m-form--app" id="form-informesDesempeno-actualizar" data-action="informesDesempeno.actualizar" data-params="id" data-refresh="lista-informesDesempeno-listar" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-informesDesempeno-actualizar-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-informesDesempeno-actualizar-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-informesDesempeno-actualizar-id-error">
+            
+            <p class="a-error" id="form-informesDesempeno-actualizar-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-informesDesempeno-actualizar-titulo">Titulo <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="form-informesDesempeno-actualizar-titulo" name="titulo" data-type="text" autocomplete="off" aria-describedby="form-informesDesempeno-actualizar-titulo-error">
+            
+            <p class="a-error" id="form-informesDesempeno-actualizar-titulo-error" data-error-for="titulo"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-informesDesempeno-actualizar-periodoInicio">Período inicio <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="date" id="form-informesDesempeno-actualizar-periodoInicio" name="periodoInicio" data-type="text" autocomplete="off" aria-describedby="form-informesDesempeno-actualizar-periodoInicio-error">
+            
+            <p class="a-error" id="form-informesDesempeno-actualizar-periodoInicio-error" data-error-for="periodoInicio"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-informesDesempeno-actualizar-periodoFin">Período fin <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="date" id="form-informesDesempeno-actualizar-periodoFin" name="periodoFin" data-type="text" autocomplete="off" aria-describedby="form-informesDesempeno-actualizar-periodoFin-error">
+            
+            <p class="a-error" id="form-informesDesempeno-actualizar-periodoFin-error" data-error-for="periodoFin"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-label" for="form-informesDesempeno-actualizar-metricas">Métricas (JSON) <span class="a-label__opcional">(opcional)</span></label>
+            <textarea class="a-textarea a-textarea--codigo" id="form-informesDesempeno-actualizar-metricas" name="metricas" data-type="json" rows="5" aria-describedby="form-informesDesempeno-actualizar-metricas-error"></textarea>
+            
+            <p class="a-error" id="form-informesDesempeno-actualizar-metricas-error" data-error-for="metricas"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-label" for="form-informesDesempeno-actualizar-recomendaciones">Recomendaciones <span class="a-label__opcional">(opcional)</span></label>
+            <textarea class="a-textarea" id="form-informesDesempeno-actualizar-recomendaciones" name="recomendaciones" data-type="text" rows="3" aria-describedby="form-informesDesempeno-actualizar-recomendaciones-error"></textarea>
+            
+            <p class="a-error" id="form-informesDesempeno-actualizar-recomendaciones-error" data-error-for="recomendaciones"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-informesDesempeno-actualizar-idUsuario">ID usuario <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="number" id="form-informesDesempeno-actualizar-idUsuario" name="idUsuario" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" aria-describedby="form-informesDesempeno-actualizar-idUsuario-error">
+            
+            <p class="a-error" id="form-informesDesempeno-actualizar-idUsuario-error" data-error-for="idUsuario"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-informesDesempeno-actualizar-fechaGeneracion">Fecha generación <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="datetime-local" id="form-informesDesempeno-actualizar-fechaGeneracion" name="fechaGeneracion" data-type="datetime" autocomplete="off" aria-describedby="form-informesDesempeno-actualizar-fechaGeneracion-error">
+            
+            <p class="a-error" id="form-informesDesempeno-actualizar-fechaGeneracion-error" data-error-for="fechaGeneracion"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Guardar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      <article class="o-operacion" id="op-informesDesempeno-eliminar" aria-labelledby="op-informesDesempeno-eliminar-t">
+        <h3 id="op-informesDesempeno-eliminar-t">Eliminar</h3>
+        <p class="o-operacion__ruta">DELETE /api/v1/informes-desempeno/:id</p>
+        <form class="m-form m-form--app" id="form-informesDesempeno-eliminar" data-action="informesDesempeno.eliminar" data-params="id" data-refresh="lista-informesDesempeno-listar" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-informesDesempeno-eliminar-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-informesDesempeno-eliminar-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-informesDesempeno-eliminar-id-error">
+            
+            <p class="a-error" id="form-informesDesempeno-eliminar-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-informesDesempeno-eliminar-confirmar"><input type="checkbox" id="form-informesDesempeno-eliminar-confirmar" name="_confirmar" required> <span>Confirmo esta acción; no se puede deshacer desde aquí.</span></label>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--peligro a-btn--compacto" type="submit">Eliminar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      </div>
+    </section>
+      </div>
+      </div>
+    </div>
+    
+    
+    
+    <section class="m-modal" id="modal-informesDesempeno-crear" aria-labelledby="modal-informesDesempeno-crear-titulo">
+      <div class="m-modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-informesDesempeno-crear-titulo">
+        <div class="m-modal__cabeza">
+          <div>
+            <h2 id="modal-informesDesempeno-crear-titulo">Nuevo registro en informes (tabla)</h2>
+            <span class="m-modal__registro"><code>POST /api/v1/informes-desempeno</code></span>
+          </div>
+          <a class="m-modal__cerrar" href="#cerrar" aria-label="Cerrar"><svg class="a-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></a>
+        </div>
+        <form class="m-form m-form--app" id="form-informesDesempeno-crear" data-action="informesDesempeno.crear" data-refresh="lista-informesDesempeno-listar" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-informesDesempeno-crear-titulo">Titulo</label>
+            <input class="a-input" type="text" id="form-informesDesempeno-crear-titulo" name="titulo" data-type="text" autocomplete="off" required aria-describedby="form-informesDesempeno-crear-titulo-error">
+            
+            <p class="a-error" id="form-informesDesempeno-crear-titulo-error" data-error-for="titulo"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-informesDesempeno-crear-periodoInicio">Período inicio</label>
+            <input class="a-input" type="date" id="form-informesDesempeno-crear-periodoInicio" name="periodoInicio" data-type="text" autocomplete="off" required aria-describedby="form-informesDesempeno-crear-periodoInicio-error">
+            
+            <p class="a-error" id="form-informesDesempeno-crear-periodoInicio-error" data-error-for="periodoInicio"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-informesDesempeno-crear-periodoFin">Período fin</label>
+            <input class="a-input" type="date" id="form-informesDesempeno-crear-periodoFin" name="periodoFin" data-type="text" autocomplete="off" required aria-describedby="form-informesDesempeno-crear-periodoFin-error">
+            
+            <p class="a-error" id="form-informesDesempeno-crear-periodoFin-error" data-error-for="periodoFin"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-label" for="form-informesDesempeno-crear-metricas">Métricas (JSON) <span class="a-label__opcional">(opcional)</span></label>
+            <textarea class="a-textarea a-textarea--codigo" id="form-informesDesempeno-crear-metricas" name="metricas" data-type="json" rows="5" aria-describedby="form-informesDesempeno-crear-metricas-error"></textarea>
+            
+            <p class="a-error" id="form-informesDesempeno-crear-metricas-error" data-error-for="metricas"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-label" for="form-informesDesempeno-crear-recomendaciones">Recomendaciones <span class="a-label__opcional">(opcional)</span></label>
+            <textarea class="a-textarea" id="form-informesDesempeno-crear-recomendaciones" name="recomendaciones" data-type="text" rows="3" aria-describedby="form-informesDesempeno-crear-recomendaciones-error"></textarea>
+            
+            <p class="a-error" id="form-informesDesempeno-crear-recomendaciones-error" data-error-for="recomendaciones"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-informesDesempeno-crear-idUsuario">ID usuario <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="number" id="form-informesDesempeno-crear-idUsuario" name="idUsuario" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" aria-describedby="form-informesDesempeno-crear-idUsuario-error">
+            
+            <p class="a-error" id="form-informesDesempeno-crear-idUsuario-error" data-error-for="idUsuario"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-informesDesempeno-crear-fechaGeneracion">Fecha generación <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="datetime-local" id="form-informesDesempeno-crear-fechaGeneracion" name="fechaGeneracion" data-type="datetime" autocomplete="off" aria-describedby="form-informesDesempeno-crear-fechaGeneracion-error">
+            
+            <p class="a-error" id="form-informesDesempeno-crear-fechaGeneracion-error" data-error-for="fechaGeneracion"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Crear</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+    </main>
+  </div>
+</div>
+</body>
+</html>

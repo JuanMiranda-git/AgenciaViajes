@@ -1,5 +1,7 @@
 # Plan de implementación — Medición del desempeño
 
+> **Cómo leer este documento.** Las secciones iniciales son comunes. La **PARTE A — BACKEND** cubre la API REST y la **PARTE B — FRONTEND** cubre la interfaz web. Cada parte empieza con un encabezado de primer nivel y una franja de color.
+
 ## Información de la especificación
 
 - **Spec**: `013-desempeno`
@@ -19,6 +21,12 @@ Recopila la retroalimentación de los clientes y genera reportes e indicadores s
 - Historia 3 — Generar informes personalizados (Prioridad: P2) · HU-71
 - Historia 4 — Generar reportes de reservas e ingresos (Prioridad: P2) · HU-72
 - Historia 5 — Consultar el tablero de indicadores (Prioridad: P2) · HU-73
+
+---
+
+# PARTE A — BACKEND (API REST · carpeta `BACKEND/`)
+
+> 🟦 **BACKEND.** Todo lo que sigue, hasta la línea «PARTE B — FRONTEND», describe la API REST (Node.js + Express + MySQL) de la carpeta `BACKEND/`.
 
 ## Plan de ejecución
 
@@ -93,3 +101,96 @@ Commits registrados en la rama de esta especificación (más reciente primero):
 | `63ca0a2` | feat(013): desempeno - encuestas, retroalimentacion, informes, reportes e indicadores |
 | `51409c6` | feat(013-desempeno): desempeno |
 | `0cf0428` | chore: configuracion base, documentacion SRS y modulo Open-Meteo |
+
+---
+
+# PARTE B — FRONTEND (sitio web · carpeta `FRONTEND/`)
+
+> 🟩 **FRONTEND.** Desde aquí hasta el final, el documento describe la interfaz web de la carpeta `FRONTEND/`: HTML estático, CSS en tres capas y JavaScript con módulos ES, sin framework ni paso de compilación. Consume la API descrita en la Parte A.
+
+## B.1 Alcance del frontend
+
+Encuestas de satisfacción del cliente, retroalimentación, informes de desempeño, reportes e indicadores.
+
+## B.2 Pantallas
+
+| Página | Rol | Controlador (`HTML/JavaScript_Fetch/`) | Contenido |
+|---|---|---|---|
+| `HTML/Personal_Dashboard/encuestas.html` | Cliente | `pages/personal-encuestas.page.js` | Lista de reservas propias y formulario de encuesta |
+| `HTML/Management_Dashboard/desempeno.html` | Administrador | `pages/mgmt-desempeno.page.js` + `core/bind.js` | Reportes de reservas y proveedores, retroalimentación, encuestas pendientes y categorizar, informes (generar, ver, enviar) y tabla de informes |
+| `HTML/Management_Dashboard/index.html` | Administrador | `pages/mgmt-index.page.js` | Indicadores en el resumen |
+| `HTML/Worker_Dashboard/desempeno.html` | Agente de viajes | `pages/worker.page.js` | Indicadores, retroalimentación y encuestas pendientes en solo lectura |
+
+## B.3 Historias de usuario → interfaz
+
+| Historia | Dónde se resuelve en la interfaz | Operaciones |
+|---|---|---|
+| HU-69 Responder encuesta | Personal › Encuestas | `encuestas.crear`, `clientes.obtenerPropiasReservas` |
+| HU-70 Retroalimentación y categorización | Gestión › Desempeño | `desempeno.retroalimentacion`, `encuestas.listarPendientes`, `encuestas.categorizar` |
+| HU-71 Informes de desempeño | Gestión › Desempeño | `desempeno.generarInforme`, `desempeno.obtenerInforme`, `desempeno.enviarInforme`, `informesDesempeno.*` |
+| HU-72 Reportes | Gestión › Desempeño | `reportes.reservas`, `reportes.proveedores` |
+| HU-73 Indicadores | Gestión › Resumen y Agente › Desempeño | `indicadores.obtener` |
+
+## B.4 Operaciones de la API consumidas
+
+Fuente: `FRONTEND/HTML/JavaScript_Fetch/endpoint-manifest.js` (15 operaciones de esta especificación). `PUBLIC*` = router genérico que hoy responde sin token. Cada operación tiene un wrapper y la consola de API de Gestión también puede ejecutarla.
+
+| Operación (`recurso.función`) | Método | Ruta | Acceso | Wrapper | Pantallas |
+|---|---|---|---|---|---|
+| `reportes.reservas` | GET | `/api/v1/reportes/reservas` | desempeno:ver | `reportes.fetch.js#reservas` | `Management_Dashboard/desempeno.html` |
+| `reportes.proveedores` | GET | `/api/v1/reportes/proveedores` | desempeno:ver | `reportes.fetch.js#proveedores` | `Management_Dashboard/desempeno.html` |
+| `desempeno.retroalimentacion` | GET | `/api/v1/desempeno/retroalimentacion` | desempeno:ver | `desempeno.fetch.js#retroalimentacion` | `Management_Dashboard/desempeno.html`, `Worker_Dashboard/desempeno.html` |
+| `desempeno.generarInforme` | POST | `/api/v1/desempeno/informes` | desempeno:crear | `desempeno.fetch.js#generarInforme` | `Management_Dashboard/desempeno.html` |
+| `desempeno.obtenerInforme` | GET | `/api/v1/desempeno/informes/:id` | desempeno:ver | `desempeno.fetch.js#obtenerInforme` | `Management_Dashboard/desempeno.html` |
+| `desempeno.enviarInforme` | POST | `/api/v1/desempeno/informes/:id/envio` | desempeno:ver | `desempeno.fetch.js#enviarInforme` | `Management_Dashboard/desempeno.html` |
+| `encuestas.listarPendientes` | GET | `/api/v1/encuestas/pendientes` | desempeno:ver | `encuestas.fetch.js#listarPendientes` | `Management_Dashboard/desempeno.html`, `Worker_Dashboard/desempeno.html` |
+| `encuestas.crear` | POST | `/api/v1/encuestas` | AUTH | `encuestas.fetch.js#crear` | `Personal_Dashboard/encuestas.html` |
+| `encuestas.categorizar` | PATCH | `/api/v1/encuestas/:id/categoria` | desempeno:editar | `encuestas.fetch.js#categorizar` | `Management_Dashboard/desempeno.html` |
+| `indicadores.obtener` | GET | `/api/v1/indicadores` | desempeno:ver | `indicadores.fetch.js#obtener` | `Management_Dashboard/index.html`, `Worker_Dashboard/desempeno.html` |
+| `informesDesempeno.crear` | POST | `/api/v1/informes-desempeno` | PUBLIC* | `informesDesempeno.fetch.js#crear` | `Management_Dashboard/desempeno.html` |
+| `informesDesempeno.listar` | GET | `/api/v1/informes-desempeno` | PUBLIC* | `informesDesempeno.fetch.js#listar` | `Management_Dashboard/desempeno.html` |
+| `informesDesempeno.obtener` | GET | `/api/v1/informes-desempeno/:id` | PUBLIC* | `informesDesempeno.fetch.js#obtener` | `Management_Dashboard/desempeno.html` |
+| `informesDesempeno.actualizar` | PUT | `/api/v1/informes-desempeno/:id` | PUBLIC* | `informesDesempeno.fetch.js#actualizar` | `Management_Dashboard/desempeno.html` |
+| `informesDesempeno.eliminar` | DELETE | `/api/v1/informes-desempeno/:id` | PUBLIC* | `informesDesempeno.fetch.js#eliminar` | `Management_Dashboard/desempeno.html` |
+
+## B.5 Plan de ejecución (frontend)
+
+### 1. Preparación
+Leer la Parte A y `spec.md`, confirmar en `BACKEND/src/config/app.js` y en `BACKEND/src/routes/` las rutas, permisos y cuerpos, y registrar cada operación en `endpoint-manifest.js`.
+
+### 2. Capa de acceso a la API
+Un wrapper por recurso (`desempeno.fetch.js`, `encuestas.fetch.js`, `indicadores.fetch.js`, `informesDesempeno.fetch.js`, `reportes.fetch.js`). Cada función llama a `request()` de `core/http.js`, el único archivo con `fetch`. `http.js` normaliza el sobre (`main`, `crud` o `weather`) a `{ ok, status, data, meta, mensaje, error }` y devuelve `blob` para los PDF.
+
+### 3. Maquetación
+Páginas: `HTML/Personal_Dashboard/encuestas.html`, `HTML/Management_Dashboard/desempeno.html`, `HTML/Management_Dashboard/index.html`, `HTML/Worker_Dashboard/desempeno.html`. HTML semántico con regiones `data-state` y vistas `[data-estado-vista]` (idle, loading, empty, error, ready), plantillas `<template>` para las filas y modales `:target` para crear.
+
+### 4. Enlace de datos
+Listas declarativas `section.o-crud[data-list="recurso.función"]` con `data-autoload`, `data-paginated` y filtros `form.m-filtros`; acciones `form[data-action]` con `data-params`, `data-refresh` y `data-result`. `core/bind.js` las conecta; el controlador de página solo agrega lo específico.
+
+### 5. Acceso y sesión
+Guarda de rol al cargar la página (`guard-*.page.js`, `requireRole`). El token viaja en `Authorization: Bearer`; ante un 401 se cierra la sesión y se vuelve a `login.html?motivo=sesion-expirada`. Los permisos finos los aplica el backend (403).
+
+### 6. Estilos
+Solo clases existentes de las capas `CSS/01_atoms`, `02_molecules` y `03_organisms`, con los tokens de `a01-root.css` (diseño Quiet Luxury, `FRONTEND/docs/design.md`). JavaScript no asigna clases ni estilos: solo texto, `data-*` y `aria-*`.
+
+### 7. Pruebas y verificación
+`node tools/verify-coverage.mjs` (191/191), recorrido manual con `FRONTEND/docs/qa-checklist.md`, estados vacío/error/cargando, anchos de 320 a 1440 px sin desbordamiento, y `sloplint` sin FAIL.
+
+### 8. Documentación y cierre
+Actualizar `FRONTEND/docs/endpoint-coverage.md`, `api-contract-notes.md` (hallazgos), el `README.md` de la raíz, `PROJECT_GUIDE.md` y este plan.
+
+## B.6 Reglas de interfaz
+
+- Cada región de datos expone su estado en `data-state`; los mensajes de error vienen del backend y se muestran sin inventar texto.
+- Las acciones destructivas exigen la casilla `_confirmar`.
+- El cliente elige la reserva a evaluar de su propia lista; la calificación se elige en una lista desplegable (`select`).
+
+## B.7 Limitaciones y pendientes
+
+- `/encuestas/pendientes` no filtra por cliente (G12), por eso el área del cliente no lo usa.
+- `POST /encuestas` toma `id_cliente` del cuerpo; el backend no lo cruza con el token.
+- Las pantallas de Gestión y Agente se verificaron en maquetación; falta la verificación en vivo con cuentas de administrador y agente.
+
+## B.8 Estado
+
+Implementado en `FRONTEND/`. Las 15 operaciones de esta especificación tienen wrapper y pantalla (verificado con `tools/verify-coverage.mjs`). Visión general en el `README.md` de la raíz; detalle técnico (consumo de la API, endpoints y pantallas) en `PROJECT_GUIDE.md`.

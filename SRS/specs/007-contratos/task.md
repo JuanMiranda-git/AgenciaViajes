@@ -2,6 +2,12 @@
 
 Checklist derivado de `SRS/specs/007-contratos/plan.md`. Marcar cada ítem al completarlo.
 
+---
+
+# PARTE A — BACKEND (API REST · carpeta `BACKEND/`)
+
+> 🟦 **BACKEND.** Todo lo que sigue, hasta la línea «PARTE B — FRONTEND», es el checklist de la API REST (Node.js + Express + MySQL) de la carpeta `BACKEND/`.
+
 ## 1. Preparación y alineación
 
 - [ ] Revisar la especificación `SRS/specs/007-contratos/spec.md` y sus criterios de aceptación.
@@ -47,3 +53,65 @@ Checklist derivado de `SRS/specs/007-contratos/plan.md`. Marcar cada ítem al co
 - [ ] Actualizar documentación de endpoints/README si aplica.
 - [ ] Verificar que las rutas estén conectadas en `BACKEND/src/config/app.js`.
 - [ ] Confirmar commits de la rama de feature y trazabilidad con la spec.
+
+---
+
+# PARTE B — FRONTEND (sitio web · carpeta `FRONTEND/`)
+
+> 🟩 **FRONTEND.** Desde aquí hasta el final, la lista cubre la interfaz web de la carpeta `FRONTEND/`: HTML estático, CSS en tres capas y JavaScript con módulos ES, sin framework ni paso de compilación. Consume la API descrita en la Parte A.
+
+Checklist derivado de la Parte B de `SRS/specs/007-contratos/plan.md`. `[x]` = hecho y verificado; `[ ]` = pendiente.
+
+## B1. Preparación
+
+- [x] Revisar la Parte A de `plan.md` y `SRS/specs/007-contratos/spec.md`.
+- [x] Confirmar rutas, permisos y cuerpos en `BACKEND/src/routes/` y `BACKEND/src/config/app.js`.
+- [x] Registrar las 16 operaciones en `HTML/JavaScript_Fetch/endpoint-manifest.js`.
+
+## B2. Capa de acceso a la API
+
+- [x] `alertasContrato.fetch.js`: `crear`, `listar`, `obtener`, `actualizar`, `eliminar`.
+- [x] `contratos.fetch.js`: `crear`, `listar`, `porVencer`, `obtener`, `actualizar`, `registrarOtrosi`.
+- [x] `otrosies.fetch.js`: `crear`, `listar`, `obtener`, `actualizar`, `eliminar`.
+- [x] Todas las llamadas pasan por `core/http.js` (ningún `fetch` fuera de ese archivo).
+
+## B3. Maquetación de pantallas
+
+- [x] `HTML/Management_Dashboard/contratos.html` (Administrador): Lista con filtros, modal de creación, Actualizar, «Por vencer», «Registrar otrosí», tablas CRUD de `otrosies` y `alertasContrato`.
+- [x] `HTML/Management_Dashboard/index.html` (Administrador): Bloque «Contratos por vencer».
+
+## B4. Historias de usuario en la interfaz
+
+- [x] HU-41 / HU-42 Registrar, editar y consultar contratos: Gestión › Contratos.
+- [x] HU-43 Otrosí: Formulario «Registrar otrosí» y tabla de otrosíes.
+- [x] HU-44 Contratos por vencer y alertas: Lista «Por vencer», tabla de alertas y Resumen.
+
+## B5. Enlace de datos y estados
+
+- [x] Listas `data-list` con carga automática, paginación y filtros donde aplica.
+- [x] Formularios `data-action` con `data-params`, `data-refresh` y región `data-result`.
+- [x] Estados `idle`, `loading`, `empty`, `error` y `ready` con su vista `[data-estado-vista]`.
+- [x] Casilla `_confirmar` en las acciones destructivas.
+
+## B6. Acceso y sesión
+
+- [x] Guarda de rol en cada página privada (`guard-*.page.js`).
+- [x] 401 → cierre de sesión y `login.html?motivo=sesion-expirada`; 403 → mensaje del backend.
+
+## B7. Reglas propias de esta especificación
+
+- [x] Eliminar un otrosí o una alerta exige `_confirmar`.
+- [x] Las fechas se muestran en formato local (es-CO).
+
+## B8. Pruebas
+
+- [x] `node tools/verify-coverage.mjs` reporta 191/191.
+- [x] Sin desbordamiento horizontal a 320, 390, 768, 1024 y 1440 px.
+- [x] `sloplint` sin FAIL ni WARN en las páginas.
+- [ ] Verificación en vivo con una cuenta de Administrador.
+
+## B9. Documentación y cierre
+
+- [x] Actualizar `FRONTEND/docs/endpoint-coverage.md` y `FRONTEND/docs/api-contract-notes.md`.
+- [x] Documentar el frontend en el `README.md` de la raíz (visión general) y en `PROJECT_GUIDE.md` (detalle técnico).
+- [x] Añadir la Parte B a `plan.md` y `task.md` de esta especificación.

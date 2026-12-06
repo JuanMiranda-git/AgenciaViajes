@@ -214,12 +214,13 @@ class ClientesServices {
     await this.obtenerPorId(id);
 
     const reservas = await this.database.ejecutarConsulta(
-      `SELECT r.id_reserva, r.estado, r.fecha_reserva, r.total,
+      `SELECT r.id_reserva, r.codigo, r.estado,
+              r.created_at AS fecha_reserva, r.valor_total AS total,
               p.nombre AS paquete
        FROM reservas r
        LEFT JOIN paquetes_turisticos p ON p.id_paquete = r.id_paquete
        WHERE r.id_cliente = ?
-       ORDER BY r.fecha_reserva DESC`,
+       ORDER BY r.created_at DESC`,
       [id]
     );
 
@@ -335,12 +336,13 @@ class ClientesServices {
     const limite = LIMITES.LIMITE_MAXIMO;
 
     const reservas = await this.database.ejecutarConsulta(
-      `SELECT r.id_reserva, r.estado, r.fecha_reserva, r.total,
+      `SELECT r.id_reserva, r.codigo, r.estado,
+              r.created_at AS fecha_reserva, r.valor_total AS total,
               p.nombre AS paquete, p.id_paquete
        FROM reservas r
        LEFT JOIN paquetes_turisticos p ON p.id_paquete = r.id_paquete
        WHERE r.id_cliente = ?
-       ORDER BY r.fecha_reserva DESC`,
+       ORDER BY r.created_at DESC`,
       [cliente.id_cliente]
     );
 

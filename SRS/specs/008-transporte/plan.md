@@ -1,5 +1,7 @@
 # Plan de implementación — Transporte
 
+> **Cómo leer este documento.** Las secciones iniciales son comunes. La **PARTE A — BACKEND** cubre la API REST y la **PARTE B — FRONTEND** cubre la interfaz web. Cada parte empieza con un encabezado de primer nivel y una franja de color.
+
 ## Información de la especificación
 
 - **Spec**: `008-transporte`
@@ -19,6 +21,12 @@ Gestiona los medios de transporte de los proveedores (tipo de vehículo, capacid
 - Historia 3 — Validar el contrato de los proveedores de transporte (Prioridad: P1) · HU-47
 - Historia 4 — Actualizar o inactivar un transporte (Prioridad: P2) · HU-48
 - Historia 5 — Programar el transporte de un paquete (Prioridad: P1) · HU-49
+
+---
+
+# PARTE A — BACKEND (API REST · carpeta `BACKEND/`)
+
+> 🟦 **BACKEND.** Todo lo que sigue, hasta la línea «PARTE B — FRONTEND», describe la API REST (Node.js + Express + MySQL) de la carpeta `BACKEND/`.
 
 ## Plan de ejecución
 
@@ -88,3 +96,89 @@ Commits registrados en la rama de esta especificación (más reciente primero):
 | `6c192ac` | feat(008): transporte - CRUD, programaciones, validacion de contrato y capacidad |
 | `ebee1ca` | feat(008-transporte): transporte |
 | `0cf0428` | chore: configuracion base, documentacion SRS y modulo Open-Meteo |
+
+---
+
+# PARTE B — FRONTEND (sitio web · carpeta `FRONTEND/`)
+
+> 🟩 **FRONTEND.** Desde aquí hasta el final, el documento describe la interfaz web de la carpeta `FRONTEND/`: HTML estático, CSS en tres capas y JavaScript con módulos ES, sin framework ni paso de compilación. Consume la API descrita en la Parte A.
+
+## B.1 Alcance del frontend
+
+Transportes disponibles, su programación en los paquetes y la agenda de salidas del agente.
+
+## B.2 Pantallas
+
+| Página | Rol | Controlador (`HTML/JavaScript_Fetch/`) | Contenido |
+|---|---|---|---|
+| `HTML/Management_Dashboard/transporte.html` | Administrador | `pages/mgmt-transporte.page.js` + `core/bind.js` | Lista con filtros, modal de creación, Actualizar, Cambiar estado y tabla CRUD de programaciones |
+| `HTML/Management_Dashboard/paquetes.html` | Administrador | `pages/mgmt-paquetes.page.js` | «Transportes del paquete» y «Programar transporte» |
+| `HTML/Worker_Dashboard/agenda.html` | Agente de viajes | `pages/worker.page.js` | Transportes y programaciones en solo lectura |
+
+## B.3 Historias de usuario → interfaz
+
+| Historia | Dónde se resuelve en la interfaz | Operaciones |
+|---|---|---|
+| HU-45 / HU-46 / HU-48 Registrar, editar, consultar y cambiar estado | Gestión › Transporte | `transportes.*` |
+| HU-47 Validar contrato vigente | Validación del backend; la interfaz muestra el mensaje de error devuelto | `transportes.crear` (respuesta 4xx) |
+| HU-49 Programar transporte en un paquete | Gestión › Paquetes y tabla de programaciones; agenda del agente | `paquetes.programarTransporte`, `paquetes.listarTransportes`, `programaciones.*` |
+
+## B.4 Operaciones de la API consumidas
+
+Fuente: `FRONTEND/HTML/JavaScript_Fetch/endpoint-manifest.js` (12 operaciones de esta especificación). `PUBLIC*` = router genérico que hoy responde sin token. Cada operación tiene un wrapper y la consola de API de Gestión también puede ejecutarla.
+
+| Operación (`recurso.función`) | Método | Ruta | Acceso | Wrapper | Pantallas |
+|---|---|---|---|---|---|
+| `paquetes.listarTransportes` | GET | `/api/v1/paquetes/:id/transportes` | /paquetes:ver | `paquetes.fetch.js#listarTransportes` | `Management_Dashboard/paquetes.html` |
+| `paquetes.programarTransporte` | POST | `/api/v1/paquetes/:id/transportes` | /paquetes:editar | `paquetes.fetch.js#programarTransporte` | `Management_Dashboard/paquetes.html` |
+| `transportes.crear` | POST | `/api/v1/transportes` | transportes:crear | `transportes.fetch.js#crear` | `Management_Dashboard/transporte.html` |
+| `transportes.listar` | GET | `/api/v1/transportes` | transportes:ver | `transportes.fetch.js#listar` | `Management_Dashboard/transporte.html`, `Worker_Dashboard/agenda.html` |
+| `transportes.obtener` | GET | `/api/v1/transportes/:id` | transportes:ver | `transportes.fetch.js#obtener` | `Management_Dashboard/transporte.html` |
+| `transportes.actualizar` | PUT | `/api/v1/transportes/:id` | transportes:editar | `transportes.fetch.js#actualizar` | `Management_Dashboard/transporte.html` |
+| `transportes.cambiarEstado` | PATCH | `/api/v1/transportes/:id/estado` | transportes:cambiar_estado | `transportes.fetch.js#cambiarEstado` | `Management_Dashboard/transporte.html` |
+| `programaciones.crear` | POST | `/api/v1/programaciones-transporte` | PUBLIC* | `programaciones.fetch.js#crear` | `Management_Dashboard/transporte.html` |
+| `programaciones.listar` | GET | `/api/v1/programaciones-transporte` | PUBLIC* | `programaciones.fetch.js#listar` | `Management_Dashboard/transporte.html`, `Worker_Dashboard/agenda.html`, `Worker_Dashboard/index.html` |
+| `programaciones.obtener` | GET | `/api/v1/programaciones-transporte/:id` | PUBLIC* | `programaciones.fetch.js#obtener` | `Management_Dashboard/transporte.html` |
+| `programaciones.actualizar` | PUT | `/api/v1/programaciones-transporte/:id` | PUBLIC* | `programaciones.fetch.js#actualizar` | `Management_Dashboard/transporte.html` |
+| `programaciones.eliminar` | DELETE | `/api/v1/programaciones-transporte/:id` | PUBLIC* | `programaciones.fetch.js#eliminar` | `Management_Dashboard/transporte.html` |
+
+## B.5 Plan de ejecución (frontend)
+
+### 1. Preparación
+Leer la Parte A y `spec.md`, confirmar en `BACKEND/src/config/app.js` y en `BACKEND/src/routes/` las rutas, permisos y cuerpos, y registrar cada operación en `endpoint-manifest.js`.
+
+### 2. Capa de acceso a la API
+Un wrapper por recurso (`paquetes.fetch.js`, `programaciones.fetch.js`, `transportes.fetch.js`). Cada función llama a `request()` de `core/http.js`, el único archivo con `fetch`. `http.js` normaliza el sobre (`main`, `crud` o `weather`) a `{ ok, status, data, meta, mensaje, error }` y devuelve `blob` para los PDF.
+
+### 3. Maquetación
+Páginas: `HTML/Management_Dashboard/transporte.html`, `HTML/Management_Dashboard/paquetes.html`, `HTML/Worker_Dashboard/agenda.html`. HTML semántico con regiones `data-state` y vistas `[data-estado-vista]` (idle, loading, empty, error, ready), plantillas `<template>` para las filas y modales `:target` para crear.
+
+### 4. Enlace de datos
+Listas declarativas `section.o-crud[data-list="recurso.función"]` con `data-autoload`, `data-paginated` y filtros `form.m-filtros`; acciones `form[data-action]` con `data-params`, `data-refresh` y `data-result`. `core/bind.js` las conecta; el controlador de página solo agrega lo específico.
+
+### 5. Acceso y sesión
+Guarda de rol al cargar la página (`guard-*.page.js`, `requireRole`). El token viaja en `Authorization: Bearer`; ante un 401 se cierra la sesión y se vuelve a `login.html?motivo=sesion-expirada`. Los permisos finos los aplica el backend (403).
+
+### 6. Estilos
+Solo clases existentes de las capas `CSS/01_atoms`, `02_molecules` y `03_organisms`, con los tokens de `a01-root.css` (diseño Quiet Luxury, `FRONTEND/docs/design.md`). JavaScript no asigna clases ni estilos: solo texto, `data-*` y `aria-*`.
+
+### 7. Pruebas y verificación
+`node tools/verify-coverage.mjs` (191/191), recorrido manual con `FRONTEND/docs/qa-checklist.md`, estados vacío/error/cargando, anchos de 320 a 1440 px sin desbordamiento, y `sloplint` sin FAIL.
+
+### 8. Documentación y cierre
+Actualizar `FRONTEND/docs/endpoint-coverage.md`, `api-contract-notes.md` (hallazgos), el `README.md` de la raíz, `PROJECT_GUIDE.md` y este plan.
+
+## B.6 Reglas de interfaz
+
+- Cada región de datos expone su estado en `data-state`; los mensajes de error vienen del backend y se muestran sin inventar texto.
+- Las acciones destructivas exigen la casilla `_confirmar`.
+- Los errores de validación del backend se muestran tal cual en la región `data-result` (sin reescribir el mensaje).
+
+## B.7 Limitaciones y pendientes
+
+- El router genérico `/programaciones-transporte` responde sin token (G4).
+- Las pantallas de Gestión y Agente se verificaron en maquetación; falta la verificación en vivo con cuentas de administrador y agente.
+
+## B.8 Estado
+
+Implementado en `FRONTEND/`. Las 12 operaciones de esta especificación tienen wrapper y pantalla (verificado con `tools/verify-coverage.mjs`). Visión general en el `README.md` de la raíz; detalle técnico (consumo de la API, endpoints y pantallas) en `PROJECT_GUIDE.md`.

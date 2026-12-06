@@ -12,6 +12,9 @@ class EnviosNotificacionServices {
     this.database = new Database();
   }
 
+  // Esquema real: estado ENUM('exito','fallo'), error, fecha, intentos;
+  // el tipo viene de la plantilla (plantillas_notificacion.tipo).
+  // Se aceptan los filtros publicados (enviado/fallido) y los del esquema.
   async listar(query) {
     const pagina = Math.max(1, parseInt(query.pagina ?? query.page, 10) || LIMITES.PAGINA_DEFECTO);
     const limite = Math.min(
@@ -20,40 +23,47 @@ class EnviosNotificacionServices {
     );
     const offset = (pagina - 1) * limite;
 
-    const estadosValidos = ['enviado', 'fallido', 'pendiente'];
+    const estados = { enviado: 'exito', exito: 'exito', fallido: 'fallo', fallo: 'fallo' };
     const tiposValidos = ['confirmacion', 'recordatorio', 'cambio', 'cancelacion'];
 
     const condiciones = [];
     const params = [];
 
     if (query.estado) {
-      if (!estadosValidos.includes(query.estado)) {
-        throw AppError.validacion(`El estado debe ser uno de: ${estadosValidos.join(', ')}.`);
+      if (query.estado === 'pendiente') {
+        // El esquema no registra envios pendientes: solo exito o fallo.
+        return { filas: [], total: 0, pagina, limite };
       }
-      condiciones.push('estado = ?');
-      params.push(query.estado);
+      if (!estados[query.estado]) {
+        throw AppError.validacion('El estado debe ser uno de: enviado, fallido, pendiente.');
+      }
+      condiciones.push('e.estado = ?');
+      params.push(estados[query.estado]);
     }
 
     if (query.tipo) {
       if (!tiposValidos.includes(query.tipo)) {
         throw AppError.validacion(`El tipo debe ser uno de: ${tiposValidos.join(', ')}.`);
       }
-      condiciones.push('tipo = ?');
+      condiciones.push('p.tipo = ?');
       params.push(query.tipo);
     }
 
     const where = condiciones.length > 0 ? `WHERE ${condiciones.join(' AND ')}` : '';
+    const desde = `FROM envios_notificacion e
+       LEFT JOIN plantillas_notificacion p ON p.id_plantilla = e.id_plantilla`;
 
     const [countRows] = await this.database.ejecutarConsulta(
-      `SELECT COUNT(*) AS total FROM envios_notificacion ${where}`,
+      `SELECT COUNT(*) AS total ${desde} ${where}`,
       params
     );
     const total = countRows.total;
 
     const filas = await this.database.ejecutarConsulta(
-      `SELECT id_envio, id_reserva, tipo, destinatario, estado, mensaje_error, fecha_envio, created_at, updated_at
-       FROM envios_notificacion ${where}
-       ORDER BY created_at DESC
+      `SELECT e.id_envio, e.id_reserva, e.id_plantilla, p.tipo, e.destinatario,
+              e.estado, e.error, e.intentos, e.fecha, e.created_at, e.updated_at
+       ${desde} ${where}
+       ORDER BY e.fecha DESC
        LIMIT ? OFFSET ?`,
       [...params, limite, offset]
     );
@@ -61,6 +71,8 @@ class EnviosNotificacionServices {
     return { filas, total, pagina, limite };
   }
 
+  // No hay servidor de correo configurado: el reenvio registra el
+  // intento (intentos + 1) y lo dice en la respuesta, sin fingir exito.
   async reenviar(id) {
     const rows = await this.database.ejecutarConsulta(
       'SELECT * FROM envios_notificacion WHERE id_envio = ?',
@@ -70,22 +82,20 @@ class EnviosNotificacionServices {
       throw AppError.noEncontrado(`No se encontro el envio con id ${id}.`);
     }
 
-    const envio = rows[0];
-
-    // Marcar el envio original como reenviado (pendiente de nuevo)
-    // y crear un nuevo registro de reenvio
-    const result = await this.database.ejecutarConsulta(
-      `INSERT INTO envios_notificacion (id_reserva, tipo, destinatario, estado, fecha_envio)
-       VALUES (?, ?, ?, 'pendiente', NULL)`,
-      [envio.id_reserva, envio.tipo, envio.destinatario]
+    await this.database.ejecutarConsulta(
+      'UPDATE envios_notificacion SET intentos = LEAST(intentos + 1, 255) WHERE id_envio = ?',
+      [id]
     );
-
-    const nuevo = await this.database.ejecutarConsulta(
+    const actualizado = await this.database.ejecutarConsulta(
       'SELECT * FROM envios_notificacion WHERE id_envio = ?',
-      [result.insertId]
+      [id]
     );
 
-    return nuevo[0];
+    return {
+      envio: actualizado[0],
+      reenviado: false,
+      mensaje: 'No hay un servidor de correo configurado; se registro el intento de reenvio.'
+    };
   }
 }
 

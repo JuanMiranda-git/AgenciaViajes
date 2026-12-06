@@ -1,5 +1,7 @@
 # Plan de implementación — Confirmaciones y notificaciones automáticas
 
+> **Cómo leer este documento.** Las secciones iniciales son comunes. La **PARTE A — BACKEND** cubre la API REST y la **PARTE B — FRONTEND** cubre la interfaz web. Cada parte empieza con un encabezado de primer nivel y una franja de color.
+
 ## Información de la especificación
 
 - **Spec**: `010-notificaciones`
@@ -18,6 +20,12 @@ Envía automáticamente a los clientes la confirmación de su reserva, los recor
 - Historia 2 — Enviar la confirmación de reserva (Prioridad: P1) · HU-56
 - Historia 3 — Enviar recordatorios y avisos de cambios (Prioridad: P2) · HU-57
 - Historia 4 — Consultar el registro de envíos y reenviar (Prioridad: P2) · HU-58
+
+---
+
+# PARTE A — BACKEND (API REST · carpeta `BACKEND/`)
+
+> 🟦 **BACKEND.** Todo lo que sigue, hasta la línea «PARTE B — FRONTEND», describe la API REST (Node.js + Express + MySQL) de la carpeta `BACKEND/`.
 
 ## Plan de ejecución
 
@@ -83,3 +91,100 @@ Commits registrados en la rama de esta especificación (más reciente primero):
 | `1f380ea` | feat(010): notificaciones - configuracion singleton, plantillas por tipo, historial y reenvio |
 | `85c5341` | feat(010-notificaciones): notificaciones |
 | `0cf0428` | chore: configuracion base, documentacion SRS y modulo Open-Meteo |
+
+---
+
+# PARTE B — FRONTEND (sitio web · carpeta `FRONTEND/`)
+
+> 🟩 **FRONTEND.** Desde aquí hasta el final, el documento describe la interfaz web de la carpeta `FRONTEND/`: HTML estático, CSS en tres capas y JavaScript con módulos ES, sin framework ni paso de compilación. Consume la API descrita en la Parte A.
+
+## B.1 Alcance del frontend
+
+Configuración de notificaciones, plantillas, registro de envíos y reenvío, además de la consulta del agente.
+
+## B.2 Pantallas
+
+| Página | Rol | Controlador (`HTML/JavaScript_Fetch/`) | Contenido |
+|---|---|---|---|
+| `HTML/Management_Dashboard/notificaciones.html` | Administrador | `pages/mgmt-notificaciones.page.js` + `core/bind.js` | Configuración, plantillas por tipo, registro de envíos con «Reenviar» y tablas CRUD de plantillas, configuración e informes de envío |
+| `HTML/Management_Dashboard/reservas.html` | Administrador | `pages/mgmt-reservas.page.js` | «Enviar voucher» (dispara una notificación) |
+| `HTML/Worker_Dashboard/notificaciones.html` | Agente de viajes | `pages/worker.page.js` | Configuración, plantillas y envíos en solo lectura |
+
+## B.3 Historias de usuario → interfaz
+
+| Historia | Dónde se resuelve en la interfaz | Operaciones |
+|---|---|---|
+| HU-55 Configurar notificaciones y plantillas | Gestión › Notificaciones | `notificaciones.obtenerConfiguracion`, `notificaciones.actualizarConfiguracion`, `notificaciones.listarPlantillas`, `notificaciones.actualizarPlantilla`, `plantillas.*`, `configuracionNotif.*` |
+| HU-56 Notificación automática de reserva | Automática en el backend; la interfaz muestra el envío del voucher y el registro | `reservas.enviarVoucher`, `enviosNotificacion.listar` |
+| HU-57 Recordatorios automáticos | Solo backend; sin pantalla propia | — |
+| HU-58 Registro y reenvío | Registro de envíos con «Reenviar» | `enviosNotificacion.listar`, `enviosNotificacion.reenviar`, `informesEnvio.*` |
+
+## B.4 Operaciones de la API consumidas
+
+Fuente: `FRONTEND/HTML/JavaScript_Fetch/endpoint-manifest.js` (21 operaciones de esta especificación). `PUBLIC*` = router genérico que hoy responde sin token. Cada operación tiene un wrapper y la consola de API de Gestión también puede ejecutarla.
+
+| Operación (`recurso.función`) | Método | Ruta | Acceso | Wrapper | Pantallas |
+|---|---|---|---|---|---|
+| `notificaciones.obtenerConfiguracion` | GET | `/api/v1/notificaciones/configuracion` | notificaciones:ver | `notificaciones.fetch.js#obtenerConfiguracion` | `Management_Dashboard/notificaciones.html`, `Worker_Dashboard/notificaciones.html` |
+| `notificaciones.actualizarConfiguracion` | PUT | `/api/v1/notificaciones/configuracion` | notificaciones:editar | `notificaciones.fetch.js#actualizarConfiguracion` | `Management_Dashboard/notificaciones.html` |
+| `notificaciones.listarPlantillas` | GET | `/api/v1/notificaciones/plantillas` | notificaciones:ver | `notificaciones.fetch.js#listarPlantillas` | `Management_Dashboard/notificaciones.html`, `Worker_Dashboard/notificaciones.html` |
+| `notificaciones.actualizarPlantilla` | PUT | `/api/v1/notificaciones/plantillas/:tipo` | notificaciones:editar | `notificaciones.fetch.js#actualizarPlantilla` | `Management_Dashboard/notificaciones.html` |
+| `enviosNotificacion.listar` | GET | `/api/v1/envios-notificacion` | notificaciones:ver | `enviosNotificacion.fetch.js#listar` | `Management_Dashboard/notificaciones.html`, `Worker_Dashboard/notificaciones.html` |
+| `enviosNotificacion.reenviar` | POST | `/api/v1/envios-notificacion/:id/reenvio` | notificaciones:editar | `enviosNotificacion.fetch.js#reenviar` | `Management_Dashboard/notificaciones.html` |
+| `plantillas.crear` | POST | `/api/v1/plantillas-notificacion` | PUBLIC* | `plantillas.fetch.js#crear` | `Management_Dashboard/notificaciones.html` |
+| `plantillas.listar` | GET | `/api/v1/plantillas-notificacion` | PUBLIC* | `plantillas.fetch.js#listar` | `Management_Dashboard/notificaciones.html` |
+| `plantillas.obtener` | GET | `/api/v1/plantillas-notificacion/:id` | PUBLIC* | `plantillas.fetch.js#obtener` | `Management_Dashboard/notificaciones.html` |
+| `plantillas.actualizar` | PUT | `/api/v1/plantillas-notificacion/:id` | PUBLIC* | `plantillas.fetch.js#actualizar` | `Management_Dashboard/notificaciones.html` |
+| `plantillas.eliminar` | DELETE | `/api/v1/plantillas-notificacion/:id` | PUBLIC* | `plantillas.fetch.js#eliminar` | `Management_Dashboard/notificaciones.html` |
+| `configuracionNotif.crear` | POST | `/api/v1/configuracion-notificaciones` | PUBLIC* | `configuracionNotif.fetch.js#crear` | `Management_Dashboard/notificaciones.html` |
+| `configuracionNotif.listar` | GET | `/api/v1/configuracion-notificaciones` | PUBLIC* | `configuracionNotif.fetch.js#listar` | `Management_Dashboard/notificaciones.html` |
+| `configuracionNotif.obtener` | GET | `/api/v1/configuracion-notificaciones/:id` | PUBLIC* | `configuracionNotif.fetch.js#obtener` | `Management_Dashboard/notificaciones.html` |
+| `configuracionNotif.actualizar` | PUT | `/api/v1/configuracion-notificaciones/:id` | PUBLIC* | `configuracionNotif.fetch.js#actualizar` | `Management_Dashboard/notificaciones.html` |
+| `configuracionNotif.eliminar` | DELETE | `/api/v1/configuracion-notificaciones/:id` | PUBLIC* | `configuracionNotif.fetch.js#eliminar` | `Management_Dashboard/notificaciones.html` |
+| `informesEnvio.crear` | POST | `/api/v1/informes-envio` | PUBLIC* | `informesEnvio.fetch.js#crear` | `Management_Dashboard/notificaciones.html` |
+| `informesEnvio.listar` | GET | `/api/v1/informes-envio` | PUBLIC* | `informesEnvio.fetch.js#listar` | `Management_Dashboard/notificaciones.html` |
+| `informesEnvio.obtener` | GET | `/api/v1/informes-envio/:id` | PUBLIC* | `informesEnvio.fetch.js#obtener` | `Management_Dashboard/notificaciones.html` |
+| `informesEnvio.actualizar` | PUT | `/api/v1/informes-envio/:id` | PUBLIC* | `informesEnvio.fetch.js#actualizar` | `Management_Dashboard/notificaciones.html` |
+| `informesEnvio.eliminar` | DELETE | `/api/v1/informes-envio/:id` | PUBLIC* | `informesEnvio.fetch.js#eliminar` | `Management_Dashboard/notificaciones.html` |
+
+## B.5 Plan de ejecución (frontend)
+
+### 1. Preparación
+Leer la Parte A y `spec.md`, confirmar en `BACKEND/src/config/app.js` y en `BACKEND/src/routes/` las rutas, permisos y cuerpos, y registrar cada operación en `endpoint-manifest.js`.
+
+### 2. Capa de acceso a la API
+Un wrapper por recurso (`configuracionNotif.fetch.js`, `enviosNotificacion.fetch.js`, `informesEnvio.fetch.js`, `notificaciones.fetch.js`, `plantillas.fetch.js`). Cada función llama a `request()` de `core/http.js`, el único archivo con `fetch`. `http.js` normaliza el sobre (`main`, `crud` o `weather`) a `{ ok, status, data, meta, mensaje, error }` y devuelve `blob` para los PDF.
+
+### 3. Maquetación
+Páginas: `HTML/Management_Dashboard/notificaciones.html`, `HTML/Management_Dashboard/reservas.html`, `HTML/Worker_Dashboard/notificaciones.html`. HTML semántico con regiones `data-state` y vistas `[data-estado-vista]` (idle, loading, empty, error, ready), plantillas `<template>` para las filas y modales `:target` para crear.
+
+### 4. Enlace de datos
+Listas declarativas `section.o-crud[data-list="recurso.función"]` con `data-autoload`, `data-paginated` y filtros `form.m-filtros`; acciones `form[data-action]` con `data-params`, `data-refresh` y `data-result`. `core/bind.js` las conecta; el controlador de página solo agrega lo específico.
+
+### 5. Acceso y sesión
+Guarda de rol al cargar la página (`guard-*.page.js`, `requireRole`). El token viaja en `Authorization: Bearer`; ante un 401 se cierra la sesión y se vuelve a `login.html?motivo=sesion-expirada`. Los permisos finos los aplica el backend (403).
+
+### 6. Estilos
+Solo clases existentes de las capas `CSS/01_atoms`, `02_molecules` y `03_organisms`, con los tokens de `a01-root.css` (diseño Quiet Luxury, `FRONTEND/docs/design.md`). JavaScript no asigna clases ni estilos: solo texto, `data-*` y `aria-*`.
+
+### 7. Pruebas y verificación
+`node tools/verify-coverage.mjs` (191/191), recorrido manual con `FRONTEND/docs/qa-checklist.md`, estados vacío/error/cargando, anchos de 320 a 1440 px sin desbordamiento, y `sloplint` sin FAIL.
+
+### 8. Documentación y cierre
+Actualizar `FRONTEND/docs/endpoint-coverage.md`, `api-contract-notes.md` (hallazgos), el `README.md` de la raíz, `PROJECT_GUIDE.md` y este plan.
+
+## B.6 Reglas de interfaz
+
+- Cada región de datos expone su estado en `data-state`; los mensajes de error vienen del backend y se muestran sin inventar texto.
+- Las acciones destructivas exigen la casilla `_confirmar`.
+- «Reenviar» solo pide el id del envío; la respuesta del backend se muestra en la región `data-result`.
+
+## B.7 Limitaciones y pendientes
+
+- No hay servidor SMTP configurado: los envíos quedan registrados pero no salen.
+- Los routers genéricos responden sin token (G4).
+- Las pantallas de Gestión y Agente se verificaron en maquetación; falta la verificación en vivo con cuentas de administrador y agente.
+
+## B.8 Estado
+
+Implementado en `FRONTEND/`. Las 21 operaciones de esta especificación tienen wrapper y pantalla (verificado con `tools/verify-coverage.mjs`). Visión general en el `README.md` de la raíz; detalle técnico (consumo de la API, endpoints y pantallas) en `PROJECT_GUIDE.md`.

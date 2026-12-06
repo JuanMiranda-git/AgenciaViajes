@@ -1,5 +1,7 @@
 # Plan de implementación — Roles y permisos
 
+> **Cómo leer este documento.** Las secciones iniciales son comunes. La **PARTE A — BACKEND** cubre la API REST y la **PARTE B — FRONTEND** cubre la interfaz web. Cada parte empieza con un encabezado de primer nivel y una franja de color.
+
 ## Información de la especificación
 
 - **Spec**: `001-roles-permisos`
@@ -22,6 +24,12 @@ Define los roles del sistema y los módulos a los que cada rol tiene acceso. Es 
 - Historia 6 — Asignar módulos a un rol (Prioridad: P1) · HU-06
 - Historia 7 — Ver los módulos asociados a un rol (Prioridad: P2) · HU-07
 - Historia 8 — Retirar un módulo de un rol (Prioridad: P2) · HU-08
+
+---
+
+# PARTE A — BACKEND (API REST · carpeta `BACKEND/`)
+
+> 🟦 **BACKEND.** Todo lo que sigue, hasta la línea «PARTE B — FRONTEND», describe la API REST (Node.js + Express + MySQL) de la carpeta `BACKEND/`.
 
 ## Plan de ejecución
 
@@ -98,3 +106,100 @@ Commits registrados en la rama de esta especificación (más reciente primero):
 | `f297379` | feat(001): roles y permisos - complete endpoints with business logic, RBAC, and sub-resources |
 | `4f4f737` | feat(001-roles-permisos): roles y permisos |
 | `0cf0428` | chore: configuracion base, documentacion SRS y modulo Open-Meteo |
+
+---
+
+# PARTE B — FRONTEND (sitio web · carpeta `FRONTEND/`)
+
+> 🟩 **FRONTEND.** Desde aquí hasta el final, el documento describe la interfaz web de la carpeta `FRONTEND/`: HTML estático, CSS en tres capas y JavaScript con módulos ES, sin framework ni paso de compilación. Consume la API descrita en la Parte A.
+
+## B.1 Alcance del frontend
+
+Administración de roles, del catálogo de módulos y de los permisos desde el panel de gestión. Solo el rol **Administrador** entra a esta pantalla.
+
+## B.2 Pantallas
+
+| Página | Rol | Controlador (`HTML/JavaScript_Fetch/`) | Contenido |
+|---|---|---|---|
+| `HTML/Management_Dashboard/roles-permisos.html` | Administrador | `pages/mgmt-roles-permisos.page.js` + `core/bind.js` | Lista paginada de roles con filtros `q` y `estado`; modal `#modal-roles-crear`; formularios Consultar por ID, Actualizar, Cambiar estado, Asignar un módulo, Módulos asignados al rol y Retirar un módulo; tablas CRUD de `modulos` y `permisos` |
+
+## B.3 Historias de usuario → interfaz
+
+| Historia | Dónde se resuelve en la interfaz | Operaciones |
+|---|---|---|
+| HU-01 Crear un rol | Enlace «Nuevo registro en roles» → modal `#modal-roles-crear` | `roles.crear` |
+| HU-02 Editar un rol | Formulario «Actualizar» (también desde la acción de fila) | `roles.actualizar` |
+| HU-03 Listar y filtrar roles | Lista `section.o-crud[data-list="roles.listar"]`, filtros `q` y `estado`, paginación | `roles.listar` |
+| HU-04 Cambiar el estado | Formulario «Cambiar estado» (id y estado) | `roles.cambiarEstado` |
+| HU-05 Ver el detalle | «Consultar por ID» y acción de fila «Ver» | `roles.obtener` |
+| HU-06 Asignar módulos | Formulario «Asignar un módulo» | `roles.asignarModulo`, `modulos.listar` |
+| HU-07 Ver módulos del rol | Lista «Módulos asignados al rol» (filtro `id`) | `roles.listarModulos` |
+| HU-08 Retirar un módulo | Formulario «Retirar un módulo» con casilla de confirmación | `roles.retirarModulo` |
+
+## B.4 Operaciones de la API consumidas
+
+Fuente: `FRONTEND/HTML/JavaScript_Fetch/endpoint-manifest.js` (18 operaciones de esta especificación). `PUBLIC*` = router genérico que hoy responde sin token. Cada operación tiene un wrapper y la consola de API de Gestión también puede ejecutarla.
+
+| Operación (`recurso.función`) | Método | Ruta | Acceso | Wrapper | Pantallas |
+|---|---|---|---|---|---|
+| `roles.crear` | POST | `/api/v1/roles` | roles:crear | `roles.fetch.js#crear` | `Management_Dashboard/roles-permisos.html` |
+| `roles.listar` | GET | `/api/v1/roles` | roles:ver | `roles.fetch.js#listar` | `Management_Dashboard/roles-permisos.html` |
+| `roles.obtener` | GET | `/api/v1/roles/:id` | roles:ver | `roles.fetch.js#obtener` | `Management_Dashboard/roles-permisos.html` |
+| `roles.actualizar` | PUT | `/api/v1/roles/:id` | roles:editar | `roles.fetch.js#actualizar` | `Management_Dashboard/roles-permisos.html` |
+| `roles.cambiarEstado` | PATCH | `/api/v1/roles/:id/estado` | roles:cambiar_estado | `roles.fetch.js#cambiarEstado` | `Management_Dashboard/roles-permisos.html` |
+| `roles.asignarModulo` | POST | `/api/v1/roles/:id/modulos` | roles:editar | `roles.fetch.js#asignarModulo` | `Management_Dashboard/roles-permisos.html` |
+| `roles.listarModulos` | GET | `/api/v1/roles/:id/modulos` | roles:ver | `roles.fetch.js#listarModulos` | `Management_Dashboard/roles-permisos.html` |
+| `roles.retirarModulo` | DELETE | `/api/v1/roles/:id/modulos/:idModulo` | roles:editar | `roles.fetch.js#retirarModulo` | `Management_Dashboard/roles-permisos.html` |
+| `modulos.crear` | POST | `/api/v1/modulos` | PUBLIC* | `modulos.fetch.js#crear` | `Management_Dashboard/roles-permisos.html` |
+| `modulos.listar` | GET | `/api/v1/modulos` | PUBLIC* | `modulos.fetch.js#listar` | `Management_Dashboard/roles-permisos.html` |
+| `modulos.obtener` | GET | `/api/v1/modulos/:id` | PUBLIC* | `modulos.fetch.js#obtener` | `Management_Dashboard/roles-permisos.html` |
+| `modulos.actualizar` | PUT | `/api/v1/modulos/:id` | PUBLIC* | `modulos.fetch.js#actualizar` | `Management_Dashboard/roles-permisos.html` |
+| `modulos.eliminar` | DELETE | `/api/v1/modulos/:id` | PUBLIC* | `modulos.fetch.js#eliminar` | `Management_Dashboard/roles-permisos.html` |
+| `permisos.crear` | POST | `/api/v1/permisos` | PUBLIC* | `permisos.fetch.js#crear` | `Management_Dashboard/roles-permisos.html` |
+| `permisos.listar` | GET | `/api/v1/permisos` | PUBLIC* | `permisos.fetch.js#listar` | `Management_Dashboard/roles-permisos.html` |
+| `permisos.obtener` | GET | `/api/v1/permisos/:id` | PUBLIC* | `permisos.fetch.js#obtener` | `Management_Dashboard/roles-permisos.html` |
+| `permisos.actualizar` | PUT | `/api/v1/permisos/:id` | PUBLIC* | `permisos.fetch.js#actualizar` | `Management_Dashboard/roles-permisos.html` |
+| `permisos.eliminar` | DELETE | `/api/v1/permisos/:id` | PUBLIC* | `permisos.fetch.js#eliminar` | `Management_Dashboard/roles-permisos.html` |
+
+## B.5 Plan de ejecución (frontend)
+
+### 1. Preparación
+Leer la Parte A y `spec.md`, confirmar en `BACKEND/src/config/app.js` y en `BACKEND/src/routes/` las rutas, permisos y cuerpos, y registrar cada operación en `endpoint-manifest.js`.
+
+### 2. Capa de acceso a la API
+Un wrapper por recurso (`modulos.fetch.js`, `permisos.fetch.js`, `roles.fetch.js`). Cada función llama a `request()` de `core/http.js`, el único archivo con `fetch`. `http.js` normaliza el sobre (`main`, `crud` o `weather`) a `{ ok, status, data, meta, mensaje, error }` y devuelve `blob` para los PDF.
+
+### 3. Maquetación
+Páginas: `HTML/Management_Dashboard/roles-permisos.html`. HTML semántico con regiones `data-state` y vistas `[data-estado-vista]` (idle, loading, empty, error, ready), plantillas `<template>` para las filas y modales `:target` para crear.
+
+### 4. Enlace de datos
+Listas declarativas `section.o-crud[data-list="recurso.función"]` con `data-autoload`, `data-paginated` y filtros `form.m-filtros`; acciones `form[data-action]` con `data-params`, `data-refresh` y `data-result`. `core/bind.js` las conecta; el controlador de página solo agrega lo específico.
+
+### 5. Acceso y sesión
+Guarda de rol al cargar la página (`guard-*.page.js`, `requireRole`). El token viaja en `Authorization: Bearer`; ante un 401 se cierra la sesión y se vuelve a `login.html?motivo=sesion-expirada`. Los permisos finos los aplica el backend (403).
+
+### 6. Estilos
+Solo clases existentes de las capas `CSS/01_atoms`, `02_molecules` y `03_organisms`, con los tokens de `a01-root.css` (diseño Quiet Luxury, `FRONTEND/docs/design.md`). JavaScript no asigna clases ni estilos: solo texto, `data-*` y `aria-*`.
+
+### 7. Pruebas y verificación
+`node tools/verify-coverage.mjs` (191/191), recorrido manual con `FRONTEND/docs/qa-checklist.md`, estados vacío/error/cargando, anchos de 320 a 1440 px sin desbordamiento, y `sloplint` sin FAIL.
+
+### 8. Documentación y cierre
+Actualizar `FRONTEND/docs/endpoint-coverage.md`, `api-contract-notes.md` (hallazgos), el `README.md` de la raíz, `PROJECT_GUIDE.md` y este plan.
+
+## B.6 Reglas de interfaz
+
+- Cada región de datos expone su estado en `data-state`; los mensajes de error vienen del backend y se muestran sin inventar texto.
+- Las acciones destructivas exigen la casilla `_confirmar`.
+- Retirar un módulo y eliminar un módulo o permiso exigen marcar la casilla `_confirmar` antes de enviar.
+- La interfaz no oculta botones según permisos: si el usuario no tiene el permiso, el backend responde 403 y la vista muestra el mensaje del servidor.
+- Tras crear, actualizar o cambiar estado, `data-refresh` vuelve a cargar la lista de roles.
+
+## B.7 Limitaciones y pendientes
+
+- Los routers genéricos `/modulos` y `/permisos` responden sin token (hallazgo G4 en `FRONTEND/docs/api-contract-notes.md`); la interfaz no cambia ese comportamiento.
+- Las pantallas de Gestión y Agente se verificaron en maquetación; falta la verificación en vivo con cuentas de administrador y agente.
+
+## B.8 Estado
+
+Implementado en `FRONTEND/`. Las 18 operaciones de esta especificación tienen wrapper y pantalla (verificado con `tools/verify-coverage.mjs`). Visión general en el `README.md` de la raíz; detalle técnico (consumo de la API, endpoints y pantallas) en `PROJECT_GUIDE.md`.

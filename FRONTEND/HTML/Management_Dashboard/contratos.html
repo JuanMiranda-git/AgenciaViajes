@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contratos | Panel de gestión | Tours Out Here</title>
+  <meta name="description" content="Contratos con proveedores, sus otrosíes y las alertas de vencimiento.">
+  <meta name="theme-color" content="#000338">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/playfair-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ebgaramond-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/CSS/01_atoms/a01-root.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a02-typography.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a03-buttons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a04-forms.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a05-badges.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a06-icons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a07-avatars.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a08-skeletons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a09-dividers.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a10-guard.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m01-nav.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m02-dropdown.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m03-hero.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m04-weather-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m05-package-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m06-search-filters.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m07-form-field.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m08-data-table.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m09-pagination.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m10-alert.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m11-modal.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m12-tabs.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m13-stat-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m14-empty-state.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m15-breadcrumb.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o01-site-header.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o02-site-footer.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o03-dashboard-shell.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o04-card-grid.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o05-crud-panel.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o06-auth-panel.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o07-weather-section.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o08-featured-packages.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o09-pqr-section.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o10-dashboard-overview.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o11-itinerary-timeline.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o12-notification-list.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o13-api-console.css">
+  <script type="module" src="/HTML/JavaScript_Fetch/pages/mgmt-contratos.page.js"></script>
+</head>
+<body>
+<a class="a-saltar" href="#contenido">Saltar al contenido</a>
+<div class="o-panel">
+  <input class="o-panel__toggle" type="checkbox" id="menu-panel" aria-label="Mostrar el menú del panel">
+  <aside class="o-panel__lateral">
+    <div class="o-panel__cabeza-movil">
+      <a class="o-panel__marca" href="/index.html" aria-label="Tours Out Here, sitio público">
+        <img class="a-marca" src="/img/favicon.svg" alt="" width="36" height="36">
+        <span>
+          <span class="a-wordmark">Tours Out Here</span>
+          <span class="o-panel__area">Panel de gestión</span>
+        </span>
+      </a>
+      <label class="o-panel__abrir" for="menu-panel" aria-hidden="true">Menú</label>
+    </div>
+    <nav class="o-panel__nav" aria-label="Panel de gestión">
+        <div class="o-panel__grupo">
+          
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/index.html">Resumen</a></li>
+            <li><a href="/HTML/Management_Dashboard/api-console.html">Consola de API</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Comercial</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/paquetes.html">Paquetes</a></li>
+            <li><a href="/HTML/Management_Dashboard/itinerarios.html">Itinerarios</a></li>
+            <li><a href="/HTML/Management_Dashboard/reservas.html">Reservas</a></li>
+            <li><a href="/HTML/Management_Dashboard/ventas-pagos.html">Ventas y pagos</a></li>
+            <li><a href="/HTML/Management_Dashboard/clientes.html">Clientes</a></li>
+            <li><a href="/HTML/Management_Dashboard/pqr.html">PQR</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Operación</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/proveedores.html">Proveedores</a></li>
+            <li><a href="/HTML/Management_Dashboard/contratos.html" aria-current="page">Contratos</a></li>
+            <li><a href="/HTML/Management_Dashboard/transporte.html">Transporte</a></li>
+            <li><a href="/HTML/Management_Dashboard/clima.html">Clima</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Sistema</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/usuarios.html">Usuarios</a></li>
+            <li><a href="/HTML/Management_Dashboard/roles-permisos.html">Roles y permisos</a></li>
+            <li><a href="/HTML/Management_Dashboard/notificaciones.html">Notificaciones</a></li>
+            <li><a href="/HTML/Management_Dashboard/desempeno.html">Desempeño</a></li>
+            <li><a href="/HTML/Management_Dashboard/auditoria.html">Auditoría</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Cuenta</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/perfil.html">Mi perfil</a></li>
+          </ul>
+        </div>
+    </nav>
+    <div class="o-panel__lateral-pie">
+      <p><a href="/index.html">Volver al sitio público</a></p>
+    </div>
+  </aside>
+  <div class="o-panel__trabajo">
+    <header class="o-panel__barra">
+      <h1 class="o-panel__titulo">Contratos</h1>
+      <div class="o-panel__usuario">
+        <span class="o-panel__quien">
+          <strong data-sesion-nombre></strong>
+          <small data-sesion-rol></small>
+        </span>
+        <span class="a-avatar" data-sesion-iniciales aria-hidden="true"></span>
+        <button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="logout">Cerrar sesión</button>
+      </div>
+    </header>
+    <main class="o-panel__contenido" id="contenido">
+<p class="o-panel__intro">Contratos con proveedores, sus otrosíes y las alertas de vencimiento.</p>
+    <div class="m-tabs">
+      <input type="radio" name="pestanas" id="tab-contratos" checked><label for="tab-contratos">Contratos</label>
+      <input type="radio" name="pestanas" id="tab-otrosies"><label for="tab-otrosies">Otrosíes</label>
+      <input type="radio" name="pestanas" id="tab-alertasContrato"><label for="tab-alertasContrato">Alertas de contrato</label>
+      <div class="m-tabs__panel">
+      <div class="o-bloque">
+    <section class="o-crud" id="lista-contratos-listar" data-list="contratos.listar" data-id-field="id_contrato" data-autoload data-paginated data-limit="20" data-state="loading" aria-labelledby="lista-contratos-listar-titulo">
+      <div class="o-crud__cabeza">
+        <div>
+          <h2 id="lista-contratos-listar-titulo">Listado de contratos</h2>
+          <p><span class="o-crud__total" data-role="total">0</span> registros</p>
+          <p class="o-operacion__ruta">GET /api/v1/contratos</p>
+        </div>
+        <div class="o-crud__acciones"><a class="a-btn a-btn--compacto" href="#modal-contratos-crear">Nuevo registro en contratos</a></div>
+      </div>
+      <form class="m-filtros m-filtros--app" data-filter role="search" aria-label="Filtrar listado de contratos">
+        <div class="m-campo">
+            <label class="a-label" for="f-contratos-listar-proveedor">Proveedor <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="number" id="f-contratos-listar-proveedor" name="proveedor" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" aria-describedby="f-contratos-listar-proveedor-error">
+            
+            <p class="a-error" id="f-contratos-listar-proveedor-error" data-error-for="proveedor"></p>
+          </div>
+        <div class="m-campo">
+            <label class="a-label" for="f-contratos-listar-estado">Estado <span class="a-label__opcional">(opcional)</span></label>
+            <select class="a-select" id="f-contratos-listar-estado" name="estado" aria-describedby="f-contratos-listar-estado-error">
+              <option value="">Sin cambio</option>
+              <option value="en_ejecucion">En ejecucion</option>
+              <option value="finalizado">Finalizado</option>
+              <option value="terminado_anticipadamente">Terminado anticipadamente</option>
+            </select>
+            
+            <p class="a-error" id="f-contratos-listar-estado-error" data-error-for="estado"></p>
+          </div>
+        <div class="m-campo">
+            <label class="a-label" for="f-contratos-listar-desde">Desde <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="date" id="f-contratos-listar-desde" name="desde" data-type="text" autocomplete="off" aria-describedby="f-contratos-listar-desde-error">
+            
+            <p class="a-error" id="f-contratos-listar-desde-error" data-error-for="desde"></p>
+          </div>
+        <div class="m-campo">
+            <label class="a-label" for="f-contratos-listar-hasta">Hasta <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="date" id="f-contratos-listar-hasta" name="hasta" data-type="text" autocomplete="off" aria-describedby="f-contratos-listar-hasta-error">
+            
+            <p class="a-error" id="f-contratos-listar-hasta-error" data-error-for="hasta"></p>
+          </div>
+        <div class="m-filtros__accion"><button class="a-btn a-btn--secundario a-btn--compacto" type="submit">Filtrar</button></div>
+      </form>
+      <div data-estado-vista="idle" class="m-vacio"><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="loading" aria-hidden="true"><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--corta"></span></div>
+      <div data-estado-vista="empty" class="m-vacio"><p class="m-vacio__titulo">Sin registros</p><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
+      <div class="m-tabla m-tabla--apilable">
+        <table>
+          <thead><tr><th scope="col" data-field="codigo">Código</th><th scope="col" data-field="proveedor_nombre">Proveedor</th><th scope="col" data-field="fecha_inicio" data-format="date">Inicio</th><th scope="col" data-field="fecha_vencimiento_efectiva" data-format="date">Vence</th><th scope="col" data-field="valor_pactado" data-format="currency">Valor</th><th scope="col" data-field="estado" data-format="estado">Estado</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-contratos-obtener" data-fill-target="form-contratos-obtener" data-submit="form-contratos-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-contratos" data-fill-target="form-contratos-actualizar,form-contratos-registrarOtrosi">Seleccionar</a></template>
+      </div>
+      <nav class="m-paginacion" data-role="paginacion" aria-label="Paginación">
+        <span data-role="pagina-actual"></span>
+        <span class="m-paginacion__botones"><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-page="prev">Anterior</button><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-page="next">Siguiente</button></span>
+      </nav>
+    </section>
+    <section class="o-crud" id="lista-contratos-porVencer" data-list="contratos.porVencer" data-id-field="id_contrato" data-autoload data-state="loading" aria-labelledby="lista-contratos-porVencer-titulo">
+      <div class="o-crud__cabeza">
+        <div>
+          <h2 id="lista-contratos-porVencer-titulo">Contratos por vencer</h2>
+          <p><span class="o-crud__total" data-role="total">0</span> registros</p>
+          <p class="o-operacion__ruta">GET /api/v1/contratos/por-vencer</p>
+        </div>
+        <div class="o-crud__acciones"></div>
+      </div>
+      <form class="m-filtros m-filtros--app" data-filter role="search" aria-label="Filtrar contratos por vencer">
+        <div class="m-campo">
+            <label class="a-label" for="f-contratos-porVencer-dias">Días <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="number" id="f-contratos-porVencer-dias" name="dias" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" aria-describedby="f-contratos-porVencer-dias-error">
+            
+            <p class="a-error" id="f-contratos-porVencer-dias-error" data-error-for="dias"></p>
+          </div>
+        <div class="m-filtros__accion"><button class="a-btn a-btn--secundario a-btn--compacto" type="submit">Filtrar</button></div>
+      </form>
+      <div data-estado-vista="idle" class="m-vacio"><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="loading" aria-hidden="true"><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--corta"></span></div>
+      <div data-estado-vista="empty" class="m-vacio"><p class="m-vacio__titulo">Sin registros</p><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
+      <div class="m-tabla m-tabla--apilable">
+        <table>
+          <thead><tr><th scope="col" data-field="codigo">Código</th><th scope="col" data-field="proveedor_nombre">Proveedor</th><th scope="col" data-field="fecha_vencimiento_efectiva" data-format="date">Vence</th><th scope="col" data-field="estado" data-format="estado">Estado</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-contratos-obtener" data-fill-target="form-contratos-obtener" data-submit="form-contratos-obtener">Ver</a></template>
+      </div>
+      
+    </section>
+    <section class="o-bloque" id="ops-contratos" aria-labelledby="ops-contratos-t">
+      <h2 id="ops-contratos-t">Operaciones: contratos</h2>
+      <div class="o-operaciones">
+      <article class="o-operacion o-operacion--ancha" id="op-contratos-obtener" aria-labelledby="op-contratos-obtener-t">
+        <h3 id="op-contratos-obtener-t">Consultar por ID</h3>
+        <p class="o-operacion__ruta">GET /api/v1/contratos/:id</p>
+        <form class="m-form m-form--app" id="form-contratos-obtener" data-action="contratos.obtener" data-params="id" data-result="det-contratos-obtener" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-contratos-obtener-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-contratos-obtener-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-contratos-obtener-id-error">
+            
+            <p class="a-error" id="form-contratos-obtener-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Consultar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <div class="o-detalle" id="det-contratos-obtener" aria-live="polite"><div data-role="detalle"></div></div>
+      </article>
+      <article class="o-operacion o-operacion--ancha" id="op-contratos-actualizar" aria-labelledby="op-contratos-actualizar-t">
+        <h3 id="op-contratos-actualizar-t">Actualizar</h3>
+        <p class="o-operacion__ruta">PUT /api/v1/contratos/:id</p>
+        <form class="m-form m-form--app" id="form-contratos-actualizar" data-action="contratos.actualizar" data-params="id" data-refresh="lista-contratos-listar" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-contratos-actualizar-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-contratos-actualizar-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-contratos-actualizar-id-error">
+            
+            <p class="a-error" id="form-contratos-actualizar-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-contratos-actualizar-fecha_inicio">Fecha inicio</label>
+            <input class="a-input" type="date" id="form-contratos-actualizar-fecha_inicio" name="fecha_inicio" data-type="text" autocomplete="off" required aria-describedby="form-contratos-actualizar-fecha_inicio-error">
+            
+            <p class="a-error" id="form-contratos-actualizar-fecha_inicio-error" data-error-for="fecha_inicio"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-contratos-actualizar-fecha_fin">Fecha fin</label>
+            <input class="a-input" type="date" id="form-contratos-actualizar-fecha_fin" name="fecha_fin" data-type="text" autocomplete="off" required aria-describedby="form-contratos-actualizar-fecha_fin-error">
+            
+            <p class="a-error" id="form-contratos-actualizar-fecha_fin-error" data-error-for="fecha_fin"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-label" for="form-contratos-actualizar-condiciones">Condiciones</label>
+            <textarea class="a-textarea" id="form-contratos-actualizar-condiciones" name="condiciones" data-type="text" rows="3" required aria-describedby="form-contratos-actualizar-condiciones-error"></textarea>
+            
+            <p class="a-error" id="form-contratos-actualizar-condiciones-error" data-error-for="condiciones"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-contratos-actualizar-valor_pactado">Valor pactado <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="number" id="form-contratos-actualizar-valor_pactado" name="valor_pactado" data-type="number" step="any" inputmode="decimal" autocomplete="off" aria-describedby="form-contratos-actualizar-valor_pactado-error">
+            
+            <p class="a-error" id="form-contratos-actualizar-valor_pactado-error" data-error-for="valor_pactado"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-contratos-actualizar-documento_url">Documento URL <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="form-contratos-actualizar-documento_url" name="documento_url" data-type="text" autocomplete="off" aria-describedby="form-contratos-actualizar-documento_url-error">
+            
+            <p class="a-error" id="form-contratos-actualizar-documento_url-error" data-error-for="documento_url"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-contratos-actualizar-estado">Estado <span class="a-label__opcional">(opcional)</span></label>
+            <select class="a-select" id="form-contratos-actualizar-estado" name="estado" aria-describedby="form-contratos-actualizar-estado-error">
+              <option value="">Sin cambio</option>
+              <option value="en_ejecucion">En ejecucion</option>
+              <option value="finalizado">Finalizado</option>
+              <option value="terminado_anticipadamente">Terminado anticipadamente</option>
+            </select>
+            
+            <p class="a-error" id="form-contratos-actualizar-estado-error" data-error-for="estado"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Guardar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      <article class="o-operacion o-operacion--ancha" id="op-contratos-registrarOtrosi" aria-labelledby="op-contratos-registrarOtrosi-t">
+        <h3 id="op-contratos-registrarOtrosi-t">Registrar un otrosí</h3>
+        <p class="o-operacion__ruta">POST /api/v1/contratos/:id/otrosies</p>
+        <form class="m-form m-form--app" id="form-contratos-registrarOtrosi" data-action="contratos.registrarOtrosi" data-params="id" data-refresh="lista-contratos-listar" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-contratos-registrarOtrosi-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-contratos-registrarOtrosi-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-contratos-registrarOtrosi-id-error">
+            
+            <p class="a-error" id="form-contratos-registrarOtrosi-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-contratos-registrarOtrosi-fecha">Fecha</label>
+            <input class="a-input" type="date" id="form-contratos-registrarOtrosi-fecha" name="fecha" data-type="text" autocomplete="off" required aria-describedby="form-contratos-registrarOtrosi-fecha-error">
+            
+            <p class="a-error" id="form-contratos-registrarOtrosi-fecha-error" data-error-for="fecha"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-label" for="form-contratos-registrarOtrosi-descripcion">Descripción</label>
+            <textarea class="a-textarea" id="form-contratos-registrarOtrosi-descripcion" name="descripcion" data-type="text" rows="3" required aria-describedby="form-contratos-registrarOtrosi-descripcion-error"></textarea>
+            
+            <p class="a-error" id="form-contratos-registrarOtrosi-descripcion-error" data-error-for="descripcion"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-contratos-registrarOtrosi-nueva_fecha_fin">Nueva fecha fin <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="date" id="form-contratos-registrarOtrosi-nueva_fecha_fin" name="nueva_fecha_fin" data-type="text" autocomplete="off" aria-describedby="form-contratos-registrarOtrosi-nueva_fecha_fin-error">
+            
+            <p class="a-error" id="form-contratos-registrarOtrosi-nueva_fecha_fin-error" data-error-for="nueva_fecha_fin"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-contratos-registrarOtrosi-documento_url">Documento URL <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="form-contratos-registrarOtrosi-documento_url" name="documento_url" data-type="text" autocomplete="off" aria-describedby="form-contratos-registrarOtrosi-documento_url-error">
+            
+            <p class="a-error" id="form-contratos-registrarOtrosi-documento_url-error" data-error-for="documento_url"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Guardar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      </div>
+    </section>
+      </div>
+      </div>
+      <div class="m-tabs__panel">
+      <div class="o-bloque">
+    <section class="o-crud" id="lista-otrosies-listar" data-list="otrosies.listar" data-id-field="id" data-autoload data-state="loading" aria-labelledby="lista-otrosies-listar-titulo">
+      <div class="o-crud__cabeza">
+        <div>
+          <h2 id="lista-otrosies-listar-titulo">Listado de otrosíes</h2>
+          <p><span class="o-crud__total" data-role="total">0</span> registros</p>
+          <p class="o-operacion__ruta">GET /api/v1/otrosies</p>
+        </div>
+        <div class="o-crud__acciones"><a class="a-btn a-btn--compacto" href="#modal-otrosies-crear">Nuevo registro en otrosíes</a></div>
+      </div>
+      <div data-estado-vista="idle" class="m-vacio"><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="loading" aria-hidden="true"><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--corta"></span></div>
+      <div data-estado-vista="empty" class="m-vacio"><p class="m-vacio__titulo">Sin registros</p><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
+      <div class="m-tabla m-tabla--apilable">
+        <table>
+          <thead><tr><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-otrosies-obtener" data-fill-target="form-otrosies-obtener" data-submit="form-otrosies-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-otrosies" data-fill-target="form-otrosies-actualizar,form-otrosies-eliminar">Seleccionar</a></template>
+      </div>
+      
+    </section>
+    <section class="o-bloque" id="ops-otrosies" aria-labelledby="ops-otrosies-t">
+      <h2 id="ops-otrosies-t">Operaciones: otrosíes</h2>
+      <div class="o-operaciones">
+      <article class="o-operacion o-operacion--ancha" id="op-otrosies-obtener" aria-labelledby="op-otrosies-obtener-t">
+        <h3 id="op-otrosies-obtener-t">Consultar por ID</h3>
+        <p class="o-operacion__ruta">GET /api/v1/otrosies/:id</p>
+        <form class="m-form m-form--app" id="form-otrosies-obtener" data-action="otrosies.obtener" data-params="id" data-result="det-otrosies-obtener" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-otrosies-obtener-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-otrosies-obtener-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-otrosies-obtener-id-error">
+            
+            <p class="a-error" id="form-otrosies-obtener-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Consultar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <div class="o-detalle" id="det-otrosies-obtener" aria-live="polite"><div data-role="detalle"></div></div>
+      </article>
+      <article class="o-operacion o-operacion--ancha" id="op-otrosies-actualizar" aria-labelledby="op-otrosies-actualizar-t">
+        <h3 id="op-otrosies-actualizar-t">Actualizar</h3>
+        <p class="o-operacion__ruta">PUT /api/v1/otrosies/:id</p>
+        <form class="m-form m-form--app" id="form-otrosies-actualizar" data-action="otrosies.actualizar" data-params="id" data-refresh="lista-otrosies-listar" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-otrosies-actualizar-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-otrosies-actualizar-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-otrosies-actualizar-id-error">
+            
+            <p class="a-error" id="form-otrosies-actualizar-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-otrosies-actualizar-idContrato">ID contrato <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="number" id="form-otrosies-actualizar-idContrato" name="idContrato" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" aria-describedby="form-otrosies-actualizar-idContrato-error">
+            
+            <p class="a-error" id="form-otrosies-actualizar-idContrato-error" data-error-for="idContrato"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-otrosies-actualizar-numero">Número <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="number" id="form-otrosies-actualizar-numero" name="numero" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" aria-describedby="form-otrosies-actualizar-numero-error">
+            
+            <p class="a-error" id="form-otrosies-actualizar-numero-error" data-error-for="numero"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-otrosies-actualizar-fecha">Fecha <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="date" id="form-otrosies-actualizar-fecha" name="fecha" data-type="text" autocomplete="off" aria-describedby="form-otrosies-actualizar-fecha-error">
+            
+            <p class="a-error" id="form-otrosies-actualizar-fecha-error" data-error-for="fecha"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-label" for="form-otrosies-actualizar-descripcion">Descripción <span class="a-label__opcional">(opcional)</span></label>
+            <textarea class="a-textarea" id="form-otrosies-actualizar-descripcion" name="descripcion" data-type="text" rows="3" aria-describedby="form-otrosies-actualizar-descripcion-error"></textarea>
+            
+            <p class="a-error" id="form-otrosies-actualizar-descripcion-error" data-error-for="descripcion"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-otrosies-actualizar-nuevaFechaFin">Nueva fecha fin <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="date" id="form-otrosies-actualizar-nuevaFechaFin" name="nuevaFechaFin" data-type="text" autocomplete="off" aria-describedby="form-otrosies-actualizar-nuevaFechaFin-error">
+            
+            <p class="a-error" id="form-otrosies-actualizar-nuevaFechaFin-error" data-error-for="nuevaFechaFin"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-otrosies-actualizar-documentoUrl">Documento URL <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="form-otrosies-actualizar-documentoUrl" name="documentoUrl" data-type="text" autocomplete="off" aria-describedby="form-otrosies-actualizar-documentoUrl-error">
+            
+            <p class="a-error" id="form-otrosies-actualizar-documentoUrl-error" data-error-for="documentoUrl"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Guardar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      <article class="o-operacion" id="op-otrosies-eliminar" aria-labelledby="op-otrosies-eliminar-t">
+        <h3 id="op-otrosies-eliminar-t">Eliminar</h3>
+        <p class="o-operacion__ruta">DELETE /api/v1/otrosies/:id</p>
+        <form class="m-form m-form--app" id="form-otrosies-eliminar" data-action="otrosies.eliminar" data-params="id" data-refresh="lista-otrosies-listar" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-otrosies-eliminar-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-otrosies-eliminar-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-otrosies-eliminar-id-error">
+            
+            <p class="a-error" id="form-otrosies-eliminar-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-otrosies-eliminar-confirmar"><input type="checkbox" id="form-otrosies-eliminar-confirmar" name="_confirmar" required> <span>Confirmo esta acción; no se puede deshacer desde aquí.</span></label>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--peligro a-btn--compacto" type="submit">Eliminar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      </div>
+    </section>
+      </div>
+      </div>
+      <div class="m-tabs__panel">
+      <div class="o-bloque">
+    <section class="o-crud" id="lista-alertasContrato-listar" data-list="alertasContrato.listar" data-id-field="id" data-autoload data-state="loading" aria-labelledby="lista-alertasContrato-listar-titulo">
+      <div class="o-crud__cabeza">
+        <div>
+          <h2 id="lista-alertasContrato-listar-titulo">Listado de alertas de contrato</h2>
+          <p><span class="o-crud__total" data-role="total">0</span> registros</p>
+          <p class="o-operacion__ruta">GET /api/v1/alertas-contrato</p>
+        </div>
+        <div class="o-crud__acciones"><a class="a-btn a-btn--compacto" href="#modal-alertasContrato-crear">Nuevo registro en alertas de contrato</a></div>
+      </div>
+      <div data-estado-vista="idle" class="m-vacio"><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="loading" aria-hidden="true"><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--corta"></span></div>
+      <div data-estado-vista="empty" class="m-vacio"><p class="m-vacio__titulo">Sin registros</p><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
+      <div class="m-tabla m-tabla--apilable">
+        <table>
+          <thead><tr><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-alertasContrato-obtener" data-fill-target="form-alertasContrato-obtener" data-submit="form-alertasContrato-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-alertasContrato" data-fill-target="form-alertasContrato-actualizar,form-alertasContrato-eliminar">Seleccionar</a></template>
+      </div>
+      
+    </section>
+    <section class="o-bloque" id="ops-alertasContrato" aria-labelledby="ops-alertasContrato-t">
+      <h2 id="ops-alertasContrato-t">Operaciones: alertas de contrato</h2>
+      <div class="o-operaciones">
+      <article class="o-operacion o-operacion--ancha" id="op-alertasContrato-obtener" aria-labelledby="op-alertasContrato-obtener-t">
+        <h3 id="op-alertasContrato-obtener-t">Consultar por ID</h3>
+        <p class="o-operacion__ruta">GET /api/v1/alertas-contrato/:id</p>
+        <form class="m-form m-form--app" id="form-alertasContrato-obtener" data-action="alertasContrato.obtener" data-params="id" data-result="det-alertasContrato-obtener" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-alertasContrato-obtener-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-alertasContrato-obtener-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-alertasContrato-obtener-id-error">
+            
+            <p class="a-error" id="form-alertasContrato-obtener-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Consultar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <div class="o-detalle" id="det-alertasContrato-obtener" aria-live="polite"><div data-role="detalle"></div></div>
+      </article>
+      <article class="o-operacion o-operacion--ancha" id="op-alertasContrato-actualizar" aria-labelledby="op-alertasContrato-actualizar-t">
+        <h3 id="op-alertasContrato-actualizar-t">Actualizar</h3>
+        <p class="o-operacion__ruta">PUT /api/v1/alertas-contrato/:id</p>
+        <form class="m-form m-form--app" id="form-alertasContrato-actualizar" data-action="alertasContrato.actualizar" data-params="id" data-refresh="lista-alertasContrato-listar" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-alertasContrato-actualizar-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-alertasContrato-actualizar-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-alertasContrato-actualizar-id-error">
+            
+            <p class="a-error" id="form-alertasContrato-actualizar-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-alertasContrato-actualizar-idContrato">ID contrato <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="number" id="form-alertasContrato-actualizar-idContrato" name="idContrato" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" aria-describedby="form-alertasContrato-actualizar-idContrato-error">
+            
+            <p class="a-error" id="form-alertasContrato-actualizar-idContrato-error" data-error-for="idContrato"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-alertasContrato-actualizar-tipo">Tipo <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="form-alertasContrato-actualizar-tipo" name="tipo" data-type="text" autocomplete="off" aria-describedby="form-alertasContrato-actualizar-tipo-error">
+            
+            <p class="a-error" id="form-alertasContrato-actualizar-tipo-error" data-error-for="tipo"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-label" for="form-alertasContrato-actualizar-mensaje">Mensaje <span class="a-label__opcional">(opcional)</span></label>
+            <textarea class="a-textarea" id="form-alertasContrato-actualizar-mensaje" name="mensaje" data-type="text" rows="3" aria-describedby="form-alertasContrato-actualizar-mensaje-error"></textarea>
+            
+            <p class="a-error" id="form-alertasContrato-actualizar-mensaje-error" data-error-for="mensaje"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-alertasContrato-actualizar-fechaAlerta">Fecha alerta <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="date" id="form-alertasContrato-actualizar-fechaAlerta" name="fechaAlerta" data-type="text" autocomplete="off" aria-describedby="form-alertasContrato-actualizar-fechaAlerta-error">
+            
+            <p class="a-error" id="form-alertasContrato-actualizar-fechaAlerta-error" data-error-for="fechaAlerta"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-alertasContrato-actualizar-enviada"><input type="checkbox" id="form-alertasContrato-actualizar-enviada" name="enviada" data-type="bool"> <span>Enviada</span></label>
+            <p class="a-error" id="form-alertasContrato-actualizar-enviada-error" data-error-for="enviada"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-alertasContrato-actualizar-leida"><input type="checkbox" id="form-alertasContrato-actualizar-leida" name="leida" data-type="bool"> <span>Leida</span></label>
+            <p class="a-error" id="form-alertasContrato-actualizar-leida-error" data-error-for="leida"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Guardar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      <article class="o-operacion" id="op-alertasContrato-eliminar" aria-labelledby="op-alertasContrato-eliminar-t">
+        <h3 id="op-alertasContrato-eliminar-t">Eliminar</h3>
+        <p class="o-operacion__ruta">DELETE /api/v1/alertas-contrato/:id</p>
+        <form class="m-form m-form--app" id="form-alertasContrato-eliminar" data-action="alertasContrato.eliminar" data-params="id" data-refresh="lista-alertasContrato-listar" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-alertasContrato-eliminar-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-alertasContrato-eliminar-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-alertasContrato-eliminar-id-error">
+            
+            <p class="a-error" id="form-alertasContrato-eliminar-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-alertasContrato-eliminar-confirmar"><input type="checkbox" id="form-alertasContrato-eliminar-confirmar" name="_confirmar" required> <span>Confirmo esta acción; no se puede deshacer desde aquí.</span></label>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--peligro a-btn--compacto" type="submit">Eliminar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      </div>
+    </section>
+      </div>
+      </div>
+    </div>
+    <section class="m-modal" id="modal-contratos-crear" aria-labelledby="modal-contratos-crear-titulo">
+      <div class="m-modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-contratos-crear-titulo">
+        <div class="m-modal__cabeza">
+          <div>
+            <h2 id="modal-contratos-crear-titulo">Nuevo registro en contratos</h2>
+            <span class="m-modal__registro"><code>POST /api/v1/contratos</code></span>
+          </div>
+          <a class="m-modal__cerrar" href="#cerrar" aria-label="Cerrar"><svg class="a-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></a>
+        </div>
+        <form class="m-form m-form--app" id="form-contratos-crear" data-action="contratos.crear" data-refresh="lista-contratos-listar" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-contratos-crear-id_proveedor">ID proveedor</label>
+            <input class="a-input" type="number" id="form-contratos-crear-id_proveedor" name="id_proveedor" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required aria-describedby="form-contratos-crear-id_proveedor-error">
+            
+            <p class="a-error" id="form-contratos-crear-id_proveedor-error" data-error-for="id_proveedor"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-contratos-crear-fecha_inicio">Fecha inicio</label>
+            <input class="a-input" type="date" id="form-contratos-crear-fecha_inicio" name="fecha_inicio" data-type="text" autocomplete="off" required aria-describedby="form-contratos-crear-fecha_inicio-error">
+            
+            <p class="a-error" id="form-contratos-crear-fecha_inicio-error" data-error-for="fecha_inicio"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-contratos-crear-fecha_fin">Fecha fin</label>
+            <input class="a-input" type="date" id="form-contratos-crear-fecha_fin" name="fecha_fin" data-type="text" autocomplete="off" required aria-describedby="form-contratos-crear-fecha_fin-error">
+            
+            <p class="a-error" id="form-contratos-crear-fecha_fin-error" data-error-for="fecha_fin"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-label" for="form-contratos-crear-condiciones">Condiciones</label>
+            <textarea class="a-textarea" id="form-contratos-crear-condiciones" name="condiciones" data-type="text" rows="3" required aria-describedby="form-contratos-crear-condiciones-error"></textarea>
+            
+            <p class="a-error" id="form-contratos-crear-condiciones-error" data-error-for="condiciones"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-contratos-crear-valor_pactado">Valor pactado <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="number" id="form-contratos-crear-valor_pactado" name="valor_pactado" data-type="number" step="any" inputmode="decimal" autocomplete="off" aria-describedby="form-contratos-crear-valor_pactado-error">
+            
+            <p class="a-error" id="form-contratos-crear-valor_pactado-error" data-error-for="valor_pactado"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-contratos-crear-documento_url">Documento URL <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="form-contratos-crear-documento_url" name="documento_url" data-type="text" autocomplete="off" aria-describedby="form-contratos-crear-documento_url-error">
+            
+            <p class="a-error" id="form-contratos-crear-documento_url-error" data-error-for="documento_url"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-contratos-crear-estado">Estado <span class="a-label__opcional">(opcional)</span></label>
+            <select class="a-select" id="form-contratos-crear-estado" name="estado" aria-describedby="form-contratos-crear-estado-error">
+              <option value="">Sin cambio</option>
+              <option value="en_ejecucion">En ejecucion</option>
+              <option value="finalizado">Finalizado</option>
+              <option value="terminado_anticipadamente">Terminado anticipadamente</option>
+            </select>
+            
+            <p class="a-error" id="form-contratos-crear-estado-error" data-error-for="estado"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Crear</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+    <section class="m-modal" id="modal-otrosies-crear" aria-labelledby="modal-otrosies-crear-titulo">
+      <div class="m-modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-otrosies-crear-titulo">
+        <div class="m-modal__cabeza">
+          <div>
+            <h2 id="modal-otrosies-crear-titulo">Nuevo registro en otrosíes</h2>
+            <span class="m-modal__registro"><code>POST /api/v1/otrosies</code></span>
+          </div>
+          <a class="m-modal__cerrar" href="#cerrar" aria-label="Cerrar"><svg class="a-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></a>
+        </div>
+        <form class="m-form m-form--app" id="form-otrosies-crear" data-action="otrosies.crear" data-refresh="lista-otrosies-listar" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-otrosies-crear-idContrato">ID contrato</label>
+            <input class="a-input" type="number" id="form-otrosies-crear-idContrato" name="idContrato" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required aria-describedby="form-otrosies-crear-idContrato-error">
+            
+            <p class="a-error" id="form-otrosies-crear-idContrato-error" data-error-for="idContrato"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-otrosies-crear-numero">Número</label>
+            <input class="a-input" type="number" id="form-otrosies-crear-numero" name="numero" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required aria-describedby="form-otrosies-crear-numero-error">
+            
+            <p class="a-error" id="form-otrosies-crear-numero-error" data-error-for="numero"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-otrosies-crear-fecha">Fecha</label>
+            <input class="a-input" type="date" id="form-otrosies-crear-fecha" name="fecha" data-type="text" autocomplete="off" required aria-describedby="form-otrosies-crear-fecha-error">
+            
+            <p class="a-error" id="form-otrosies-crear-fecha-error" data-error-for="fecha"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-label" for="form-otrosies-crear-descripcion">Descripción</label>
+            <textarea class="a-textarea" id="form-otrosies-crear-descripcion" name="descripcion" data-type="text" rows="3" required aria-describedby="form-otrosies-crear-descripcion-error"></textarea>
+            
+            <p class="a-error" id="form-otrosies-crear-descripcion-error" data-error-for="descripcion"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-otrosies-crear-nuevaFechaFin">Nueva fecha fin <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="date" id="form-otrosies-crear-nuevaFechaFin" name="nuevaFechaFin" data-type="text" autocomplete="off" aria-describedby="form-otrosies-crear-nuevaFechaFin-error">
+            
+            <p class="a-error" id="form-otrosies-crear-nuevaFechaFin-error" data-error-for="nuevaFechaFin"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-otrosies-crear-documentoUrl">Documento URL <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="form-otrosies-crear-documentoUrl" name="documentoUrl" data-type="text" autocomplete="off" aria-describedby="form-otrosies-crear-documentoUrl-error">
+            
+            <p class="a-error" id="form-otrosies-crear-documentoUrl-error" data-error-for="documentoUrl"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Crear</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+    <section class="m-modal" id="modal-alertasContrato-crear" aria-labelledby="modal-alertasContrato-crear-titulo">
+      <div class="m-modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-alertasContrato-crear-titulo">
+        <div class="m-modal__cabeza">
+          <div>
+            <h2 id="modal-alertasContrato-crear-titulo">Nuevo registro en alertas de contrato</h2>
+            <span class="m-modal__registro"><code>POST /api/v1/alertas-contrato</code></span>
+          </div>
+          <a class="m-modal__cerrar" href="#cerrar" aria-label="Cerrar"><svg class="a-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></a>
+        </div>
+        <form class="m-form m-form--app" id="form-alertasContrato-crear" data-action="alertasContrato.crear" data-refresh="lista-alertasContrato-listar" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-alertasContrato-crear-idContrato">ID contrato</label>
+            <input class="a-input" type="number" id="form-alertasContrato-crear-idContrato" name="idContrato" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required aria-describedby="form-alertasContrato-crear-idContrato-error">
+            
+            <p class="a-error" id="form-alertasContrato-crear-idContrato-error" data-error-for="idContrato"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-alertasContrato-crear-tipo">Tipo</label>
+            <input class="a-input" type="text" id="form-alertasContrato-crear-tipo" name="tipo" data-type="text" autocomplete="off" required aria-describedby="form-alertasContrato-crear-tipo-error">
+            
+            <p class="a-error" id="form-alertasContrato-crear-tipo-error" data-error-for="tipo"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-label" for="form-alertasContrato-crear-mensaje">Mensaje</label>
+            <textarea class="a-textarea" id="form-alertasContrato-crear-mensaje" name="mensaje" data-type="text" rows="3" required aria-describedby="form-alertasContrato-crear-mensaje-error"></textarea>
+            
+            <p class="a-error" id="form-alertasContrato-crear-mensaje-error" data-error-for="mensaje"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-alertasContrato-crear-fechaAlerta">Fecha alerta</label>
+            <input class="a-input" type="date" id="form-alertasContrato-crear-fechaAlerta" name="fechaAlerta" data-type="text" autocomplete="off" required aria-describedby="form-alertasContrato-crear-fechaAlerta-error">
+            
+            <p class="a-error" id="form-alertasContrato-crear-fechaAlerta-error" data-error-for="fechaAlerta"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-alertasContrato-crear-enviada"><input type="checkbox" id="form-alertasContrato-crear-enviada" name="enviada" data-type="bool"> <span>Enviada</span></label>
+            <p class="a-error" id="form-alertasContrato-crear-enviada-error" data-error-for="enviada"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-alertasContrato-crear-leida"><input type="checkbox" id="form-alertasContrato-crear-leida" name="leida" data-type="bool"> <span>Leida</span></label>
+            <p class="a-error" id="form-alertasContrato-crear-leida-error" data-error-for="leida"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Crear</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+    </main>
+  </div>
+</div>
+</body>
+</html>

@@ -2,6 +2,12 @@
 
 Checklist derivado de `SRS/specs/003-gestion-acceso/plan.md`. Marcar cada ítem al completarlo.
 
+---
+
+# PARTE A — BACKEND (API REST · carpeta `BACKEND/`)
+
+> 🟦 **BACKEND.** Todo lo que sigue, hasta la línea «PARTE B — FRONTEND», es el checklist de la API REST (Node.js + Express + MySQL) de la carpeta `BACKEND/`.
+
 ## 1. Preparación y alineación
 
 - [ ] Revisar la especificación `SRS/specs/003-gestion-acceso/spec.md` y sus criterios de aceptación.
@@ -50,3 +56,76 @@ Checklist derivado de `SRS/specs/003-gestion-acceso/plan.md`. Marcar cada ítem 
 - [ ] Actualizar documentación de endpoints/README si aplica.
 - [ ] Verificar que las rutas estén conectadas en `BACKEND/src/config/app.js`.
 - [ ] Confirmar commits de la rama de feature y trazabilidad con la spec.
+
+---
+
+# PARTE B — FRONTEND (sitio web · carpeta `FRONTEND/`)
+
+> 🟩 **FRONTEND.** Desde aquí hasta el final, la lista cubre la interfaz web de la carpeta `FRONTEND/`: HTML estático, CSS en tres capas y JavaScript con módulos ES, sin framework ni paso de compilación. Consume la API descrita en la Parte A.
+
+Checklist derivado de la Parte B de `SRS/specs/003-gestion-acceso/plan.md`. `[x]` = hecho y verificado; `[ ]` = pendiente.
+
+## B1. Preparación
+
+- [x] Revisar la Parte A de `plan.md` y `SRS/specs/003-gestion-acceso/spec.md`.
+- [x] Confirmar rutas, permisos y cuerpos en `BACKEND/src/routes/` y `BACKEND/src/config/app.js`.
+- [x] Registrar las 15 operaciones en `HTML/JavaScript_Fetch/endpoint-manifest.js`.
+
+## B2. Capa de acceso a la API
+
+- [x] `auth.fetch.js`: `login`, `logout`, `recuperar`, `restablecer`, `registro`.
+- [x] `tokensRecuperacion.fetch.js`: `crear`, `listar`, `obtener`, `actualizar`, `eliminar`.
+- [x] `tokensRevocados.fetch.js`: `crear`, `listar`, `obtener`, `actualizar`, `eliminar`.
+- [x] Todas las llamadas pasan por `core/http.js` (ningún `fetch` fuera de ese archivo).
+
+## B3. Maquetación de pantallas
+
+- [x] `HTML/Login/login.html` (Público): Formulario correo + contraseña; lee `?siguiente=` y `?motivo=`.
+- [x] `HTML/Login/registro.html` (Público): Alta de cliente.
+- [x] `HTML/Login/recuperar.html` (Público): Solicitud del enlace de recuperación.
+- [x] `HTML/Login/restablecer.html` (Público): Token + nueva contraseña.
+- [x] Todas las áreas privadas (Administrador / Agente / Cliente): Guardas por rol y botón «Cerrar sesión».
+- [x] `HTML/Management_Dashboard/auditoria.html` (Administrador): Tablas CRUD de `tokensRecuperacion` y `tokensRevocados`.
+
+## B4. Historias de usuario en la interfaz
+
+- [x] HU-16 Iniciar sesión: Login › Iniciar sesión; redirección al panel del rol con `dashboardFor(rol)`.
+- [x] HU-17 Cerrar sesión: Menú de cuenta de cada área privada.
+- [x] HU-18 Solicitar recuperación: Login › Recuperar.
+- [x] HU-19 Restablecer contraseña: Login › Restablecer (token + nueva contraseña).
+- [x] HU-20 Registrarme como cliente: Login › Registro.
+- [x] Apoyo: control de acceso por rol: `guard-management` (Administrador), `guard-worker` (Agente de viajes), `guard-personal` (Cliente).
+- [x] Apoyo: auditoría de tokens: Gestión › Auditoría.
+
+## B5. Enlace de datos y estados
+
+- [x] Listas `data-list` con carga automática, paginación y filtros donde aplica.
+- [x] Formularios `data-action` con `data-params`, `data-refresh` y región `data-result`.
+- [x] Estados `idle`, `loading`, `empty`, `error` y `ready` con su vista `[data-estado-vista]`.
+- [x] Casilla `_confirmar` en las acciones destructivas.
+
+## B6. Acceso y sesión
+
+- [x] Guarda de rol en cada página privada (`guard-*.page.js`).
+- [x] 401 → cierre de sesión y `login.html?motivo=sesion-expirada`; 403 → mensaje del backend.
+
+## B7. Reglas propias de esta especificación
+
+- [x] El token se guarda en `core/session-store.js`; `core/http.js` añade `Authorization: Bearer` a cada petición.
+- [x] Ante un 401, `http.js` borra la sesión y redirige a `login.html?motivo=sesion-expirada`. Un rol sin acceso vuelve con `?motivo=sin-permiso`.
+- [x] `?siguiente=` solo se respeta para clientes y solo hacia `/HTML/Personal_Dashboard/` (evita redirecciones abiertas).
+- [x] Las rutas por rol están en `ROLE_ROUTES` (`core/config.js`).
+
+## B8. Pruebas
+
+- [x] `node tools/verify-coverage.mjs` reporta 191/191.
+- [x] Sin desbordamiento horizontal a 320, 390, 768, 1024 y 1440 px.
+- [x] `sloplint` sin FAIL ni WARN en las páginas.
+- [ ] Verificación en vivo con una cuenta de Administrador.
+- [x] Recorrido en vivo de las páginas públicas y del área del cliente.
+
+## B9. Documentación y cierre
+
+- [x] Actualizar `FRONTEND/docs/endpoint-coverage.md` y `FRONTEND/docs/api-contract-notes.md`.
+- [x] Documentar el frontend en el `README.md` de la raíz (visión general) y en `PROJECT_GUIDE.md` (detalle técnico).
+- [x] Añadir la Parte B a `plan.md` y `task.md` de esta especificación.
