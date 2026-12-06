@@ -2,6 +2,12 @@
 
 Checklist derivado de `SRS/specs/002-gestion-usuarios/plan.md`. Marcar cada ítem al completarlo.
 
+---
+
+# PARTE A — BACKEND (API REST · carpeta `BACKEND/`)
+
+> 🟦 **BACKEND.** Todo lo que sigue, hasta la línea «PARTE B — FRONTEND», es el checklist de la API REST (Node.js + Express + MySQL) de la carpeta `BACKEND/`.
+
 ## 1. Preparación y alineación
 
 - [ ] Revisar la especificación `SRS/specs/002-gestion-usuarios/spec.md` y sus criterios de aceptación.
@@ -50,3 +56,73 @@ Checklist derivado de `SRS/specs/002-gestion-usuarios/plan.md`. Marcar cada íte
 - [ ] Actualizar documentación de endpoints/README si aplica.
 - [ ] Verificar que las rutas estén conectadas en `BACKEND/src/config/app.js`.
 - [ ] Confirmar commits de la rama de feature y trazabilidad con la spec.
+
+---
+
+# PARTE B — FRONTEND (sitio web · carpeta `FRONTEND/`)
+
+> 🟩 **FRONTEND.** Desde aquí hasta el final, la lista cubre la interfaz web de la carpeta `FRONTEND/`: HTML estático, CSS en tres capas y JavaScript con módulos ES, sin framework ni paso de compilación. Consume la API descrita en la Parte A.
+
+Checklist derivado de la Parte B de `SRS/specs/002-gestion-usuarios/plan.md`. `[x]` = hecho y verificado; `[ ]` = pendiente.
+
+## B1. Preparación
+
+- [x] Revisar la Parte A de `plan.md` y `SRS/specs/002-gestion-usuarios/spec.md`.
+- [x] Confirmar rutas, permisos y cuerpos en `BACKEND/src/routes/` y `BACKEND/src/config/app.js`.
+- [x] Registrar las 11 operaciones en `HTML/JavaScript_Fetch/endpoint-manifest.js`.
+
+## B2. Capa de acceso a la API
+
+- [x] `bitacora.fetch.js`: `crear`, `listar`, `obtener`, `actualizar`, `eliminar`.
+- [x] `reportes.fetch.js`: `usuarios`.
+- [x] `usuarios.fetch.js`: `crear`, `listar`, `obtener`, `actualizar`, `cambiarEstado`.
+- [x] Todas las llamadas pasan por `core/http.js` (ningún `fetch` fuera de ese archivo).
+
+## B3. Maquetación de pantallas
+
+- [x] `HTML/Management_Dashboard/usuarios.html` (Administrador): Lista paginada (límite 20) con filtros `q`, `estado` y `rol`; columnas Nombre, Correo, Rol, Estado, Último acceso; modal `#modal-usuarios-crear`; Consultar por ID, Actualizar y Cambiar estado.
+- [x] `HTML/Management_Dashboard/auditoria.html` (Administrador): Reporte de usuarios y tabla CRUD de `bitacora`.
+- [x] `HTML/Management_Dashboard/perfil.html` (Administrador): Datos de la cuenta propia con `usuarios.obtener` y el `sub` de la sesión.
+- [x] `HTML/Management_Dashboard/index.html` (Administrador): Actividad reciente de la bitácora en el resumen.
+
+## B4. Historias de usuario en la interfaz
+
+- [x] HU-09 Crear usuarios: Enlace «Nuevo registro en usuarios» → modal `#modal-usuarios-crear`.
+- [x] HU-10 Listar usuarios: Gestión › Usuarios, lista paginada (20 por página).
+- [x] HU-11 Buscar usuarios: Filtros `q`, `estado` y `rol` de la lista.
+- [x] HU-12 Editar un usuario: Formulario «Actualizar».
+- [x] HU-13 Ver el detalle: «Consultar por ID» y acción de fila; Gestión › Perfil para la cuenta propia.
+- [x] HU-14 Cambiar el estado: Formulario «Cambiar estado» con observación opcional.
+- [x] HU-15 Reporte de usuarios: Gestión › Auditoría, bloque «Reporte de usuarios».
+- [x] Apoyo: bitácora de acciones: Gestión › Auditoría (tabla) y Resumen.
+
+## B5. Enlace de datos y estados
+
+- [x] Listas `data-list` con carga automática, paginación y filtros donde aplica.
+- [x] Formularios `data-action` con `data-params`, `data-refresh` y región `data-result`.
+- [x] Estados `idle`, `loading`, `empty`, `error` y `ready` con su vista `[data-estado-vista]`.
+- [x] Casilla `_confirmar` en las acciones destructivas.
+
+## B6. Acceso y sesión
+
+- [x] Guarda de rol en cada página privada (`guard-*.page.js`).
+- [x] 401 → cierre de sesión y `login.html?motivo=sesion-expirada`; 403 → mensaje del backend.
+
+## B7. Reglas propias de esta especificación
+
+- [x] La contraseña inicial se escribe en un campo `type="password"` y nunca se muestra en la lista.
+- [x] «Cambiar estado» admite una observación opcional; el resultado se muestra en la región `data-result` del formulario.
+- [x] El perfil del administrador lee `sub` desde `core/session.js`; no hay edición del perfil propio en esta pantalla.
+
+## B8. Pruebas
+
+- [x] `node tools/verify-coverage.mjs` reporta 191/191.
+- [x] Sin desbordamiento horizontal a 320, 390, 768, 1024 y 1440 px.
+- [x] `sloplint` sin FAIL ni WARN en las páginas.
+- [ ] Verificación en vivo con una cuenta de Administrador.
+
+## B9. Documentación y cierre
+
+- [x] Actualizar `FRONTEND/docs/endpoint-coverage.md` y `FRONTEND/docs/api-contract-notes.md`.
+- [x] Documentar el frontend en el `README.md` de la raíz (visión general) y en `PROJECT_GUIDE.md` (detalle técnico).
+- [x] Añadir la Parte B a `plan.md` y `task.md` de esta especificación.
