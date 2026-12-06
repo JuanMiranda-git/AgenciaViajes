@@ -1,5 +1,7 @@
 # Plan de implementación — Itinerarios
 
+> **Cómo leer este documento.** Las secciones iniciales son comunes. La **PARTE A — BACKEND** cubre la API REST y la **PARTE B — FRONTEND** cubre la interfaz web. Cada parte empieza con un encabezado de primer nivel y una franja de color.
+
 ## Información de la especificación
 
 - **Spec**: `005-itinerarios`
@@ -21,6 +23,12 @@ Permite crear itinerarios detallados para cada paquete turístico, con tipo, dur
 - Historia 5 — Ver el detalle de un itinerario (Prioridad: P2) · HU-33
 - Historia 6 — Cambiar el estado de un itinerario (Prioridad: P2) · HU-34
 - Historia 7 — Programar las actividades día a día (Prioridad: P1) · HU-35
+
+---
+
+# PARTE A — BACKEND (API REST · carpeta `BACKEND/`)
+
+> 🟦 **BACKEND.** Todo lo que sigue, hasta la línea «PARTE B — FRONTEND», describe la API REST (Node.js + Express + MySQL) de la carpeta `BACKEND/`.
 
 ## Plan de ejecución
 
@@ -93,3 +101,86 @@ Commits registrados en la rama de esta especificación (más reciente primero):
 | `b0bf5fb` | feat(005): itinerarios - CRUD, estado, actividades con validacion de solape |
 | `82384ff` | feat(005-itinerarios): itinerarios |
 | `0cf0428` | chore: configuracion base, documentacion SRS y modulo Open-Meteo |
+
+---
+
+# PARTE B — FRONTEND (sitio web · carpeta `FRONTEND/`)
+
+> 🟩 **FRONTEND.** Desde aquí hasta el final, el documento describe la interfaz web de la carpeta `FRONTEND/`: HTML estático, CSS en tres capas y JavaScript con módulos ES, sin framework ni paso de compilación. Consume la API descrita en la Parte A.
+
+## B.1 Alcance del frontend
+
+Creación de itinerarios desde un paquete, su gestión y la de sus actividades, y la lectura del itinerario en la ficha pública y en la agenda del agente.
+
+## B.2 Pantallas
+
+| Página | Rol | Controlador (`HTML/JavaScript_Fetch/`) | Contenido |
+|---|---|---|---|
+| `HTML/Management_Dashboard/paquetes.html` | Administrador | `pages/mgmt-paquetes.page.js` | Formulario «Crear itinerario» del paquete |
+| `HTML/Management_Dashboard/itinerarios.html` | Administrador | `pages/mgmt-itinerarios.page.js` + `core/bind.js` | Lista con filtros, Consultar, Actualizar, Cambiar estado, Agregar actividad, Actualizar y Eliminar actividad |
+| `HTML/Main/paquete-detalle.html` | Público | `pages/paquete-detalle.page.js` | Etapas del itinerario numeradas |
+| `HTML/Worker_Dashboard/agenda.html` | Agente de viajes | `pages/worker.page.js` | Itinerarios en solo lectura |
+
+## B.3 Historias de usuario → interfaz
+
+| Historia | Dónde se resuelve en la interfaz | Operaciones |
+|---|---|---|
+| HU-29 Crear itinerario | Gestión › Paquetes, «Crear itinerario» | `paquetes.crearItinerario` |
+| HU-30 a HU-34 Listar, filtrar, editar, ver y cambiar estado | Gestión › Itinerarios | `itinerarios.listar`, `itinerarios.obtener`, `itinerarios.actualizar`, `itinerarios.cambiarEstado` |
+| HU-35 Actividades | Gestión › Itinerarios, «Agregar actividad» y acciones de actividad | `itinerarios.agregarActividad`, `actividades.actualizar`, `actividades.eliminar` |
+
+## B.4 Operaciones de la API consumidas
+
+Fuente: `FRONTEND/HTML/JavaScript_Fetch/endpoint-manifest.js` (8 operaciones de esta especificación). `PUBLIC*` = router genérico que hoy responde sin token. Cada operación tiene un wrapper y la consola de API de Gestión también puede ejecutarla.
+
+| Operación (`recurso.función`) | Método | Ruta | Acceso | Wrapper | Pantallas |
+|---|---|---|---|---|---|
+| `paquetes.crearItinerario` | POST | `/api/v1/paquetes/:id/itinerarios` | /paquetes:editar | `paquetes.fetch.js#crearItinerario` | `Management_Dashboard/paquetes.html` |
+| `itinerarios.listar` | GET | `/api/v1/itinerarios` | /itinerarios:ver | `itinerarios.fetch.js#listar` | `Management_Dashboard/itinerarios.html`, `Worker_Dashboard/agenda.html`, `Worker_Dashboard/index.html` |
+| `itinerarios.obtener` | GET | `/api/v1/itinerarios/:id` | /itinerarios:ver | `itinerarios.fetch.js#obtener` | `Management_Dashboard/itinerarios.html` |
+| `itinerarios.actualizar` | PUT | `/api/v1/itinerarios/:id` | /itinerarios:editar | `itinerarios.fetch.js#actualizar` | `Management_Dashboard/itinerarios.html` |
+| `itinerarios.cambiarEstado` | PATCH | `/api/v1/itinerarios/:id/estado` | /itinerarios:cambiar_estado | `itinerarios.fetch.js#cambiarEstado` | `Management_Dashboard/itinerarios.html` |
+| `itinerarios.agregarActividad` | POST | `/api/v1/itinerarios/:id/actividades` | /itinerarios:editar | `itinerarios.fetch.js#agregarActividad` | `Management_Dashboard/itinerarios.html` |
+| `actividades.actualizar` | PUT | `/api/v1/actividades-itinerario/:id` | /itinerarios:editar | `actividades.fetch.js#actualizar` | `Management_Dashboard/itinerarios.html` |
+| `actividades.eliminar` | DELETE | `/api/v1/actividades-itinerario/:id` | /itinerarios:editar | `actividades.fetch.js#eliminar` | `Management_Dashboard/itinerarios.html` |
+
+## B.5 Plan de ejecución (frontend)
+
+### 1. Preparación
+Leer la Parte A y `spec.md`, confirmar en `BACKEND/src/config/app.js` y en `BACKEND/src/routes/` las rutas, permisos y cuerpos, y registrar cada operación en `endpoint-manifest.js`.
+
+### 2. Capa de acceso a la API
+Un wrapper por recurso (`actividades.fetch.js`, `itinerarios.fetch.js`, `paquetes.fetch.js`). Cada función llama a `request()` de `core/http.js`, el único archivo con `fetch`. `http.js` normaliza el sobre (`main`, `crud` o `weather`) a `{ ok, status, data, meta, mensaje, error }` y devuelve `blob` para los PDF.
+
+### 3. Maquetación
+Páginas: `HTML/Management_Dashboard/paquetes.html`, `HTML/Management_Dashboard/itinerarios.html`, `HTML/Main/paquete-detalle.html`, `HTML/Worker_Dashboard/agenda.html`. HTML semántico con regiones `data-state` y vistas `[data-estado-vista]` (idle, loading, empty, error, ready), plantillas `<template>` para las filas y modales `:target` para crear.
+
+### 4. Enlace de datos
+Listas declarativas `section.o-crud[data-list="recurso.función"]` con `data-autoload`, `data-paginated` y filtros `form.m-filtros`; acciones `form[data-action]` con `data-params`, `data-refresh` y `data-result`. `core/bind.js` las conecta; el controlador de página solo agrega lo específico.
+
+### 5. Acceso y sesión
+Guarda de rol al cargar la página (`guard-*.page.js`, `requireRole`). El token viaja en `Authorization: Bearer`; ante un 401 se cierra la sesión y se vuelve a `login.html?motivo=sesion-expirada`. Los permisos finos los aplica el backend (403).
+
+### 6. Estilos
+Solo clases existentes de las capas `CSS/01_atoms`, `02_molecules` y `03_organisms`, con los tokens de `a01-root.css` (diseño Quiet Luxury, `FRONTEND/docs/design.md`). JavaScript no asigna clases ni estilos: solo texto, `data-*` y `aria-*`.
+
+### 7. Pruebas y verificación
+`node tools/verify-coverage.mjs` (191/191), recorrido manual con `FRONTEND/docs/qa-checklist.md`, estados vacío/error/cargando, anchos de 320 a 1440 px sin desbordamiento, y `sloplint` sin FAIL.
+
+### 8. Documentación y cierre
+Actualizar `FRONTEND/docs/endpoint-coverage.md`, `api-contract-notes.md` (hallazgos), el `README.md` de la raíz, `PROJECT_GUIDE.md` y este plan.
+
+## B.6 Reglas de interfaz
+
+- Cada región de datos expone su estado en `data-state`; los mensajes de error vienen del backend y se muestran sin inventar texto.
+- Las acciones destructivas exigen la casilla `_confirmar`.
+- Eliminar una actividad exige la casilla `_confirmar`.
+- La ficha pública solo lee el itinerario que trae `catalogo.obtenerPaquete`; no hace llamadas adicionales.
+
+## B.7 Limitaciones y pendientes
+
+- Las pantallas de Gestión y Agente se verificaron en maquetación; falta la verificación en vivo con cuentas de administrador y agente.
+
+## B.8 Estado
+
+Implementado en `FRONTEND/`. Las 8 operaciones de esta especificación tienen wrapper y pantalla (verificado con `tools/verify-coverage.mjs`). Visión general en el `README.md` de la raíz; detalle técnico (consumo de la API, endpoints y pantallas) en `PROJECT_GUIDE.md`.
