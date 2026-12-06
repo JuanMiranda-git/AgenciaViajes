@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi perfil | Mi panel | Tours Out Here</title>
+  <meta name="description" content="Tus datos de cliente.">
+  <meta name="theme-color" content="#000338">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/playfair-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ebgaramond-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/CSS/01_atoms/a01-root.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a02-typography.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a03-buttons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a04-forms.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a05-badges.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a06-icons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a07-avatars.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a08-skeletons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a09-dividers.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a10-guard.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m01-nav.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m02-dropdown.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m03-hero.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m04-weather-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m05-package-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m06-search-filters.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m07-form-field.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m08-data-table.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m09-pagination.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m10-alert.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m11-modal.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m12-tabs.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m13-stat-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m14-empty-state.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m15-breadcrumb.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o01-site-header.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o02-site-footer.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o03-dashboard-shell.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o04-card-grid.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o05-crud-panel.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o06-auth-panel.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o07-weather-section.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o08-featured-packages.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o09-pqr-section.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o10-dashboard-overview.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o11-itinerary-timeline.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o12-notification-list.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o13-api-console.css">
+  <script type="module" src="/HTML/JavaScript_Fetch/pages/personal-perfil.page.js"></script>
+</head>
+<body>
+<a class="a-saltar" href="#contenido">Saltar al contenido</a>
+<div class="o-panel">
+  <input class="o-panel__toggle" type="checkbox" id="menu-panel" aria-label="Mostrar el menú del panel">
+  <aside class="o-panel__lateral">
+    <div class="o-panel__cabeza-movil">
+      <a class="o-panel__marca" href="/index.html" aria-label="Tours Out Here, sitio público">
+        <img class="a-marca" src="/img/favicon.svg" alt="" width="36" height="36">
+        <span>
+          <span class="a-wordmark">Tours Out Here</span>
+          <span class="o-panel__area">Mi panel</span>
+        </span>
+      </a>
+      <label class="o-panel__abrir" for="menu-panel" aria-hidden="true">Menú</label>
+    </div>
+    <nav class="o-panel__nav" aria-label="Mi panel">
+        <div class="o-panel__grupo">
+          
+          <ul>
+            <li><a href="/HTML/Personal_Dashboard/index.html">Resumen</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Mis viajes</span>
+          <ul>
+            <li><a href="/HTML/Personal_Dashboard/reservar.html">Reservar un paquete</a></li>
+            <li><a href="/HTML/Personal_Dashboard/reservas.html">Mis reservas</a></li>
+            <li><a href="/HTML/Personal_Dashboard/encuestas.html">Encuestas</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Atención</span>
+          <ul>
+            <li><a href="/HTML/Personal_Dashboard/pqr.html">Mis PQR</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Cuenta</span>
+          <ul>
+            <li><a href="/HTML/Personal_Dashboard/perfil.html" aria-current="page">Mi perfil</a></li>
+          </ul>
+        </div>
+    </nav>
+    <div class="o-panel__lateral-pie">
+      <p><a href="/index.html">Volver al sitio público</a></p>
+    </div>
+  </aside>
+  <div class="o-panel__trabajo">
+    <header class="o-panel__barra">
+      <h1 class="o-panel__titulo">Mi perfil</h1>
+      <div class="o-panel__usuario">
+        <span class="o-panel__quien">
+          <strong data-sesion-nombre></strong>
+          <small data-sesion-rol></small>
+        </span>
+        <span class="a-avatar" data-sesion-iniciales aria-hidden="true"></span>
+        <button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="logout">Cerrar sesión</button>
+      </div>
+    </header>
+    <main class="o-panel__contenido" id="contenido">
+<p class="o-panel__intro">Revisa y actualiza tus datos de contacto. El documento solo lo cambia el área ejecutiva.</p>
+    <div class="o-dividido" id="perfil" data-state="loading" aria-live="polite">
+      <div data-estado-vista="loading" aria-hidden="true"><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--corta"></span></div>
+      <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar tu perfil</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
+      <form class="m-form m-form--app" id="form-perfil" data-action="clientes.actualizarPropio" data-estado-vista="ready" novalidate>
+        <div class="m-campo">
+            <label class="a-label" for="form-perfil-nombre_completo">Nombre completo <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="form-perfil-nombre_completo" name="nombre_completo" data-type="text" autocomplete="name" aria-describedby="form-perfil-nombre_completo-error">
+            
+            <p class="a-error" id="form-perfil-nombre_completo-error" data-error-for="nombre_completo"></p>
+          </div>
+        <div class="m-campo">
+            <label class="a-label" for="form-perfil-correo">Correo electrónico <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="email" id="form-perfil-correo" name="correo" data-type="text" autocomplete="email" aria-describedby="form-perfil-correo-error">
+            
+            <p class="a-error" id="form-perfil-correo-error" data-error-for="correo"></p>
+          </div>
+        <div class="m-campo">
+            <label class="a-label" for="form-perfil-celular">Celular <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="tel" id="form-perfil-celular" name="celular" data-type="text" autocomplete="tel" aria-describedby="form-perfil-celular-ayuda form-perfil-celular-error">
+            <p class="a-help" id="form-perfil-celular-ayuda">10 dígitos, sin espacios.</p>
+            <p class="a-error" id="form-perfil-celular-error" data-error-for="celular"></p>
+          </div>
+        <div class="m-campo">
+            <label class="a-label" for="form-perfil-fecha_nacimiento">Fecha nacimiento <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="date" id="form-perfil-fecha_nacimiento" name="fecha_nacimiento" data-type="text" autocomplete="off" aria-describedby="form-perfil-fecha_nacimiento-error">
+            
+            <p class="a-error" id="form-perfil-fecha_nacimiento-error" data-error-for="fecha_nacimiento"></p>
+          </div>
+        <div class="m-campo">
+            <label class="a-label" for="form-perfil-ciudad">Ciudad <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="form-perfil-ciudad" name="ciudad" data-type="text" autocomplete="off" aria-describedby="form-perfil-ciudad-error">
+            
+            <p class="a-error" id="form-perfil-ciudad-error" data-error-for="ciudad"></p>
+          </div>
+        <div class="m-campo m-campo--ancho">
+            <label class="a-label" for="form-perfil-preferencias">Preferencias <span class="a-label__opcional">(opcional)</span></label>
+            <textarea class="a-textarea" id="form-perfil-preferencias" name="preferencias" data-type="text" rows="3" aria-describedby="form-perfil-preferencias-error"></textarea>
+            
+            <p class="a-error" id="form-perfil-preferencias-error" data-error-for="preferencias"></p>
+          </div>
+        <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-perfil-acepta_tratamiento_datos"><input type="checkbox" id="form-perfil-acepta_tratamiento_datos" name="acepta_tratamiento_datos" data-type="bool"> <span>Acepto el tratamiento de mis datos personales</span></label>
+            <p class="a-error" id="form-perfil-acepta_tratamiento_datos-error" data-error-for="acepta_tratamiento_datos"></p>
+          </div>
+        <div class="m-form__acciones">
+          <button class="a-btn a-btn--compacto" type="submit">Guardar cambios</button>
+          <p data-role="feedback" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <aside class="o-detalle" data-estado-vista="ready" data-state="ready" aria-label="Datos de la cuenta">
+        <dl>
+          <dt>Documento</dt><dd><span data-campo="tipo_documento"></span> <span data-campo="numero_documento"></span></dd>
+          <dt>Categorías de interés</dt><dd data-campo="categorias"></dd>
+          <dt>Cliente desde</dt><dd data-campo="created_at" data-formato="date"></dd>
+        </dl>
+      </aside>
+    </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

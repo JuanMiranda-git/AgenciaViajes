@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clientes | Panel de gestión | Tours Out Here</title>
+  <meta name="description" content="Ficha de cada cliente, su historial, interacciones y categorías de interés.">
+  <meta name="theme-color" content="#000338">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/playfair-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ebgaramond-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/CSS/01_atoms/a01-root.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a02-typography.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a03-buttons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a04-forms.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a05-badges.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a06-icons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a07-avatars.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a08-skeletons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a09-dividers.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a10-guard.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m01-nav.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m02-dropdown.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m03-hero.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m04-weather-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m05-package-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m06-search-filters.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m07-form-field.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m08-data-table.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m09-pagination.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m10-alert.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m11-modal.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m12-tabs.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m13-stat-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m14-empty-state.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m15-breadcrumb.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o01-site-header.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o02-site-footer.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o03-dashboard-shell.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o04-card-grid.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o05-crud-panel.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o06-auth-panel.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o07-weather-section.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o08-featured-packages.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o09-pqr-section.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o10-dashboard-overview.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o11-itinerary-timeline.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o12-notification-list.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o13-api-console.css">
+  <script type="module" src="/HTML/JavaScript_Fetch/pages/mgmt-clientes.page.js"></script>
+</head>
+<body>
+<a class="a-saltar" href="#contenido">Saltar al contenido</a>
+<div class="o-panel">
+  <input class="o-panel__toggle" type="checkbox" id="menu-panel" aria-label="Mostrar el menú del panel">
+  <aside class="o-panel__lateral">
+    <div class="o-panel__cabeza-movil">
+      <a class="o-panel__marca" href="/index.html" aria-label="Tours Out Here, sitio público">
+        <img class="a-marca" src="/img/favicon.svg" alt="" width="36" height="36">
+        <span>
+          <span class="a-wordmark">Tours Out Here</span>
+          <span class="o-panel__area">Panel de gestión</span>
+        </span>
+      </a>
+      <label class="o-panel__abrir" for="menu-panel" aria-hidden="true">Menú</label>
+    </div>
+    <nav class="o-panel__nav" aria-label="Panel de gestión">
+        <div class="o-panel__grupo">
+          
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/index.html">Resumen</a></li>
+            <li><a href="/HTML/Management_Dashboard/api-console.html">Consola de API</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Comercial</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/paquetes.html">Paquetes</a></li>
+            <li><a href="/HTML/Management_Dashboard/itinerarios.html">Itinerarios</a></li>
+            <li><a href="/HTML/Management_Dashboard/reservas.html">Reservas</a></li>
+            <li><a href="/HTML/Management_Dashboard/ventas-pagos.html">Ventas y pagos</a></li>
+            <li><a href="/HTML/Management_Dashboard/clientes.html" aria-current="page">Clientes</a></li>
+            <li><a href="/HTML/Management_Dashboard/pqr.html">PQR</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Operación</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/proveedores.html">Proveedores</a></li>
+            <li><a href="/HTML/Management_Dashboard/contratos.html">Contratos</a></li>
+            <li><a href="/HTML/Management_Dashboard/transporte.html">Transporte</a></li>
+            <li><a href="/HTML/Management_Dashboard/clima.html">Clima</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Sistema</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/usuarios.html">Usuarios</a></li>
+            <li><a href="/HTML/Management_Dashboard/roles-permisos.html">Roles y permisos</a></li>
+            <li><a href="/HTML/Management_Dashboard/notificaciones.html">Notificaciones</a></li>
+            <li><a href="/HTML/Management_Dashboard/desempeno.html">Desempeño</a></li>
+            <li><a href="/HTML/Management_Dashboard/auditoria.html">Auditoría</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Cuenta</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/perfil.html">Mi perfil</a></li>
+          </ul>
+        </div>
+    </nav>
+    <div class="o-panel__lateral-pie">
+      <p><a href="/index.html">Volver al sitio público</a></p>
+    </div>
+  </aside>
+  <div class="o-panel__trabajo">
+    <header class="o-panel__barra">
+      <h1 class="o-panel__titulo">Clientes</h1>
+      <div class="o-panel__usuario">
+        <span class="o-panel__quien">
+          <strong data-sesion-nombre></strong>
+          <small data-sesion-rol></small>
+        </span>
+        <span class="a-avatar" data-sesion-iniciales aria-hidden="true"></span>
+        <button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="logout">Cerrar sesión</button>
+      </div>
+    </header>
+    <main class="o-panel__contenido" id="contenido">
+<p class="o-panel__intro">Ficha de cada cliente, su historial, interacciones y categorías de interés.</p>
+    <div class="m-tabs">
+      <input type="radio" name="pestanas" id="tab-clientes" checked><label for="tab-clientes">Clientes</label>
+      <input type="radio" name="pestanas" id="tab-clienteCategorias"><label for="tab-clienteCategorias">Categorías por cliente</label>
+      <input type="radio" name="pestanas" id="tab-categoriasInteres"><label for="tab-categoriasInteres">Categorías de interés</label>
+      <input type="radio" name="pestanas" id="tab-interacciones"><label for="tab-interacciones">Interacciones</label>
+      <div class="m-tabs__panel">
+      <div class="o-bloque">
+    <section class="o-crud" id="lista-clientes-listar" data-list="clientes.listar" data-id-field="id_cliente" data-autoload data-paginated data-limit="20" data-state="loading" aria-labelledby="lista-clientes-listar-titulo">
+      <div class="o-crud__cabeza">
+        <div>
+          <h2 id="lista-clientes-listar-titulo">Listado de clientes</h2>
+          <p><span class="o-crud__total" data-role="total">0</span> registros</p>
+          <p class="o-operacion__ruta">GET /api/v1/clientes</p>
+        </div>
+        <div class="o-crud__acciones"><a class="a-btn a-btn--compacto" href="#modal-clientes-crear">Nuevo registro en clientes</a></div>
+      </div>
+      <form class="m-filtros m-filtros--app" data-filter role="search" aria-label="Filtrar listado de clientes">
+        <div class="m-campo">
+            <label class="a-label" for="f-clientes-listar-q">Buscar <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="f-clientes-listar-q" name="q" data-type="text" autocomplete="off" aria-describedby="f-clientes-listar-q-error">
+            
+            <p class="a-error" id="f-clientes-listar-q-error" data-error-for="q"></p>
+          </div>
+        <div class="m-campo">
+            <label class="a-label" for="f-clientes-listar-categoria">Categoría <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="number" id="f-clientes-listar-categoria" name="categoria" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" aria-describedby="f-clientes-listar-categoria-error">
+            
+            <p class="a-error" id="f-clientes-listar-categoria-error" data-error-for="categoria"></p>
+          </div>
+        <div class="m-filtros__accion"><button class="a-btn a-btn--secundario a-btn--compacto" type="submit">Filtrar</button></div>
+      </form>
+      <div data-estado-vista="idle" class="m-vacio"><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="loading" aria-hidden="true"><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--corta"></span></div>
+      <div data-estado-vista="empty" class="m-vacio"><p class="m-vacio__titulo">Sin registros</p><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
+      <div class="m-tabla m-tabla--apilable">
+        <table>
+          <thead><tr><th scope="col" data-field="nombre_completo">Cliente</th><th scope="col" data-field="tipo_documento">Documento</th><th scope="col" data-field="numero_documento">Número</th><th scope="col" data-field="correo">Correo</th><th scope="col" data-field="ciudad">Ciudad</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-clientes-obtener" data-fill-target="form-clientes-obtener" data-submit="form-clientes-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-clientes" data-fill-target="form-clientes-actualizar,form-clientes-historial,form-clientes-registrarInteraccion,form-clientes-setCategorias">Seleccionar</a></template>
+      </div>
+      <nav class="m-paginacion" data-role="paginacion" aria-label="Paginación">
+        <span data-role="pagina-actual"></span>
+        <span class="m-paginacion__botones"><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-page="prev">Anterior</button><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-page="next">Siguiente</button></span>
+      </nav>
+    </section>
+    <section class="o-bloque" id="ops-clientes" aria-labelledby="ops-clientes-t">
+      <h2 id="ops-clientes-t">Operaciones: clientes</h2>
+      <div class="o-operaciones">
+      <article class="o-operacion o-operacion--ancha" id="op-clientes-obtener" aria-labelledby="op-clientes-obtener-t">
+        <h3 id="op-clientes-obtener-t">Consultar por ID</h3>
+        <p class="o-operacion__ruta">GET /api/v1/clientes/:id</p>
+        <form class="m-form m-form--app" id="form-clientes-obtener" data-action="clientes.obtener" data-params="id" data-result="det-clientes-obtener" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-clientes-obtener-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-clientes-obtener-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-clientes-obtener-id-error">
+            
+            <p class="a-error" id="form-clientes-obtener-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Consultar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <div class="o-detalle" id="det-clientes-obtener" aria-live="polite"><div data-role="detalle"></div></div>
+      </article>
+      <article class="o-operacion o-operacion--ancha" id="op-clientes-actualizar" aria-labelledby="op-clientes-actualizar-t">
+        <h3 id="op-clientes-actualizar-t">Actualizar</h3>
+        <p class="o-operacion__ruta">PUT /api/v1/clientes/:id</p>
+        <form class="m-form m-form--app" id="form-clientes-actualizar" data-action="clientes.actualizar" data-params="id" data-refresh="lista-clientes-listar" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-clientes-actualizar-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-clientes-actualizar-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-clientes-actualizar-id-error">
+            
+            <p class="a-error" id="form-clientes-actualizar-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-clientes-actualizar-nombre_completo">Nombre completo <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="form-clientes-actualizar-nombre_completo" name="nombre_completo" data-type="text" autocomplete="name" aria-describedby="form-clientes-actualizar-nombre_completo-error">
+            
+            <p class="a-error" id="form-clientes-actualizar-nombre_completo-error" data-error-for="nombre_completo"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-clientes-actualizar-correo">Correo electrónico <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="email" id="form-clientes-actualizar-correo" name="correo" data-type="text" autocomplete="email" aria-describedby="form-clientes-actualizar-correo-error">
+            
+            <p class="a-error" id="form-clientes-actualizar-correo-error" data-error-for="correo"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-clientes-actualizar-celular">Celular <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="tel" id="form-clientes-actualizar-celular" name="celular" data-type="text" autocomplete="tel" aria-describedby="form-clientes-actualizar-celular-error">
+            
+            <p class="a-error" id="form-clientes-actualizar-celular-error" data-error-for="celular"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-clientes-actualizar-fecha_nacimiento">Fecha nacimiento <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="date" id="form-clientes-actualizar-fecha_nacimiento" name="fecha_nacimiento" data-type="text" autocomplete="off" aria-describedby="form-clientes-actualizar-fecha_nacimiento-error">
+            
+            <p class="a-error" id="form-clientes-actualizar-fecha_nacimiento-error" data-error-for="fecha_nacimiento"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-clientes-actualizar-ciudad">Ciudad <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="form-clientes-actualizar-ciudad" name="ciudad" data-type="text" autocomplete="off" aria-describedby="form-clientes-actualizar-ciudad-error">
+            
+            <p class="a-error" id="form-clientes-actualizar-ciudad-error" data-error-for="ciudad"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-label" for="form-clientes-actualizar-preferencias">Preferencias <span class="a-label__opcional">(opcional)</span></label>
+            <textarea class="a-textarea" id="form-clientes-actualizar-preferencias" name="preferencias" data-type="text" rows="3" aria-describedby="form-clientes-actualizar-preferencias-error"></textarea>
+            
+            <p class="a-error" id="form-clientes-actualizar-preferencias-error" data-error-for="preferencias"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-clientes-actualizar-acepta_tratamiento_datos"><input type="checkbox" id="form-clientes-actualizar-acepta_tratamiento_datos" name="acepta_tratamiento_datos" data-type="bool"> <span>Acepto el tratamiento de mis datos personales</span></label>
+            <p class="a-error" id="form-clientes-actualizar-acepta_tratamiento_datos-error" data-error-for="acepta_tratamiento_datos"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Guardar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      <article class="o-operacion o-operacion--ancha" id="op-clientes-historial" aria-labelledby="op-clientes-historial-t">
+        <h3 id="op-clientes-historial-t">Historial del cliente</h3>
+        <p class="o-operacion__ruta">GET /api/v1/clientes/:id/historial</p>
+        <form class="m-form m-form--app" id="form-clientes-historial" data-action="clientes.historial" data-params="id" data-result="det-clientes-historial" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-clientes-historial-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-clientes-historial-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-clientes-historial-id-error">
+            
+            <p class="a-error" id="form-clientes-historial-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Consultar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <div class="o-detalle" id="det-clientes-historial" aria-live="polite"><div data-role="detalle"></div></div>
+      </article>
+      <article class="o-operacion o-operacion--ancha" id="op-clientes-registrarInteraccion" aria-labelledby="op-clientes-registrarInteraccion-t">
+        <h3 id="op-clientes-registrarInteraccion-t">Registrar una interacción</h3>
+        <p class="o-operacion__ruta">POST /api/v1/clientes/:id/interacciones</p>
+        <form class="m-form m-form--app" id="form-clientes-registrarInteraccion" data-action="clientes.registrarInteraccion" data-params="id" data-refresh="lista-clientes-listar" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-clientes-registrarInteraccion-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-clientes-registrarInteraccion-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-clientes-registrarInteraccion-id-error">
+            
+            <p class="a-error" id="form-clientes-registrarInteraccion-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-clientes-registrarInteraccion-tipo">Tipo</label>
+            <select class="a-select" id="form-clientes-registrarInteraccion-tipo" name="tipo" required aria-describedby="form-clientes-registrarInteraccion-tipo-error">
+              <option value="">Elige una opción</option>
+              <option value="llamada">Llamada</option>
+              <option value="correo">Correo</option>
+              <option value="reunion">Reunion</option>
+              <option value="encuesta">Encuesta</option>
+              <option value="whatsapp">Whatsapp</option>
+            </select>
+            
+            <p class="a-error" id="form-clientes-registrarInteraccion-tipo-error" data-error-for="tipo"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-label" for="form-clientes-registrarInteraccion-descripcion">Descripción</label>
+            <textarea class="a-textarea" id="form-clientes-registrarInteraccion-descripcion" name="descripcion" data-type="text" rows="3" required aria-describedby="form-clientes-registrarInteraccion-descripcion-error"></textarea>
+            
+            <p class="a-error" id="form-clientes-registrarInteraccion-descripcion-error" data-error-for="descripcion"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-clientes-registrarInteraccion-resultado">Resultado <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="form-clientes-registrarInteraccion-resultado" name="resultado" data-type="text" autocomplete="off" aria-describedby="form-clientes-registrarInteraccion-resultado-error">
+            
+            <p class="a-error" id="form-clientes-registrarInteraccion-resultado-error" data-error-for="resultado"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-clientes-registrarInteraccion-fecha_hora">Fecha hora <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="datetime-local" id="form-clientes-registrarInteraccion-fecha_hora" name="fecha_hora" data-type="datetime" autocomplete="off" aria-describedby="form-clientes-registrarInteraccion-fecha_hora-error">
+            
+            <p class="a-error" id="form-clientes-registrarInteraccion-fecha_hora-error" data-error-for="fecha_hora"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Guardar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      <article class="o-operacion" id="op-clientes-setCategorias" aria-labelledby="op-clientes-setCategorias-t">
+        <h3 id="op-clientes-setCategorias-t">Asignar categorías</h3>
+        <p class="o-operacion__ruta">PUT /api/v1/clientes/:id/categorias</p>
+        <form class="m-form m-form--app" id="form-clientes-setCategorias" data-action="clientes.setCategorias" data-params="id" data-refresh="lista-clientes-listar" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-clientes-setCategorias-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-clientes-setCategorias-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-clientes-setCategorias-id-error">
+            
+            <p class="a-error" id="form-clientes-setCategorias-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-clientes-setCategorias-categorias">IDs de categorías, separados por coma</label>
+            <input class="a-input" type="text" id="form-clientes-setCategorias-categorias" name="categorias" data-type="ids" autocomplete="off" required aria-describedby="form-clientes-setCategorias-categorias-error">
+            
+            <p class="a-error" id="form-clientes-setCategorias-categorias-error" data-error-for="categorias"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Guardar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      </div>
+    </section>
+      </div>
+      </div>
+      <div class="m-tabs__panel">
+      <div class="o-bloque">
+    <section class="o-crud" id="lista-clienteCategorias-listar" data-list="clienteCategorias.listar" data-id-field="idCliente" data-autoload data-state="loading" aria-labelledby="lista-clienteCategorias-listar-titulo">
+      <div class="o-crud__cabeza">
+        <div>
+          <h2 id="lista-clienteCategorias-listar-titulo">Listado de categorías por cliente</h2>
+          <p><span class="o-crud__total" data-role="total">0</span> registros</p>
+          <p class="o-operacion__ruta">GET /api/v1/cliente-categorias</p>
+        </div>
+        <div class="o-crud__acciones"><a class="a-btn a-btn--compacto" href="#modal-clienteCategorias-crear">Nuevo registro en categorías por cliente</a></div>
+      </div>
+      <div data-estado-vista="idle" class="m-vacio"><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="loading" aria-hidden="true"><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--corta"></span></div>
+      <div data-estado-vista="empty" class="m-vacio"><p class="m-vacio__titulo">Sin registros</p><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
+      <div class="m-tabla m-tabla--apilable">
+        <table>
+          <thead><tr></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      
+    </section>
+    <section class="o-bloque" id="ops-clienteCategorias" aria-labelledby="ops-clienteCategorias-t">
+      <h2 id="ops-clienteCategorias-t">Operaciones: categorías por cliente</h2>
+      <div class="o-operaciones">
+      <article class="o-operacion o-operacion--ancha" id="op-clienteCategorias-obtener" aria-labelledby="op-clienteCategorias-obtener-t">
+        <h3 id="op-clienteCategorias-obtener-t">Consultar por ID</h3>
+        <p class="o-operacion__ruta">GET /api/v1/cliente-categorias/:idCliente/:idCategoria</p>
+        <form class="m-form m-form--app" id="form-clienteCategorias-obtener" data-action="clienteCategorias.obtener" data-params="idCliente,idCategoria" data-result="det-clienteCategorias-obtener" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-clienteCategorias-obtener-idCliente">ID del cliente</label>
+            <input class="a-input" type="number" id="form-clienteCategorias-obtener-idCliente" name="idCliente" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required aria-describedby="form-clienteCategorias-obtener-idCliente-error">
+            
+            <p class="a-error" id="form-clienteCategorias-obtener-idCliente-error" data-error-for="idCliente"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-clienteCategorias-obtener-idCategoria">ID de la categoría</label>
+            <input class="a-input" type="number" id="form-clienteCategorias-obtener-idCategoria" name="idCategoria" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required aria-describedby="form-clienteCategorias-obtener-idCategoria-error">
+            
+            <p class="a-error" id="form-clienteCategorias-obtener-idCategoria-error" data-error-for="idCategoria"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Consultar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <div class="o-detalle" id="det-clienteCategorias-obtener" aria-live="polite"><div data-role="detalle"></div></div>
+      </article>
+      <article class="o-operacion" id="op-clienteCategorias-eliminar" aria-labelledby="op-clienteCategorias-eliminar-t">
+        <h3 id="op-clienteCategorias-eliminar-t">Eliminar</h3>
+        <p class="o-operacion__ruta">DELETE /api/v1/cliente-categorias/:idCliente/:idCategoria</p>
+        <form class="m-form m-form--app" id="form-clienteCategorias-eliminar" data-action="clienteCategorias.eliminar" data-params="idCliente,idCategoria" data-refresh="lista-clienteCategorias-listar" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-clienteCategorias-eliminar-idCliente">ID del cliente</label>
+            <input class="a-input" type="number" id="form-clienteCategorias-eliminar-idCliente" name="idCliente" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required aria-describedby="form-clienteCategorias-eliminar-idCliente-error">
+            
+            <p class="a-error" id="form-clienteCategorias-eliminar-idCliente-error" data-error-for="idCliente"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-clienteCategorias-eliminar-idCategoria">ID de la categoría</label>
+            <input class="a-input" type="number" id="form-clienteCategorias-eliminar-idCategoria" name="idCategoria" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required aria-describedby="form-clienteCategorias-eliminar-idCategoria-error">
+            
+            <p class="a-error" id="form-clienteCategorias-eliminar-idCategoria-error" data-error-for="idCategoria"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-clienteCategorias-eliminar-confirmar"><input type="checkbox" id="form-clienteCategorias-eliminar-confirmar" name="_confirmar" required> <span>Confirmo esta acción; no se puede deshacer desde aquí.</span></label>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--peligro a-btn--compacto" type="submit">Eliminar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      </div>
+    </section>
+      </div>
+      </div>
+      <div class="m-tabs__panel">
+      <div class="o-bloque">
+    <section class="o-crud" id="lista-categoriasInteres-listar" data-list="categoriasInteres.listar" data-id-field="id_categoria" data-autoload data-state="loading" aria-labelledby="lista-categoriasInteres-listar-titulo">
+      <div class="o-crud__cabeza">
+        <div>
+          <h2 id="lista-categoriasInteres-listar-titulo">Listado de categorías de interés</h2>
+          <p><span class="o-crud__total" data-role="total">0</span> registros</p>
+          <p class="o-operacion__ruta">GET /api/v1/categorias-interes</p>
+        </div>
+        <div class="o-crud__acciones"><a class="a-btn a-btn--compacto" href="#modal-categoriasInteres-crear">Nuevo registro en categorías de interés</a></div>
+      </div>
+      <div data-estado-vista="idle" class="m-vacio"><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="loading" aria-hidden="true"><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--corta"></span></div>
+      <div data-estado-vista="empty" class="m-vacio"><p class="m-vacio__titulo">Sin registros</p><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
+      <div class="m-tabla m-tabla--apilable">
+        <table>
+          <thead><tr><th scope="col" data-field="id_categoria">ID</th><th scope="col" data-field="nombre">Categoría</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      
+    </section>
+    
+      </div>
+      </div>
+      <div class="m-tabs__panel">
+      <div class="o-bloque">
+    <section class="o-crud" id="lista-interacciones-listar" data-list="interacciones.listar" data-id-field="id" data-autoload data-state="loading" aria-labelledby="lista-interacciones-listar-titulo">
+      <div class="o-crud__cabeza">
+        <div>
+          <h2 id="lista-interacciones-listar-titulo">Listado de interacciones</h2>
+          <p><span class="o-crud__total" data-role="total">0</span> registros</p>
+          <p class="o-operacion__ruta">GET /api/v1/interacciones</p>
+        </div>
+        <div class="o-crud__acciones"><a class="a-btn a-btn--compacto" href="#modal-interacciones-crear">Nuevo registro en interacciones</a></div>
+      </div>
+      <div data-estado-vista="idle" class="m-vacio"><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="loading" aria-hidden="true"><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--corta"></span></div>
+      <div data-estado-vista="empty" class="m-vacio"><p class="m-vacio__titulo">Sin registros</p><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
+      <div class="m-tabla m-tabla--apilable">
+        <table>
+          <thead><tr><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-interacciones-obtener" data-fill-target="form-interacciones-obtener" data-submit="form-interacciones-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-interacciones" data-fill-target="form-interacciones-actualizar,form-interacciones-eliminar">Seleccionar</a></template>
+      </div>
+      
+    </section>
+    <section class="o-bloque" id="ops-interacciones" aria-labelledby="ops-interacciones-t">
+      <h2 id="ops-interacciones-t">Operaciones: interacciones</h2>
+      <div class="o-operaciones">
+      <article class="o-operacion o-operacion--ancha" id="op-interacciones-obtener" aria-labelledby="op-interacciones-obtener-t">
+        <h3 id="op-interacciones-obtener-t">Consultar por ID</h3>
+        <p class="o-operacion__ruta">GET /api/v1/interacciones/:id</p>
+        <form class="m-form m-form--app" id="form-interacciones-obtener" data-action="interacciones.obtener" data-params="id" data-result="det-interacciones-obtener" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-interacciones-obtener-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-interacciones-obtener-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-interacciones-obtener-id-error">
+            
+            <p class="a-error" id="form-interacciones-obtener-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Consultar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <div class="o-detalle" id="det-interacciones-obtener" aria-live="polite"><div data-role="detalle"></div></div>
+      </article>
+      <article class="o-operacion o-operacion--ancha" id="op-interacciones-actualizar" aria-labelledby="op-interacciones-actualizar-t">
+        <h3 id="op-interacciones-actualizar-t">Actualizar</h3>
+        <p class="o-operacion__ruta">PUT /api/v1/interacciones/:id</p>
+        <form class="m-form m-form--app" id="form-interacciones-actualizar" data-action="interacciones.actualizar" data-params="id" data-refresh="lista-interacciones-listar" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-interacciones-actualizar-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-interacciones-actualizar-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-interacciones-actualizar-id-error">
+            
+            <p class="a-error" id="form-interacciones-actualizar-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-interacciones-actualizar-idCliente">ID del cliente <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="number" id="form-interacciones-actualizar-idCliente" name="idCliente" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" aria-describedby="form-interacciones-actualizar-idCliente-error">
+            
+            <p class="a-error" id="form-interacciones-actualizar-idCliente-error" data-error-for="idCliente"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-interacciones-actualizar-idUsuario">ID usuario <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="number" id="form-interacciones-actualizar-idUsuario" name="idUsuario" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" aria-describedby="form-interacciones-actualizar-idUsuario-error">
+            
+            <p class="a-error" id="form-interacciones-actualizar-idUsuario-error" data-error-for="idUsuario"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-interacciones-actualizar-tipo">Tipo <span class="a-label__opcional">(opcional)</span></label>
+            <select class="a-select" id="form-interacciones-actualizar-tipo" name="tipo" aria-describedby="form-interacciones-actualizar-tipo-error">
+              <option value="">Sin cambio</option>
+              <option value="llamada">Llamada</option>
+              <option value="correo">Correo</option>
+              <option value="reunion">Reunion</option>
+              <option value="encuesta">Encuesta</option>
+              <option value="whatsapp">Whatsapp</option>
+            </select>
+            
+            <p class="a-error" id="form-interacciones-actualizar-tipo-error" data-error-for="tipo"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-label" for="form-interacciones-actualizar-descripcion">Descripción <span class="a-label__opcional">(opcional)</span></label>
+            <textarea class="a-textarea" id="form-interacciones-actualizar-descripcion" name="descripcion" data-type="text" rows="3" aria-describedby="form-interacciones-actualizar-descripcion-error"></textarea>
+            
+            <p class="a-error" id="form-interacciones-actualizar-descripcion-error" data-error-for="descripcion"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-interacciones-actualizar-resultado">Resultado <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="form-interacciones-actualizar-resultado" name="resultado" data-type="text" autocomplete="off" aria-describedby="form-interacciones-actualizar-resultado-error">
+            
+            <p class="a-error" id="form-interacciones-actualizar-resultado-error" data-error-for="resultado"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-interacciones-actualizar-fechaHora">Fecha hora <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="datetime-local" id="form-interacciones-actualizar-fechaHora" name="fechaHora" data-type="datetime" autocomplete="off" aria-describedby="form-interacciones-actualizar-fechaHora-error">
+            
+            <p class="a-error" id="form-interacciones-actualizar-fechaHora-error" data-error-for="fechaHora"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Guardar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      <article class="o-operacion" id="op-interacciones-eliminar" aria-labelledby="op-interacciones-eliminar-t">
+        <h3 id="op-interacciones-eliminar-t">Eliminar</h3>
+        <p class="o-operacion__ruta">DELETE /api/v1/interacciones/:id</p>
+        <form class="m-form m-form--app" id="form-interacciones-eliminar" data-action="interacciones.eliminar" data-params="id" data-refresh="lista-interacciones-listar" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-interacciones-eliminar-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-interacciones-eliminar-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-interacciones-eliminar-id-error">
+            
+            <p class="a-error" id="form-interacciones-eliminar-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-interacciones-eliminar-confirmar"><input type="checkbox" id="form-interacciones-eliminar-confirmar" name="_confirmar" required> <span>Confirmo esta acción; no se puede deshacer desde aquí.</span></label>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--peligro a-btn--compacto" type="submit">Eliminar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      </div>
+    </section>
+      </div>
+      </div>
+    </div>
+    <section class="m-modal" id="modal-clientes-crear" aria-labelledby="modal-clientes-crear-titulo">
+      <div class="m-modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-clientes-crear-titulo">
+        <div class="m-modal__cabeza">
+          <div>
+            <h2 id="modal-clientes-crear-titulo">Nuevo registro en clientes</h2>
+            <span class="m-modal__registro"><code>POST /api/v1/clientes</code></span>
+          </div>
+          <a class="m-modal__cerrar" href="#cerrar" aria-label="Cerrar"><svg class="a-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></a>
+        </div>
+        <form class="m-form m-form--app" id="form-clientes-crear" data-action="clientes.crear" data-refresh="lista-clientes-listar" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-clientes-crear-tipo_documento">Tipo documento</label>
+            <select class="a-select" id="form-clientes-crear-tipo_documento" name="tipo_documento" required aria-describedby="form-clientes-crear-tipo_documento-error">
+              <option value="">Elige una opción</option>
+              <option value="CC">Cc</option>
+              <option value="CE">Ce</option>
+              <option value="PAS">Pas</option>
+              <option value="TI">Ti</option>
+            </select>
+            
+            <p class="a-error" id="form-clientes-crear-tipo_documento-error" data-error-for="tipo_documento"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-clientes-crear-numero_documento">Número documento</label>
+            <input class="a-input" type="text" id="form-clientes-crear-numero_documento" name="numero_documento" data-type="text" autocomplete="off" required aria-describedby="form-clientes-crear-numero_documento-error">
+            
+            <p class="a-error" id="form-clientes-crear-numero_documento-error" data-error-for="numero_documento"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-clientes-crear-nombre_completo">Nombre completo</label>
+            <input class="a-input" type="text" id="form-clientes-crear-nombre_completo" name="nombre_completo" data-type="text" autocomplete="name" required aria-describedby="form-clientes-crear-nombre_completo-error">
+            
+            <p class="a-error" id="form-clientes-crear-nombre_completo-error" data-error-for="nombre_completo"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-clientes-crear-correo">Correo electrónico</label>
+            <input class="a-input" type="email" id="form-clientes-crear-correo" name="correo" data-type="text" autocomplete="email" required aria-describedby="form-clientes-crear-correo-error">
+            
+            <p class="a-error" id="form-clientes-crear-correo-error" data-error-for="correo"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-clientes-crear-celular">Celular <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="tel" id="form-clientes-crear-celular" name="celular" data-type="text" autocomplete="tel" aria-describedby="form-clientes-crear-celular-error">
+            
+            <p class="a-error" id="form-clientes-crear-celular-error" data-error-for="celular"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-clientes-crear-fecha_nacimiento">Fecha nacimiento <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="date" id="form-clientes-crear-fecha_nacimiento" name="fecha_nacimiento" data-type="text" autocomplete="off" aria-describedby="form-clientes-crear-fecha_nacimiento-error">
+            
+            <p class="a-error" id="form-clientes-crear-fecha_nacimiento-error" data-error-for="fecha_nacimiento"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-clientes-crear-ciudad">Ciudad <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="form-clientes-crear-ciudad" name="ciudad" data-type="text" autocomplete="off" aria-describedby="form-clientes-crear-ciudad-error">
+            
+            <p class="a-error" id="form-clientes-crear-ciudad-error" data-error-for="ciudad"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-label" for="form-clientes-crear-preferencias">Preferencias <span class="a-label__opcional">(opcional)</span></label>
+            <textarea class="a-textarea" id="form-clientes-crear-preferencias" name="preferencias" data-type="text" rows="3" aria-describedby="form-clientes-crear-preferencias-error"></textarea>
+            
+            <p class="a-error" id="form-clientes-crear-preferencias-error" data-error-for="preferencias"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-clientes-crear-acepta_tratamiento_datos"><input type="checkbox" id="form-clientes-crear-acepta_tratamiento_datos" name="acepta_tratamiento_datos" data-type="bool"> <span>Acepto el tratamiento de mis datos personales</span></label>
+            <p class="a-error" id="form-clientes-crear-acepta_tratamiento_datos-error" data-error-for="acepta_tratamiento_datos"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-clientes-crear-id_usuario">ID usuario <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="number" id="form-clientes-crear-id_usuario" name="id_usuario" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" aria-describedby="form-clientes-crear-id_usuario-error">
+            
+            <p class="a-error" id="form-clientes-crear-id_usuario-error" data-error-for="id_usuario"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Crear</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+    <section class="m-modal" id="modal-clienteCategorias-crear" aria-labelledby="modal-clienteCategorias-crear-titulo">
+      <div class="m-modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-clienteCategorias-crear-titulo">
+        <div class="m-modal__cabeza">
+          <div>
+            <h2 id="modal-clienteCategorias-crear-titulo">Nuevo registro en categorías por cliente</h2>
+            <span class="m-modal__registro"><code>POST /api/v1/cliente-categorias</code></span>
+          </div>
+          <a class="m-modal__cerrar" href="#cerrar" aria-label="Cerrar"><svg class="a-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></a>
+        </div>
+        <form class="m-form m-form--app" id="form-clienteCategorias-crear" data-action="clienteCategorias.crear" data-refresh="lista-clienteCategorias-listar" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-clienteCategorias-crear-idCliente">ID del cliente</label>
+            <input class="a-input" type="number" id="form-clienteCategorias-crear-idCliente" name="idCliente" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required aria-describedby="form-clienteCategorias-crear-idCliente-error">
+            
+            <p class="a-error" id="form-clienteCategorias-crear-idCliente-error" data-error-for="idCliente"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-clienteCategorias-crear-idCategoria">ID de la categoría</label>
+            <input class="a-input" type="number" id="form-clienteCategorias-crear-idCategoria" name="idCategoria" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required aria-describedby="form-clienteCategorias-crear-idCategoria-error">
+            
+            <p class="a-error" id="form-clienteCategorias-crear-idCategoria-error" data-error-for="idCategoria"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Crear</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+    <section class="m-modal" id="modal-categoriasInteres-crear" aria-labelledby="modal-categoriasInteres-crear-titulo">
+      <div class="m-modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-categoriasInteres-crear-titulo">
+        <div class="m-modal__cabeza">
+          <div>
+            <h2 id="modal-categoriasInteres-crear-titulo">Nuevo registro en categorías de interés</h2>
+            <span class="m-modal__registro"><code>POST /api/v1/categorias-interes</code></span>
+          </div>
+          <a class="m-modal__cerrar" href="#cerrar" aria-label="Cerrar"><svg class="a-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></a>
+        </div>
+        <form class="m-form m-form--app" id="form-categoriasInteres-crear" data-action="categoriasInteres.crear" data-refresh="lista-categoriasInteres-listar" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-categoriasInteres-crear-nombre">Nombre</label>
+            <input class="a-input" type="text" id="form-categoriasInteres-crear-nombre" name="nombre" data-type="text" autocomplete="off" required aria-describedby="form-categoriasInteres-crear-nombre-error">
+            
+            <p class="a-error" id="form-categoriasInteres-crear-nombre-error" data-error-for="nombre"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Crear</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+    <section class="m-modal" id="modal-interacciones-crear" aria-labelledby="modal-interacciones-crear-titulo">
+      <div class="m-modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-interacciones-crear-titulo">
+        <div class="m-modal__cabeza">
+          <div>
+            <h2 id="modal-interacciones-crear-titulo">Nuevo registro en interacciones</h2>
+            <span class="m-modal__registro"><code>POST /api/v1/interacciones</code></span>
+          </div>
+          <a class="m-modal__cerrar" href="#cerrar" aria-label="Cerrar"><svg class="a-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></a>
+        </div>
+        <form class="m-form m-form--app" id="form-interacciones-crear" data-action="interacciones.crear" data-refresh="lista-interacciones-listar" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-interacciones-crear-idCliente">ID del cliente</label>
+            <input class="a-input" type="number" id="form-interacciones-crear-idCliente" name="idCliente" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required aria-describedby="form-interacciones-crear-idCliente-error">
+            
+            <p class="a-error" id="form-interacciones-crear-idCliente-error" data-error-for="idCliente"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-interacciones-crear-idUsuario">ID usuario <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="number" id="form-interacciones-crear-idUsuario" name="idUsuario" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" aria-describedby="form-interacciones-crear-idUsuario-error">
+            
+            <p class="a-error" id="form-interacciones-crear-idUsuario-error" data-error-for="idUsuario"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-interacciones-crear-tipo">Tipo</label>
+            <select class="a-select" id="form-interacciones-crear-tipo" name="tipo" required aria-describedby="form-interacciones-crear-tipo-error">
+              <option value="">Elige una opción</option>
+              <option value="llamada">Llamada</option>
+              <option value="correo">Correo</option>
+              <option value="reunion">Reunion</option>
+              <option value="encuesta">Encuesta</option>
+              <option value="whatsapp">Whatsapp</option>
+            </select>
+            
+            <p class="a-error" id="form-interacciones-crear-tipo-error" data-error-for="tipo"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-label" for="form-interacciones-crear-descripcion">Descripción</label>
+            <textarea class="a-textarea" id="form-interacciones-crear-descripcion" name="descripcion" data-type="text" rows="3" required aria-describedby="form-interacciones-crear-descripcion-error"></textarea>
+            
+            <p class="a-error" id="form-interacciones-crear-descripcion-error" data-error-for="descripcion"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-interacciones-crear-resultado">Resultado <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="form-interacciones-crear-resultado" name="resultado" data-type="text" autocomplete="off" aria-describedby="form-interacciones-crear-resultado-error">
+            
+            <p class="a-error" id="form-interacciones-crear-resultado-error" data-error-for="resultado"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-interacciones-crear-fechaHora">Fecha hora <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="datetime-local" id="form-interacciones-crear-fechaHora" name="fechaHora" data-type="datetime" autocomplete="off" aria-describedby="form-interacciones-crear-fechaHora-error">
+            
+            <p class="a-error" id="form-interacciones-crear-fechaHora-error" data-error-for="fechaHora"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Crear</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+    </main>
+  </div>
+</div>
+</body>
+</html>
