@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis reservas | Mi panel | Tours Out Here</title>
+  <meta name="description" content="Tus reservas y sus informes.">
+  <meta name="theme-color" content="#000338">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/playfair-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ebgaramond-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/CSS/01_atoms/a01-root.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a02-typography.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a03-buttons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a04-forms.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a05-badges.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a06-icons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a07-avatars.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a08-skeletons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a09-dividers.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a10-guard.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m01-nav.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m02-dropdown.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m03-hero.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m04-weather-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m05-package-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m06-search-filters.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m07-form-field.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m08-data-table.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m09-pagination.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m10-alert.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m11-modal.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m12-tabs.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m13-stat-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m14-empty-state.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m15-breadcrumb.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o01-site-header.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o02-site-footer.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o03-dashboard-shell.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o04-card-grid.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o05-crud-panel.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o06-auth-panel.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o07-weather-section.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o08-featured-packages.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o09-pqr-section.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o10-dashboard-overview.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o11-itinerary-timeline.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o12-notification-list.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o13-api-console.css">
+  <script type="module" src="/HTML/JavaScript_Fetch/pages/personal-reservas.page.js"></script>
+</head>
+<body>
+<a class="a-saltar" href="#contenido">Saltar al contenido</a>
+<div class="o-panel">
+  <input class="o-panel__toggle" type="checkbox" id="menu-panel" aria-label="Mostrar el menú del panel">
+  <aside class="o-panel__lateral">
+    <div class="o-panel__cabeza-movil">
+      <a class="o-panel__marca" href="/index.html" aria-label="Tours Out Here, sitio público">
+        <img class="a-marca" src="/img/favicon.svg" alt="" width="36" height="36">
+        <span>
+          <span class="a-wordmark">Tours Out Here</span>
+          <span class="o-panel__area">Mi panel</span>
+        </span>
+      </a>
+      <label class="o-panel__abrir" for="menu-panel" aria-hidden="true">Menú</label>
+    </div>
+    <nav class="o-panel__nav" aria-label="Mi panel">
+        <div class="o-panel__grupo">
+          
+          <ul>
+            <li><a href="/HTML/Personal_Dashboard/index.html">Resumen</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Mis viajes</span>
+          <ul>
+            <li><a href="/HTML/Personal_Dashboard/reservar.html">Reservar un paquete</a></li>
+            <li><a href="/HTML/Personal_Dashboard/reservas.html" aria-current="page">Mis reservas</a></li>
+            <li><a href="/HTML/Personal_Dashboard/encuestas.html">Encuestas</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Atención</span>
+          <ul>
+            <li><a href="/HTML/Personal_Dashboard/pqr.html">Mis PQR</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Cuenta</span>
+          <ul>
+            <li><a href="/HTML/Personal_Dashboard/perfil.html">Mi perfil</a></li>
+          </ul>
+        </div>
+    </nav>
+    <div class="o-panel__lateral-pie">
+      <p><a href="/index.html">Volver al sitio público</a></p>
+    </div>
+  </aside>
+  <div class="o-panel__trabajo">
+    <header class="o-panel__barra">
+      <h1 class="o-panel__titulo">Mis reservas</h1>
+      <div class="o-panel__usuario">
+        <span class="o-panel__quien">
+          <strong data-sesion-nombre></strong>
+          <small data-sesion-rol></small>
+        </span>
+        <span class="a-avatar" data-sesion-iniciales aria-hidden="true"></span>
+        <button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="logout">Cerrar sesión</button>
+      </div>
+    </header>
+    <main class="o-panel__contenido" id="contenido">
+<p class="o-panel__intro">Tus reservas, de la más reciente a la más antigua. Descarga el informe en PDF o cancela una reserva pendiente o confirmada.</p>
+    <section class="o-crud" id="mis-reservas" data-list="clientes.obtenerPropiasReservas" data-id-field="id_reserva" data-autoload data-state="loading" aria-labelledby="mis-reservas-titulo">
+      <div class="o-crud__cabeza">
+        <div>
+          <h2 id="mis-reservas-titulo">Reservas</h2>
+          <p><span class="o-crud__total" data-role="total">0</span> registros</p>
+        </div>
+        <div class="o-crud__acciones"><a class="a-btn a-btn--compacto" href="/HTML/Personal_Dashboard/reservar.html">Reservar un paquete</a></div>
+      </div>
+      <div data-estado-vista="loading" aria-hidden="true"><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--corta"></span></div>
+      <div data-estado-vista="empty" class="m-vacio"><p class="m-vacio__titulo">Sin registros</p><p class="m-vacio__texto">Cuando reserves un paquete aparecerá aquí.</p></div>
+      <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
+      <div class="m-tabla m-tabla--apilable">
+        <table>
+          <thead><tr><th scope="col" data-field="id_reserva">Reserva</th><th scope="col" data-field="paquete">Paquete</th><th scope="col" data-field="fecha_reserva" data-format="date">Fecha</th><th scope="col" data-field="total" data-format="currency">Total</th><th scope="col" data-field="estado" data-format="estado">Estado</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <template data-role="acciones"><a class="a-btn a-btn--texto" href="#mis-reservas" data-fill-target="form-informe" data-submit="form-informe">Informe PDF</a> <a class="a-btn a-btn--texto" href="#modal-cancelar" data-fill-target="form-cancelar">Cancelar</a></template>
+      </div>
+      
+    </section>
+    <form id="form-informe" data-action="reservas.descargarInforme" data-params="id" novalidate>
+        <input type="hidden" name="id" data-from="@id">
+        <p data-role="feedback" role="status" aria-live="polite"></p>
+      </form>
+    <section class="m-modal" id="modal-cancelar" aria-labelledby="modal-cancelar-titulo">
+      <div class="m-modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-cancelar-titulo">
+        <div class="m-modal__cabeza">
+          <div>
+            <h2 id="modal-cancelar-titulo">Cancelar la reserva</h2>
+            <span class="m-modal__registro">Reserva <strong data-role="registro"></strong></span>
+          </div>
+          <a class="m-modal__cerrar" href="#cerrar" aria-label="Cerrar"><svg class="a-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></a>
+        </div>
+        <form class="m-form m-form--app m-form--una" id="form-cancelar" data-action="reservas.cancelar" data-params="id" data-refresh="mis-reservas" novalidate>
+          <input type="hidden" name="id" data-from="@id">
+          <div class="m-campo m-campo--ancho">
+            <label class="a-label" for="form-cancelar-motivo_cancelacion">Motivo cancelación</label>
+            <textarea class="a-textarea" id="form-cancelar-motivo_cancelacion" name="motivo_cancelacion" data-type="text" rows="3" required aria-describedby="form-cancelar-motivo_cancelacion-error"></textarea>
+            
+            <p class="a-error" id="form-cancelar-motivo_cancelacion-error" data-error-for="motivo_cancelacion"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-cancelar-confirmar"><input type="checkbox" id="form-cancelar-confirmar" name="_confirmar" required> <span>Entiendo que la cancelación no se puede deshacer desde aquí.</span></label>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--peligro a-btn--compacto" type="submit">Cancelar la reserva</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+    </main>
+  </div>
+</div>
+</body>
+</html>

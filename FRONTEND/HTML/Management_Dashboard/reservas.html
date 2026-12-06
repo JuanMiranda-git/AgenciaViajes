@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservas | Panel de gestión | Tours Out Here</title>
+  <meta name="description" content="Crea, confirma o cancela reservas, descarga su informe y gestiona los pasajeros.">
+  <meta name="theme-color" content="#000338">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/playfair-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ebgaramond-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/CSS/01_atoms/a01-root.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a02-typography.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a03-buttons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a04-forms.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a05-badges.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a06-icons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a07-avatars.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a08-skeletons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a09-dividers.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a10-guard.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m01-nav.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m02-dropdown.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m03-hero.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m04-weather-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m05-package-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m06-search-filters.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m07-form-field.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m08-data-table.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m09-pagination.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m10-alert.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m11-modal.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m12-tabs.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m13-stat-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m14-empty-state.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m15-breadcrumb.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o01-site-header.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o02-site-footer.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o03-dashboard-shell.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o04-card-grid.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o05-crud-panel.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o06-auth-panel.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o07-weather-section.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o08-featured-packages.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o09-pqr-section.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o10-dashboard-overview.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o11-itinerary-timeline.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o12-notification-list.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o13-api-console.css">
+  <script type="module" src="/HTML/JavaScript_Fetch/pages/mgmt-reservas.page.js"></script>
+</head>
+<body>
+<a class="a-saltar" href="#contenido">Saltar al contenido</a>
+<div class="o-panel">
+  <input class="o-panel__toggle" type="checkbox" id="menu-panel" aria-label="Mostrar el menú del panel">
+  <aside class="o-panel__lateral">
+    <div class="o-panel__cabeza-movil">
+      <a class="o-panel__marca" href="/index.html" aria-label="Tours Out Here, sitio público">
+        <img class="a-marca" src="/img/favicon.svg" alt="" width="36" height="36">
+        <span>
+          <span class="a-wordmark">Tours Out Here</span>
+          <span class="o-panel__area">Panel de gestión</span>
+        </span>
+      </a>
+      <label class="o-panel__abrir" for="menu-panel" aria-hidden="true">Menú</label>
+    </div>
+    <nav class="o-panel__nav" aria-label="Panel de gestión">
+        <div class="o-panel__grupo">
+          
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/index.html">Resumen</a></li>
+            <li><a href="/HTML/Management_Dashboard/api-console.html">Consola de API</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Comercial</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/paquetes.html">Paquetes</a></li>
+            <li><a href="/HTML/Management_Dashboard/itinerarios.html">Itinerarios</a></li>
+            <li><a href="/HTML/Management_Dashboard/reservas.html" aria-current="page">Reservas</a></li>
+            <li><a href="/HTML/Management_Dashboard/ventas-pagos.html">Ventas y pagos</a></li>
+            <li><a href="/HTML/Management_Dashboard/clientes.html">Clientes</a></li>
+            <li><a href="/HTML/Management_Dashboard/pqr.html">PQR</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Operación</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/proveedores.html">Proveedores</a></li>
+            <li><a href="/HTML/Management_Dashboard/contratos.html">Contratos</a></li>
+            <li><a href="/HTML/Management_Dashboard/transporte.html">Transporte</a></li>
+            <li><a href="/HTML/Management_Dashboard/clima.html">Clima</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Sistema</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/usuarios.html">Usuarios</a></li>
+            <li><a href="/HTML/Management_Dashboard/roles-permisos.html">Roles y permisos</a></li>
+            <li><a href="/HTML/Management_Dashboard/notificaciones.html">Notificaciones</a></li>
+            <li><a href="/HTML/Management_Dashboard/desempeno.html">Desempeño</a></li>
+            <li><a href="/HTML/Management_Dashboard/auditoria.html">Auditoría</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Cuenta</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/perfil.html">Mi perfil</a></li>
+          </ul>
+        </div>
+    </nav>
+    <div class="o-panel__lateral-pie">
+      <p><a href="/index.html">Volver al sitio público</a></p>
+    </div>
+  </aside>
+  <div class="o-panel__trabajo">
+    <header class="o-panel__barra">
+      <h1 class="o-panel__titulo">Reservas</h1>
+      <div class="o-panel__usuario">
+        <span class="o-panel__quien">
+          <strong data-sesion-nombre></strong>
+          <small data-sesion-rol></small>
+        </span>
+        <span class="a-avatar" data-sesion-iniciales aria-hidden="true"></span>
+        <button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="logout">Cerrar sesión</button>
+      </div>
+    </header>
+    <main class="o-panel__contenido" id="contenido">
+<p class="o-panel__intro">Crea, confirma o cancela reservas, descarga su informe y gestiona los pasajeros.</p>
+    <div class="m-tabs">
+      <input type="radio" name="pestanas" id="tab-reservas" checked><label for="tab-reservas">Reservas</label>
+      <input type="radio" name="pestanas" id="tab-pasajeros"><label for="tab-pasajeros">Pasajeros</label>
+      <div class="m-tabs__panel">
+      <div class="o-bloque">
+    <section class="o-crud" id="lista-reservas-listar" data-list="reservas.listar" data-id-field="id_reserva" data-autoload data-paginated data-limit="20" data-state="loading" aria-labelledby="lista-reservas-listar-titulo">
+      <div class="o-crud__cabeza">
+        <div>
+          <h2 id="lista-reservas-listar-titulo">Listado de reservas</h2>
+          <p><span class="o-crud__total" data-role="total">0</span> registros</p>
+          <p class="o-operacion__ruta">GET /api/v1/reservas</p>
+        </div>
+        <div class="o-crud__acciones"><a class="a-btn a-btn--compacto" href="#modal-reservas-crear">Nuevo registro en reservas</a></div>
+      </div>
+      <form class="m-filtros m-filtros--app" data-filter role="search" aria-label="Filtrar listado de reservas">
+        <div class="m-campo">
+            <label class="a-label" for="f-reservas-listar-desde">Desde <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="date" id="f-reservas-listar-desde" name="desde" data-type="text" autocomplete="off" aria-describedby="f-reservas-listar-desde-error">
+            
+            <p class="a-error" id="f-reservas-listar-desde-error" data-error-for="desde"></p>
+          </div>
+        <div class="m-campo">
+            <label class="a-label" for="f-reservas-listar-hasta">Hasta <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="date" id="f-reservas-listar-hasta" name="hasta" data-type="text" autocomplete="off" aria-describedby="f-reservas-listar-hasta-error">
+            
+            <p class="a-error" id="f-reservas-listar-hasta-error" data-error-for="hasta"></p>
+          </div>
+        <div class="m-campo">
+            <label class="a-label" for="f-reservas-listar-estado">Estado <span class="a-label__opcional">(opcional)</span></label>
+            <select class="a-select" id="f-reservas-listar-estado" name="estado" aria-describedby="f-reservas-listar-estado-error">
+              <option value="">Sin cambio</option>
+              <option value="pendiente">Pendiente</option>
+              <option value="confirmada">Confirmada</option>
+              <option value="cancelada">Cancelada</option>
+              <option value="completada">Completada</option>
+            </select>
+            
+            <p class="a-error" id="f-reservas-listar-estado-error" data-error-for="estado"></p>
+          </div>
+        <div class="m-campo">
+            <label class="a-label" for="f-reservas-listar-destino">Destino <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="f-reservas-listar-destino" name="destino" data-type="text" autocomplete="off" aria-describedby="f-reservas-listar-destino-error">
+            
+            <p class="a-error" id="f-reservas-listar-destino-error" data-error-for="destino"></p>
+          </div>
+        <div class="m-campo">
+            <label class="a-label" for="f-reservas-listar-cliente">Cliente <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="number" id="f-reservas-listar-cliente" name="cliente" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" aria-describedby="f-reservas-listar-cliente-error">
+            
+            <p class="a-error" id="f-reservas-listar-cliente-error" data-error-for="cliente"></p>
+          </div>
+        <div class="m-filtros__accion"><button class="a-btn a-btn--secundario a-btn--compacto" type="submit">Filtrar</button></div>
+      </form>
+      <div data-estado-vista="idle" class="m-vacio"><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="loading" aria-hidden="true"><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--corta"></span></div>
+      <div data-estado-vista="empty" class="m-vacio"><p class="m-vacio__titulo">Sin registros</p><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
+      <div class="m-tabla m-tabla--apilable">
+        <table>
+          <thead><tr><th scope="col" data-field="codigo">Código</th><th scope="col" data-field="cliente">Cliente</th><th scope="col" data-field="paquete">Paquete</th><th scope="col" data-field="valor_total" data-format="currency">Valor</th><th scope="col" data-field="estado" data-format="estado">Estado</th><th scope="col" data-field="created_at" data-format="datetime">Creada</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-reservas-obtener" data-fill-target="form-reservas-obtener" data-submit="form-reservas-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-reservas" data-fill-target="form-reservas-confirmar,form-reservas-actualizar,form-reservas-cancelar,form-reservas-descargarInforme,form-reservas-enviarVoucher">Seleccionar</a></template>
+      </div>
+      <nav class="m-paginacion" data-role="paginacion" aria-label="Paginación">
+        <span data-role="pagina-actual"></span>
+        <span class="m-paginacion__botones"><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-page="prev">Anterior</button><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-page="next">Siguiente</button></span>
+      </nav>
+    </section>
+    <section class="o-bloque" id="ops-reservas" aria-labelledby="ops-reservas-t">
+      <h2 id="ops-reservas-t">Operaciones: reservas</h2>
+      <div class="o-operaciones">
+      <article class="o-operacion o-operacion--ancha" id="op-reservas-obtener" aria-labelledby="op-reservas-obtener-t">
+        <h3 id="op-reservas-obtener-t">Consultar por ID</h3>
+        <p class="o-operacion__ruta">GET /api/v1/reservas/:id</p>
+        <form class="m-form m-form--app" id="form-reservas-obtener" data-action="reservas.obtener" data-params="id" data-result="det-reservas-obtener" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-reservas-obtener-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-reservas-obtener-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-reservas-obtener-id-error">
+            
+            <p class="a-error" id="form-reservas-obtener-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Consultar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <div class="o-detalle" id="det-reservas-obtener" aria-live="polite"><div data-role="detalle"></div></div>
+      </article>
+      <article class="o-operacion" id="op-reservas-confirmar" aria-labelledby="op-reservas-confirmar-t">
+        <h3 id="op-reservas-confirmar-t">Confirmar la reserva</h3>
+        <p class="o-operacion__ruta">PATCH /api/v1/reservas/:id/confirmacion</p>
+        <form class="m-form m-form--app" id="form-reservas-confirmar" data-action="reservas.confirmar" data-params="id" data-refresh="lista-reservas-listar" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-reservas-confirmar-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-reservas-confirmar-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-reservas-confirmar-id-error">
+            
+            <p class="a-error" id="form-reservas-confirmar-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Guardar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      <article class="o-operacion o-operacion--ancha" id="op-reservas-actualizar" aria-labelledby="op-reservas-actualizar-t">
+        <h3 id="op-reservas-actualizar-t">Actualizar</h3>
+        <p class="o-operacion__ruta">PUT /api/v1/reservas/:id</p>
+        <form class="m-form m-form--app" id="form-reservas-actualizar" data-action="reservas.actualizar" data-params="id" data-refresh="lista-reservas-listar" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-reservas-actualizar-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-reservas-actualizar-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-reservas-actualizar-id-error">
+            
+            <p class="a-error" id="form-reservas-actualizar-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-reservas-actualizar-id_programacion">ID programación <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="number" id="form-reservas-actualizar-id_programacion" name="id_programacion" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" aria-describedby="form-reservas-actualizar-id_programacion-error">
+            
+            <p class="a-error" id="form-reservas-actualizar-id_programacion-error" data-error-for="id_programacion"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-reservas-actualizar-documentacion_completa"><input type="checkbox" id="form-reservas-actualizar-documentacion_completa" name="documentacion_completa" data-type="bool"> <span>Documentacion completa</span></label>
+            <p class="a-error" id="form-reservas-actualizar-documentacion_completa-error" data-error-for="documentacion_completa"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-label" for="form-reservas-actualizar-pasajeros">Pasajeros (JSON) <span class="a-label__opcional">(opcional)</span></label>
+            <textarea class="a-textarea a-textarea--codigo" id="form-reservas-actualizar-pasajeros" name="pasajeros" data-type="json" rows="5" aria-describedby="form-reservas-actualizar-pasajeros-error"></textarea>
+            
+            <p class="a-error" id="form-reservas-actualizar-pasajeros-error" data-error-for="pasajeros"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Guardar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      <article class="o-operacion o-operacion--ancha" id="op-reservas-cancelar" aria-labelledby="op-reservas-cancelar-t">
+        <h3 id="op-reservas-cancelar-t">Cancelar la reserva</h3>
+        <p class="o-operacion__ruta">PATCH /api/v1/reservas/:id/cancelacion</p>
+        <form class="m-form m-form--app" id="form-reservas-cancelar" data-action="reservas.cancelar" data-params="id" data-refresh="lista-reservas-listar" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-reservas-cancelar-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-reservas-cancelar-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-reservas-cancelar-id-error">
+            
+            <p class="a-error" id="form-reservas-cancelar-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-label" for="form-reservas-cancelar-motivo_cancelacion">Motivo cancelación</label>
+            <textarea class="a-textarea" id="form-reservas-cancelar-motivo_cancelacion" name="motivo_cancelacion" data-type="text" rows="3" required aria-describedby="form-reservas-cancelar-motivo_cancelacion-error"></textarea>
+            
+            <p class="a-error" id="form-reservas-cancelar-motivo_cancelacion-error" data-error-for="motivo_cancelacion"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-reservas-cancelar-confirmar"><input type="checkbox" id="form-reservas-cancelar-confirmar" name="_confirmar" required> <span>Confirmo esta acción; no se puede deshacer desde aquí.</span></label>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--peligro a-btn--compacto" type="submit">Cancelar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      <article class="o-operacion o-operacion--ancha" id="op-reservas-descargarInforme" aria-labelledby="op-reservas-descargarInforme-t">
+        <h3 id="op-reservas-descargarInforme-t">Descargar el informe en PDF</h3>
+        <p class="o-operacion__ruta">GET /api/v1/reservas/:id/informe.pdf</p>
+        <form class="m-form m-form--app" id="form-reservas-descargarInforme" data-action="reservas.descargarInforme" data-params="id" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-reservas-descargarInforme-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-reservas-descargarInforme-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-reservas-descargarInforme-id-error">
+            
+            <p class="a-error" id="form-reservas-descargarInforme-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Descargar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      <article class="o-operacion" id="op-reservas-enviarVoucher" aria-labelledby="op-reservas-enviarVoucher-t">
+        <h3 id="op-reservas-enviarVoucher-t">Enviar el voucher por correo</h3>
+        <p class="o-operacion__ruta">POST /api/v1/reservas/:id/voucher/envio</p>
+        <form class="m-form m-form--app" id="form-reservas-enviarVoucher" data-action="reservas.enviarVoucher" data-params="id" data-refresh="lista-reservas-listar" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-reservas-enviarVoucher-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-reservas-enviarVoucher-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-reservas-enviarVoucher-id-error">
+            
+            <p class="a-error" id="form-reservas-enviarVoucher-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Guardar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      </div>
+    </section>
+      </div>
+      </div>
+      <div class="m-tabs__panel">
+      <div class="o-bloque">
+    <section class="o-crud" id="lista-pasajeros-listar" data-list="pasajeros.listar" data-id-field="id" data-autoload data-state="loading" aria-labelledby="lista-pasajeros-listar-titulo">
+      <div class="o-crud__cabeza">
+        <div>
+          <h2 id="lista-pasajeros-listar-titulo">Listado de pasajeros</h2>
+          <p><span class="o-crud__total" data-role="total">0</span> registros</p>
+          <p class="o-operacion__ruta">GET /api/v1/pasajeros</p>
+        </div>
+        <div class="o-crud__acciones"><a class="a-btn a-btn--compacto" href="#modal-pasajeros-crear">Nuevo registro en pasajeros</a></div>
+      </div>
+      <div data-estado-vista="idle" class="m-vacio"><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="loading" aria-hidden="true"><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--corta"></span></div>
+      <div data-estado-vista="empty" class="m-vacio"><p class="m-vacio__titulo">Sin registros</p><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
+      <div class="m-tabla m-tabla--apilable">
+        <table>
+          <thead><tr><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-pasajeros-obtener" data-fill-target="form-pasajeros-obtener" data-submit="form-pasajeros-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-pasajeros" data-fill-target="form-pasajeros-actualizar,form-pasajeros-eliminar">Seleccionar</a></template>
+      </div>
+      
+    </section>
+    <section class="o-bloque" id="ops-pasajeros" aria-labelledby="ops-pasajeros-t">
+      <h2 id="ops-pasajeros-t">Operaciones: pasajeros</h2>
+      <div class="o-operaciones">
+      <article class="o-operacion o-operacion--ancha" id="op-pasajeros-obtener" aria-labelledby="op-pasajeros-obtener-t">
+        <h3 id="op-pasajeros-obtener-t">Consultar por ID</h3>
+        <p class="o-operacion__ruta">GET /api/v1/pasajeros/:id</p>
+        <form class="m-form m-form--app" id="form-pasajeros-obtener" data-action="pasajeros.obtener" data-params="id" data-result="det-pasajeros-obtener" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-pasajeros-obtener-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-pasajeros-obtener-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-pasajeros-obtener-id-error">
+            
+            <p class="a-error" id="form-pasajeros-obtener-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Consultar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <div class="o-detalle" id="det-pasajeros-obtener" aria-live="polite"><div data-role="detalle"></div></div>
+      </article>
+      <article class="o-operacion" id="op-pasajeros-actualizar" aria-labelledby="op-pasajeros-actualizar-t">
+        <h3 id="op-pasajeros-actualizar-t">Actualizar</h3>
+        <p class="o-operacion__ruta">PUT /api/v1/pasajeros/:id</p>
+        <form class="m-form m-form--app" id="form-pasajeros-actualizar" data-action="pasajeros.actualizar" data-params="id" data-refresh="lista-pasajeros-listar" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-pasajeros-actualizar-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-pasajeros-actualizar-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-pasajeros-actualizar-id-error">
+            
+            <p class="a-error" id="form-pasajeros-actualizar-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-pasajeros-actualizar-idReserva">ID reserva <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="number" id="form-pasajeros-actualizar-idReserva" name="idReserva" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" aria-describedby="form-pasajeros-actualizar-idReserva-error">
+            
+            <p class="a-error" id="form-pasajeros-actualizar-idReserva-error" data-error-for="idReserva"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-pasajeros-actualizar-nombreCompleto">Nombre completo <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="form-pasajeros-actualizar-nombreCompleto" name="nombreCompleto" data-type="text" autocomplete="off" aria-describedby="form-pasajeros-actualizar-nombreCompleto-error">
+            
+            <p class="a-error" id="form-pasajeros-actualizar-nombreCompleto-error" data-error-for="nombreCompleto"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-pasajeros-actualizar-tipoDocumento">Tipo documento <span class="a-label__opcional">(opcional)</span></label>
+            <select class="a-select" id="form-pasajeros-actualizar-tipoDocumento" name="tipoDocumento" aria-describedby="form-pasajeros-actualizar-tipoDocumento-error">
+              <option value="">Sin cambio</option>
+              <option value="CC">Cc</option>
+              <option value="CE">Ce</option>
+              <option value="PAS">Pas</option>
+              <option value="TI">Ti</option>
+            </select>
+            
+            <p class="a-error" id="form-pasajeros-actualizar-tipoDocumento-error" data-error-for="tipoDocumento"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-pasajeros-actualizar-numeroDocumento">Número documento <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="form-pasajeros-actualizar-numeroDocumento" name="numeroDocumento" data-type="text" autocomplete="off" aria-describedby="form-pasajeros-actualizar-numeroDocumento-error">
+            
+            <p class="a-error" id="form-pasajeros-actualizar-numeroDocumento-error" data-error-for="numeroDocumento"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-pasajeros-actualizar-fechaNacimiento">Fecha nacimiento <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="date" id="form-pasajeros-actualizar-fechaNacimiento" name="fechaNacimiento" data-type="text" autocomplete="off" aria-describedby="form-pasajeros-actualizar-fechaNacimiento-error">
+            
+            <p class="a-error" id="form-pasajeros-actualizar-fechaNacimiento-error" data-error-for="fechaNacimiento"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-pasajeros-actualizar-telefono">Teléfono <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="tel" id="form-pasajeros-actualizar-telefono" name="telefono" data-type="text" autocomplete="off" aria-describedby="form-pasajeros-actualizar-telefono-error">
+            
+            <p class="a-error" id="form-pasajeros-actualizar-telefono-error" data-error-for="telefono"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-pasajeros-actualizar-esPrincipal"><input type="checkbox" id="form-pasajeros-actualizar-esPrincipal" name="esPrincipal" data-type="bool"> <span>Es principal</span></label>
+            <p class="a-error" id="form-pasajeros-actualizar-esPrincipal-error" data-error-for="esPrincipal"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Guardar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      <article class="o-operacion" id="op-pasajeros-eliminar" aria-labelledby="op-pasajeros-eliminar-t">
+        <h3 id="op-pasajeros-eliminar-t">Eliminar</h3>
+        <p class="o-operacion__ruta">DELETE /api/v1/pasajeros/:id</p>
+        <form class="m-form m-form--app" id="form-pasajeros-eliminar" data-action="pasajeros.eliminar" data-params="id" data-refresh="lista-pasajeros-listar" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-pasajeros-eliminar-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-pasajeros-eliminar-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-pasajeros-eliminar-id-error">
+            
+            <p class="a-error" id="form-pasajeros-eliminar-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-pasajeros-eliminar-confirmar"><input type="checkbox" id="form-pasajeros-eliminar-confirmar" name="_confirmar" required> <span>Confirmo esta acción; no se puede deshacer desde aquí.</span></label>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--peligro a-btn--compacto" type="submit">Eliminar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      </div>
+    </section>
+      </div>
+      </div>
+    </div>
+    <section class="m-modal" id="modal-reservas-crear" aria-labelledby="modal-reservas-crear-titulo">
+      <div class="m-modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-reservas-crear-titulo">
+        <div class="m-modal__cabeza">
+          <div>
+            <h2 id="modal-reservas-crear-titulo">Nuevo registro en reservas</h2>
+            <span class="m-modal__registro"><code>POST /api/v1/reservas</code></span>
+          </div>
+          <a class="m-modal__cerrar" href="#cerrar" aria-label="Cerrar"><svg class="a-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></a>
+        </div>
+        <form class="m-form m-form--app" id="form-reservas-crear" data-action="reservas.crear" data-refresh="lista-reservas-listar" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-reservas-crear-id_cliente">ID cliente</label>
+            <input class="a-input" type="number" id="form-reservas-crear-id_cliente" name="id_cliente" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required aria-describedby="form-reservas-crear-id_cliente-error">
+            
+            <p class="a-error" id="form-reservas-crear-id_cliente-error" data-error-for="id_cliente"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-reservas-crear-id_paquete">ID paquete</label>
+            <input class="a-input" type="number" id="form-reservas-crear-id_paquete" name="id_paquete" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required aria-describedby="form-reservas-crear-id_paquete-error">
+            
+            <p class="a-error" id="form-reservas-crear-id_paquete-error" data-error-for="id_paquete"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-reservas-crear-id_programacion">ID programación <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="number" id="form-reservas-crear-id_programacion" name="id_programacion" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" aria-describedby="form-reservas-crear-id_programacion-error">
+            
+            <p class="a-error" id="form-reservas-crear-id_programacion-error" data-error-for="id_programacion"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-reservas-crear-documentacion_completa"><input type="checkbox" id="form-reservas-crear-documentacion_completa" name="documentacion_completa" data-type="bool"> <span>Documentacion completa</span></label>
+            <p class="a-error" id="form-reservas-crear-documentacion_completa-error" data-error-for="documentacion_completa"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-label" for="form-reservas-crear-pasajeros">Pasajeros (JSON)</label>
+            <textarea class="a-textarea a-textarea--codigo" id="form-reservas-crear-pasajeros" name="pasajeros" data-type="json" rows="5" required aria-describedby="form-reservas-crear-pasajeros-error"></textarea>
+            
+            <p class="a-error" id="form-reservas-crear-pasajeros-error" data-error-for="pasajeros"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Crear</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+    <section class="m-modal" id="modal-pasajeros-crear" aria-labelledby="modal-pasajeros-crear-titulo">
+      <div class="m-modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-pasajeros-crear-titulo">
+        <div class="m-modal__cabeza">
+          <div>
+            <h2 id="modal-pasajeros-crear-titulo">Nuevo registro en pasajeros</h2>
+            <span class="m-modal__registro"><code>POST /api/v1/pasajeros</code></span>
+          </div>
+          <a class="m-modal__cerrar" href="#cerrar" aria-label="Cerrar"><svg class="a-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></a>
+        </div>
+        <form class="m-form m-form--app" id="form-pasajeros-crear" data-action="pasajeros.crear" data-refresh="lista-pasajeros-listar" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-pasajeros-crear-idReserva">ID reserva</label>
+            <input class="a-input" type="number" id="form-pasajeros-crear-idReserva" name="idReserva" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required aria-describedby="form-pasajeros-crear-idReserva-error">
+            
+            <p class="a-error" id="form-pasajeros-crear-idReserva-error" data-error-for="idReserva"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-pasajeros-crear-nombreCompleto">Nombre completo</label>
+            <input class="a-input" type="text" id="form-pasajeros-crear-nombreCompleto" name="nombreCompleto" data-type="text" autocomplete="off" required aria-describedby="form-pasajeros-crear-nombreCompleto-error">
+            
+            <p class="a-error" id="form-pasajeros-crear-nombreCompleto-error" data-error-for="nombreCompleto"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-pasajeros-crear-tipoDocumento">Tipo documento</label>
+            <select class="a-select" id="form-pasajeros-crear-tipoDocumento" name="tipoDocumento" required aria-describedby="form-pasajeros-crear-tipoDocumento-error">
+              <option value="">Elige una opción</option>
+              <option value="CC">Cc</option>
+              <option value="CE">Ce</option>
+              <option value="PAS">Pas</option>
+              <option value="TI">Ti</option>
+            </select>
+            
+            <p class="a-error" id="form-pasajeros-crear-tipoDocumento-error" data-error-for="tipoDocumento"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-pasajeros-crear-numeroDocumento">Número documento</label>
+            <input class="a-input" type="text" id="form-pasajeros-crear-numeroDocumento" name="numeroDocumento" data-type="text" autocomplete="off" required aria-describedby="form-pasajeros-crear-numeroDocumento-error">
+            
+            <p class="a-error" id="form-pasajeros-crear-numeroDocumento-error" data-error-for="numeroDocumento"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-pasajeros-crear-fechaNacimiento">Fecha nacimiento <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="date" id="form-pasajeros-crear-fechaNacimiento" name="fechaNacimiento" data-type="text" autocomplete="off" aria-describedby="form-pasajeros-crear-fechaNacimiento-error">
+            
+            <p class="a-error" id="form-pasajeros-crear-fechaNacimiento-error" data-error-for="fechaNacimiento"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-pasajeros-crear-telefono">Teléfono <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="tel" id="form-pasajeros-crear-telefono" name="telefono" data-type="text" autocomplete="off" aria-describedby="form-pasajeros-crear-telefono-error">
+            
+            <p class="a-error" id="form-pasajeros-crear-telefono-error" data-error-for="telefono"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-pasajeros-crear-esPrincipal"><input type="checkbox" id="form-pasajeros-crear-esPrincipal" name="esPrincipal" data-type="bool"> <span>Es principal</span></label>
+            <p class="a-error" id="form-pasajeros-crear-esPrincipal-error" data-error-for="esPrincipal"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Crear</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+    </main>
+  </div>
+</div>
+</body>
+</html>
