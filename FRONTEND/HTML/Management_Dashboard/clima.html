@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clima | Panel de gestión | Tours Out Here</title>
+  <meta name="description" content="Laboratorio de clima.">
+  <meta name="theme-color" content="#000338">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/playfair-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ebgaramond-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/CSS/01_atoms/a01-root.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a02-typography.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a03-buttons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a04-forms.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a05-badges.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a06-icons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a07-avatars.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a08-skeletons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a09-dividers.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a10-guard.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m01-nav.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m02-dropdown.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m03-hero.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m04-weather-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m05-package-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m06-search-filters.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m07-form-field.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m08-data-table.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m09-pagination.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m10-alert.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m11-modal.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m12-tabs.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m13-stat-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m14-empty-state.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m15-breadcrumb.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o01-site-header.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o02-site-footer.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o03-dashboard-shell.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o04-card-grid.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o05-crud-panel.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o06-auth-panel.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o07-weather-section.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o08-featured-packages.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o09-pqr-section.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o10-dashboard-overview.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o11-itinerary-timeline.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o12-notification-list.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o13-api-console.css">
+  <script type="module" src="/HTML/JavaScript_Fetch/pages/mgmt-clima.page.js"></script>
+</head>
+<body>
+<a class="a-saltar" href="#contenido">Saltar al contenido</a>
+<div class="o-panel">
+  <input class="o-panel__toggle" type="checkbox" id="menu-panel" aria-label="Mostrar el menú del panel">
+  <aside class="o-panel__lateral">
+    <div class="o-panel__cabeza-movil">
+      <a class="o-panel__marca" href="/index.html" aria-label="Tours Out Here, sitio público">
+        <img class="a-marca" src="/img/favicon.svg" alt="" width="36" height="36">
+        <span>
+          <span class="a-wordmark">Tours Out Here</span>
+          <span class="o-panel__area">Panel de gestión</span>
+        </span>
+      </a>
+      <label class="o-panel__abrir" for="menu-panel" aria-hidden="true">Menú</label>
+    </div>
+    <nav class="o-panel__nav" aria-label="Panel de gestión">
+        <div class="o-panel__grupo">
+          
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/index.html">Resumen</a></li>
+            <li><a href="/HTML/Management_Dashboard/api-console.html">Consola de API</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Comercial</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/paquetes.html">Paquetes</a></li>
+            <li><a href="/HTML/Management_Dashboard/itinerarios.html">Itinerarios</a></li>
+            <li><a href="/HTML/Management_Dashboard/reservas.html">Reservas</a></li>
+            <li><a href="/HTML/Management_Dashboard/ventas-pagos.html">Ventas y pagos</a></li>
+            <li><a href="/HTML/Management_Dashboard/clientes.html">Clientes</a></li>
+            <li><a href="/HTML/Management_Dashboard/pqr.html">PQR</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Operación</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/proveedores.html">Proveedores</a></li>
+            <li><a href="/HTML/Management_Dashboard/contratos.html">Contratos</a></li>
+            <li><a href="/HTML/Management_Dashboard/transporte.html">Transporte</a></li>
+            <li><a href="/HTML/Management_Dashboard/clima.html" aria-current="page">Clima</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Sistema</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/usuarios.html">Usuarios</a></li>
+            <li><a href="/HTML/Management_Dashboard/roles-permisos.html">Roles y permisos</a></li>
+            <li><a href="/HTML/Management_Dashboard/notificaciones.html">Notificaciones</a></li>
+            <li><a href="/HTML/Management_Dashboard/desempeno.html">Desempeño</a></li>
+            <li><a href="/HTML/Management_Dashboard/auditoria.html">Auditoría</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Cuenta</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/perfil.html">Mi perfil</a></li>
+          </ul>
+        </div>
+    </nav>
+    <div class="o-panel__lateral-pie">
+      <p><a href="/index.html">Volver al sitio público</a></p>
+    </div>
+  </aside>
+  <div class="o-panel__trabajo">
+    <header class="o-panel__barra">
+      <h1 class="o-panel__titulo">Clima</h1>
+      <div class="o-panel__usuario">
+        <span class="o-panel__quien">
+          <strong data-sesion-nombre></strong>
+          <small data-sesion-rol></small>
+        </span>
+        <span class="a-avatar" data-sesion-iniciales aria-hidden="true"></span>
+        <button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="logout">Cerrar sesión</button>
+      </div>
+    </header>
+    <main class="o-panel__contenido" id="contenido">
+<p class="o-panel__intro">Prueba el pronóstico para cualquier destino con coordenadas y cualquier rango de fechas.</p>
+    <div class="o-clima">
+      <div class="o-clima__texto">
+        <form class="o-clima__form" id="form-clima" novalidate>
+          <div class="m-campo">
+            <label class="a-label" for="clima-destino">Destino</label>
+            <select class="a-select" id="clima-destino" name="destino">
+              <option value="Cartagena">Cartagena</option>
+              <option value="Salento">Salento</option>
+              <option value="San Andrés">San Andrés</option>
+              <option value="Medellín">Medellín</option>
+            </select>
+          </div>
+          <div class="o-clima__fechas">
+            <div class="m-campo"><label class="a-label" for="clima-desde">Desde</label><input class="a-input" type="date" id="clima-desde" name="startDate" required></div>
+            <div class="m-campo"><label class="a-label" for="clima-hasta">Hasta</label><input class="a-input" type="date" id="clima-hasta" name="endDate"></div>
+          </div>
+          <label class="a-check" for="clima-refresh"><input type="checkbox" id="clima-refresh" name="refresh"> <span>Ignorar la caché y consultar de nuevo</span></label>
+          <button class="a-btn a-btn--compacto" type="submit">Consultar</button>
+        </form>
+      </div>
+      <div class="m-clima" id="clima-tarjeta" data-state="idle" aria-live="polite" aria-busy="false">
+          <div class="m-clima__escena" aria-hidden="true">
+            <span class="m-clima__sol"></span>
+            <span class="m-clima__nube m-clima__nube--1"></span>
+            <span class="m-clima__nube m-clima__nube--2"></span>
+            <span class="m-clima__niebla"><i></i><i></i><i></i></span>
+            <span class="m-clima__gotas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="m-clima__copos"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="m-clima__destello"></span>
+            <span class="m-clima__duda"></span>
+          </div>
+          <div class="m-clima__cuerpo">
+            <div data-solo-estado="idle">
+              <p class="m-clima__condicion">Elige un destino y una fecha.</p>
+              <p class="m-clima__nota">El pronóstico de Open-Meteo cubre los próximos 16 días.</p>
+            </div>
+            <div data-solo-estado="loading" aria-hidden="true">
+              <span class="a-skeleton a-skeleton--titulo"></span>
+              <span class="a-skeleton a-skeleton--linea"></span>
+              <span class="a-skeleton a-skeleton--corta"></span>
+            </div>
+            <div data-solo-estado="ready">
+              <p class="m-clima__lugar"><span data-clima="lugar"></span>, <span data-clima="fecha"></span></p>
+              <p class="m-clima__temp"><span data-clima="max"></span> <span class="m-clima__min" data-clima="min"></span></p>
+              <p class="m-clima__condicion" data-clima="condicion"></p>
+              <p class="m-clima__nota" data-clima="nota"></p>
+              <p class="m-clima__aviso" data-clima="aviso"></p>
+              <dl class="m-clima__datos">
+                <div><dt>Probabilidad de lluvia</dt><dd data-clima="probabilidad"></dd></div>
+                <div><dt>Precipitación</dt><dd data-clima="precipitacion"></dd></div>
+                <div><dt>Viento máximo</dt><dd data-clima="viento"></dd></div>
+              </dl>
+              <ol class="m-clima__dias" data-clima="dias" aria-label="Pronóstico por día"></ol>
+            </div>
+            <div data-solo-estado="unavailable">
+              <p class="m-clima__condicion">Todavía no hay pronóstico para esas fechas.</p>
+              <p class="m-clima__nota" data-clima="motivo"></p>
+              <p class="m-clima__nota" data-clima="recomendada"></p>
+            </div>
+            <div data-solo-estado="unsupported">
+              <p class="m-clima__condicion">No tenemos coordenadas para este destino.</p>
+              <p class="m-clima__nota">El clima está disponible para Cartagena, Salento, San Andrés y Medellín.</p>
+            </div>
+            <div data-solo-estado="error">
+              <p class="m-clima__condicion">No pudimos cargar el clima.</p>
+              <p class="m-clima__nota" data-clima="error"></p>
+              <p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="clima-reintentar">Reintentar</button></p>
+            </div>
+            <p class="m-clima__atribucion" data-clima="atribucion"></p>
+          </div>
+          <template data-clima="dia"><li><strong data-campo="fecha"></strong> <span data-campo="rango"></span> <span data-campo="condicion"></span></li></template>
+        </div>
+    </div>
+    <section class="o-bloque" aria-labelledby="clima-crudo-titulo">
+      <h2 id="clima-crudo-titulo">Consulta por coordenadas</h2>
+      <form class="m-form m-form--app" id="form-clima-crudo" data-action="weather.obtenerClima" data-result="det-clima" novalidate>
+        <div class="m-campo">
+            <label class="a-label" for="form-clima-crudo-latitude">Latitud</label>
+            <input class="a-input" type="number" id="form-clima-crudo-latitude" name="latitude" data-type="number" step="any" inputmode="decimal" autocomplete="off" required aria-describedby="form-clima-crudo-latitude-error">
+            
+            <p class="a-error" id="form-clima-crudo-latitude-error" data-error-for="latitude"></p>
+          </div>
+        <div class="m-campo">
+            <label class="a-label" for="form-clima-crudo-longitude">Longitud</label>
+            <input class="a-input" type="number" id="form-clima-crudo-longitude" name="longitude" data-type="number" step="any" inputmode="decimal" autocomplete="off" required aria-describedby="form-clima-crudo-longitude-error">
+            
+            <p class="a-error" id="form-clima-crudo-longitude-error" data-error-for="longitude"></p>
+          </div>
+        <div class="m-campo">
+            <label class="a-label" for="form-clima-crudo-timezone">Zona horaria <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="form-clima-crudo-timezone" name="timezone" data-type="text" autocomplete="off" aria-describedby="form-clima-crudo-timezone-error">
+            
+            <p class="a-error" id="form-clima-crudo-timezone-error" data-error-for="timezone"></p>
+          </div>
+        <div class="m-campo">
+            <label class="a-label" for="form-clima-crudo-startDate">Fecha inicial <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="date" id="form-clima-crudo-startDate" name="startDate" data-type="text" autocomplete="off" aria-describedby="form-clima-crudo-startDate-error">
+            
+            <p class="a-error" id="form-clima-crudo-startDate-error" data-error-for="startDate"></p>
+          </div>
+        <div class="m-campo">
+            <label class="a-label" for="form-clima-crudo-endDate">Fecha final <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="date" id="form-clima-crudo-endDate" name="endDate" data-type="text" autocomplete="off" aria-describedby="form-clima-crudo-endDate-error">
+            
+            <p class="a-error" id="form-clima-crudo-endDate-error" data-error-for="endDate"></p>
+          </div>
+        <div class="m-campo">
+            <label class="a-label" for="form-clima-crudo-forecastDays">Días de pronóstico <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="number" id="form-clima-crudo-forecastDays" name="forecastDays" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" aria-describedby="form-clima-crudo-forecastDays-error">
+            
+            <p class="a-error" id="form-clima-crudo-forecastDays-error" data-error-for="forecastDays"></p>
+          </div>
+        <div class="m-form__acciones">
+          <button class="a-btn a-btn--secundario a-btn--compacto" type="submit">Consultar</button>
+          <p data-role="feedback" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <div class="o-detalle" id="det-clima" aria-live="polite"><div data-role="detalle"></div></div>
+    </section>
+    </main>
+  </div>
+</div>
+</body>
+</html>
