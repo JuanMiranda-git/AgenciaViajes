@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nueva contraseña | Tours Out Here</title>
+  <meta name="description" content="Crea una contraseña nueva para tu cuenta.">
+  <meta name="theme-color" content="#000338">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/playfair-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ebgaramond-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/CSS/01_atoms/a01-root.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a02-typography.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a03-buttons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a04-forms.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a05-badges.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a06-icons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a07-avatars.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a08-skeletons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a09-dividers.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a10-guard.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m01-nav.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m02-dropdown.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m03-hero.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m04-weather-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m05-package-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m06-search-filters.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m07-form-field.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m08-data-table.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m09-pagination.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m10-alert.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m11-modal.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m12-tabs.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m13-stat-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m14-empty-state.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m15-breadcrumb.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o01-site-header.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o02-site-footer.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o03-dashboard-shell.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o04-card-grid.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o05-crud-panel.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o06-auth-panel.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o07-weather-section.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o08-featured-packages.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o09-pqr-section.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o10-dashboard-overview.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o11-itinerary-timeline.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o12-notification-list.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o13-api-console.css">
+  <script type="module" src="/HTML/JavaScript_Fetch/pages/restablecer.page.js"></script>
+</head>
+<body>
+<a class="a-saltar" href="#contenido">Saltar al contenido</a>
+<header class="o-cabecera">
+  <div class="o-contenedor o-cabecera__barra">
+    <a class="o-cabecera__marca" href="/index.html" aria-label="Tours Out Here, inicio">
+      <img class="a-marca" src="/img/favicon.svg" alt="" width="36" height="36">
+      <span class="a-wordmark">Tours Out Here</span>
+    </a>
+    <input class="o-cabecera__toggle" type="checkbox" id="menu-sitio" aria-label="Mostrar el menú">
+    <label class="o-cabecera__abrir" for="menu-sitio" aria-hidden="true">Menú</label>
+    <div class="o-cabecera__menu">
+      <nav class="m-nav" aria-label="Principal">
+        <ul class="m-nav__lista">
+          <li><a class="m-nav__link" href="/index.html">Inicio</a></li>
+          <li>
+            <details class="m-dropdown">
+              <summary>Destinos</summary>
+              <ul class="m-dropdown__panel">
+                <li><a href="/HTML/Main/catalogo.html">Catálogo</a></li>
+                <li><a href="/HTML/Main/paquetes.html">Paquetes</a></li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="m-dropdown">
+              <summary>Nosotros</summary>
+              <ul class="m-dropdown__panel">
+                <li><a href="/HTML/Main/nosotros.html">Sobre nosotros</a></li>
+                <li><a href="/HTML/Main/proveedores.html">Proveedores</a></li>
+                <li><a href="/HTML/Main/pqr.html">PQR</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+      <div class="o-cabecera__sesion">
+        <a class="a-btn--texto a-btn" href="/HTML/Login/login.html" data-solo="invitado">Iniciar sesión</a>
+        <a class="a-btn a-btn--sobre-campo a-btn--compacto" href="/HTML/Login/registro.html" data-solo="invitado">Registrarme</a>
+        <span class="o-cabecera__usuario" data-solo="autenticado">
+          <strong data-sesion-nombre></strong>
+          <small data-sesion-rol></small>
+        </span>
+        <a class="a-btn a-btn--sobre-campo a-btn--compacto" href="/HTML/Login/login.html" data-sesion-panel data-solo="autenticado">Mi panel</a>
+        <button class="o-cabecera__salir" type="button" data-action="logout" data-solo="autenticado">Cerrar sesión</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="contenido">
+  <section class="o-acceso">
+    <div class="o-acceso__formulario">
+      <div>
+        <h1>Crea una contraseña nueva</h1>
+        <p class="a-lead">El enlace que recibiste por correo vale una sola vez.</p>
+      </div>
+      <p class="m-alerta o-acceso__motivo" data-role="motivo" data-tipo="aviso" role="status"></p>
+      <form class="m-form m-form--una" id="form-restablecer" data-action="auth.restablecer" novalidate>
+        <input type="hidden" id="form-restablecer-token" name="token">
+        <div class="m-campo">
+            <label class="a-label" for="form-restablecer-contrasena">Contraseña</label>
+            <input class="a-input" type="password" id="form-restablecer-contrasena" name="contrasena" data-type="text" autocomplete="new-password" required aria-describedby="form-restablecer-contrasena-ayuda form-restablecer-contrasena-error">
+            <p class="a-help" id="form-restablecer-contrasena-ayuda">Mínimo 8 caracteres.</p>
+            <p class="a-error" id="form-restablecer-contrasena-error" data-error-for="contrasena"></p>
+          </div>
+        <div class="m-campo">
+            <label class="a-label" for="form-restablecer-confirmacion">Confirma la contraseña</label>
+            <input class="a-input" type="password" id="form-restablecer-confirmacion" name="confirmacion" data-type="text" autocomplete="new-password" required aria-describedby="form-restablecer-confirmacion-error">
+            
+            <p class="a-error" id="form-restablecer-confirmacion-error" data-error-for="confirmacion"></p>
+          </div>
+        <div class="m-form__acciones">
+          <button class="a-btn" type="submit">Guardar la contraseña</button>
+          <p data-role="feedback" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <p data-role="exito-restablecer" hidden><a class="a-enlace" href="/HTML/Login/login.html">Iniciar sesión</a></p>
+      <p class="o-acceso__alterno"><a class="a-enlace" href="/HTML/Login/recuperar.html">Pedir un enlace nuevo</a></p>
+    </div>
+    <div class="o-acceso__campo">
+      <figure class="o-acceso__foto"><img src="/img/optimizadas/romaMujer.jpg" alt="" width="787" height="1400" decoding="async"></figure>
+      <p class="o-acceso__leyenda">Todo listo para tu siguiente salida.</p>
+      <p class="o-acceso__pie">Roma, Italia</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>
