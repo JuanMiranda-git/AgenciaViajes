@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ventas y pagos | Panel de gestión | Tours Out Here</title>
+  <meta name="description" content="Registra la venta de una reserva, sus pagos y su comprobante en PDF.">
+  <meta name="theme-color" content="#000338">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/playfair-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ebgaramond-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/CSS/01_atoms/a01-root.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a02-typography.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a03-buttons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a04-forms.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a05-badges.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a06-icons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a07-avatars.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a08-skeletons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a09-dividers.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a10-guard.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m01-nav.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m02-dropdown.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m03-hero.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m04-weather-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m05-package-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m06-search-filters.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m07-form-field.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m08-data-table.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m09-pagination.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m10-alert.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m11-modal.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m12-tabs.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m13-stat-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m14-empty-state.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m15-breadcrumb.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o01-site-header.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o02-site-footer.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o03-dashboard-shell.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o04-card-grid.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o05-crud-panel.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o06-auth-panel.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o07-weather-section.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o08-featured-packages.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o09-pqr-section.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o10-dashboard-overview.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o11-itinerary-timeline.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o12-notification-list.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o13-api-console.css">
+  <script type="module" src="/HTML/JavaScript_Fetch/pages/mgmt-ventas-pagos.page.js"></script>
+</head>
+<body>
+<a class="a-saltar" href="#contenido">Saltar al contenido</a>
+<div class="o-panel">
+  <input class="o-panel__toggle" type="checkbox" id="menu-panel" aria-label="Mostrar el menú del panel">
+  <aside class="o-panel__lateral">
+    <div class="o-panel__cabeza-movil">
+      <a class="o-panel__marca" href="/index.html" aria-label="Tours Out Here, sitio público">
+        <img class="a-marca" src="/img/favicon.svg" alt="" width="36" height="36">
+        <span>
+          <span class="a-wordmark">Tours Out Here</span>
+          <span class="o-panel__area">Panel de gestión</span>
+        </span>
+      </a>
+      <label class="o-panel__abrir" for="menu-panel" aria-hidden="true">Menú</label>
+    </div>
+    <nav class="o-panel__nav" aria-label="Panel de gestión">
+        <div class="o-panel__grupo">
+          
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/index.html">Resumen</a></li>
+            <li><a href="/HTML/Management_Dashboard/api-console.html">Consola de API</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Comercial</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/paquetes.html">Paquetes</a></li>
+            <li><a href="/HTML/Management_Dashboard/itinerarios.html">Itinerarios</a></li>
+            <li><a href="/HTML/Management_Dashboard/reservas.html">Reservas</a></li>
+            <li><a href="/HTML/Management_Dashboard/ventas-pagos.html" aria-current="page">Ventas y pagos</a></li>
+            <li><a href="/HTML/Management_Dashboard/clientes.html">Clientes</a></li>
+            <li><a href="/HTML/Management_Dashboard/pqr.html">PQR</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Operación</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/proveedores.html">Proveedores</a></li>
+            <li><a href="/HTML/Management_Dashboard/contratos.html">Contratos</a></li>
+            <li><a href="/HTML/Management_Dashboard/transporte.html">Transporte</a></li>
+            <li><a href="/HTML/Management_Dashboard/clima.html">Clima</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Sistema</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/usuarios.html">Usuarios</a></li>
+            <li><a href="/HTML/Management_Dashboard/roles-permisos.html">Roles y permisos</a></li>
+            <li><a href="/HTML/Management_Dashboard/notificaciones.html">Notificaciones</a></li>
+            <li><a href="/HTML/Management_Dashboard/desempeno.html">Desempeño</a></li>
+            <li><a href="/HTML/Management_Dashboard/auditoria.html">Auditoría</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Cuenta</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/perfil.html">Mi perfil</a></li>
+          </ul>
+        </div>
+    </nav>
+    <div class="o-panel__lateral-pie">
+      <p><a href="/index.html">Volver al sitio público</a></p>
+    </div>
+  </aside>
+  <div class="o-panel__trabajo">
+    <header class="o-panel__barra">
+      <h1 class="o-panel__titulo">Ventas y pagos</h1>
+      <div class="o-panel__usuario">
+        <span class="o-panel__quien">
+          <strong data-sesion-nombre></strong>
+          <small data-sesion-rol></small>
+        </span>
+        <span class="a-avatar" data-sesion-iniciales aria-hidden="true"></span>
+        <button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="logout">Cerrar sesión</button>
+      </div>
+    </header>
+    <main class="o-panel__contenido" id="contenido">
+<p class="o-panel__intro">Registra la venta de una reserva, sus pagos y su comprobante en PDF.</p>
+    <div class="m-tabs">
+      <input type="radio" name="pestanas" id="tab-ventas" checked><label for="tab-ventas">Ventas</label>
+      <input type="radio" name="pestanas" id="tab-pagos"><label for="tab-pagos">Pagos</label>
+      <div class="m-tabs__panel">
+      <div class="o-bloque">
+    <section class="o-crud" id="lista-ventas-listar" data-list="ventas.listar" data-id-field="id_venta" data-autoload data-paginated data-limit="20" data-state="loading" aria-labelledby="lista-ventas-listar-titulo">
+      <div class="o-crud__cabeza">
+        <div>
+          <h2 id="lista-ventas-listar-titulo">Listado de ventas</h2>
+          <p><span class="o-crud__total" data-role="total">0</span> registros</p>
+          <p class="o-operacion__ruta">GET /api/v1/ventas</p>
+        </div>
+        <div class="o-crud__acciones"><a class="a-btn a-btn--compacto" href="#modal-ventas-crear">Nuevo registro en ventas</a></div>
+      </div>
+      <form class="m-filtros m-filtros--app" data-filter role="search" aria-label="Filtrar listado de ventas">
+        <div class="m-campo">
+            <label class="a-label" for="f-ventas-listar-desde">Desde <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="date" id="f-ventas-listar-desde" name="desde" data-type="text" autocomplete="off" aria-describedby="f-ventas-listar-desde-error">
+            
+            <p class="a-error" id="f-ventas-listar-desde-error" data-error-for="desde"></p>
+          </div>
+        <div class="m-campo">
+            <label class="a-label" for="f-ventas-listar-hasta">Hasta <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="date" id="f-ventas-listar-hasta" name="hasta" data-type="text" autocomplete="off" aria-describedby="f-ventas-listar-hasta-error">
+            
+            <p class="a-error" id="f-ventas-listar-hasta-error" data-error-for="hasta"></p>
+          </div>
+        <div class="m-campo">
+            <label class="a-label" for="f-ventas-listar-estado">Estado <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="f-ventas-listar-estado" name="estado" data-type="text" autocomplete="off" aria-describedby="f-ventas-listar-estado-error">
+            
+            <p class="a-error" id="f-ventas-listar-estado-error" data-error-for="estado"></p>
+          </div>
+        <div class="m-campo">
+            <label class="a-label" for="f-ventas-listar-metodo">Metodo <span class="a-label__opcional">(opcional)</span></label>
+            <select class="a-select" id="f-ventas-listar-metodo" name="metodo" aria-describedby="f-ventas-listar-metodo-error">
+              <option value="">Sin cambio</option>
+              <option value="tarjeta">Tarjeta</option>
+              <option value="transferencia">Transferencia</option>
+              <option value="efectivo">Efectivo</option>
+            </select>
+            
+            <p class="a-error" id="f-ventas-listar-metodo-error" data-error-for="metodo"></p>
+          </div>
+        <div class="m-filtros__accion"><button class="a-btn a-btn--secundario a-btn--compacto" type="submit">Filtrar</button></div>
+      </form>
+      <div data-estado-vista="idle" class="m-vacio"><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="loading" aria-hidden="true"><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--corta"></span></div>
+      <div data-estado-vista="empty" class="m-vacio"><p class="m-vacio__titulo">Sin registros</p><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
+      <div class="m-tabla m-tabla--apilable">
+        <table>
+          <thead><tr><th scope="col" data-field="id_reserva">Reserva</th><th scope="col" data-field="monto" data-format="currency">Monto</th><th scope="col" data-field="saldo" data-format="currency">Saldo</th><th scope="col" data-field="fecha_venta" data-format="date">Fecha</th><th scope="col" data-field="estado" data-format="estado">Estado</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-ventas-obtener" data-fill-target="form-ventas-obtener" data-submit="form-ventas-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-ventas" data-fill-target="form-ventas-registrarPago,form-ventas-anular,form-ventas-descargarComprobante">Seleccionar</a></template>
+      </div>
+      <nav class="m-paginacion" data-role="paginacion" aria-label="Paginación">
+        <span data-role="pagina-actual"></span>
+        <span class="m-paginacion__botones"><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-page="prev">Anterior</button><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-page="next">Siguiente</button></span>
+      </nav>
+    </section>
+    <section class="o-bloque" id="ops-ventas" aria-labelledby="ops-ventas-t">
+      <h2 id="ops-ventas-t">Operaciones: ventas</h2>
+      <div class="o-operaciones">
+      <article class="o-operacion o-operacion--ancha" id="op-ventas-obtener" aria-labelledby="op-ventas-obtener-t">
+        <h3 id="op-ventas-obtener-t">Consultar por ID</h3>
+        <p class="o-operacion__ruta">GET /api/v1/ventas/:id</p>
+        <form class="m-form m-form--app" id="form-ventas-obtener" data-action="ventas.obtener" data-params="id" data-result="det-ventas-obtener" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-ventas-obtener-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-ventas-obtener-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-ventas-obtener-id-error">
+            
+            <p class="a-error" id="form-ventas-obtener-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Consultar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <div class="o-detalle" id="det-ventas-obtener" aria-live="polite"><div data-role="detalle"></div></div>
+      </article>
+      <article class="o-operacion" id="op-ventas-registrarPago" aria-labelledby="op-ventas-registrarPago-t">
+        <h3 id="op-ventas-registrarPago-t">Registrar un pago</h3>
+        <p class="o-operacion__ruta">POST /api/v1/ventas/:id/pagos</p>
+        <form class="m-form m-form--app" id="form-ventas-registrarPago" data-action="ventas.registrarPago" data-params="id" data-refresh="lista-ventas-listar" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-ventas-registrarPago-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-ventas-registrarPago-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-ventas-registrarPago-id-error">
+            
+            <p class="a-error" id="form-ventas-registrarPago-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-ventas-registrarPago-metodo">Metodo</label>
+            <select class="a-select" id="form-ventas-registrarPago-metodo" name="metodo" required aria-describedby="form-ventas-registrarPago-metodo-error">
+              <option value="">Elige una opción</option>
+              <option value="tarjeta">Tarjeta</option>
+              <option value="transferencia">Transferencia</option>
+              <option value="efectivo">Efectivo</option>
+            </select>
+            
+            <p class="a-error" id="form-ventas-registrarPago-metodo-error" data-error-for="metodo"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-ventas-registrarPago-valor">Valor</label>
+            <input class="a-input" type="number" id="form-ventas-registrarPago-valor" name="valor" data-type="number" step="any" inputmode="decimal" autocomplete="off" required aria-describedby="form-ventas-registrarPago-valor-error">
+            
+            <p class="a-error" id="form-ventas-registrarPago-valor-error" data-error-for="valor"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-ventas-registrarPago-referencia">Referencia <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="form-ventas-registrarPago-referencia" name="referencia" data-type="text" autocomplete="off" aria-describedby="form-ventas-registrarPago-referencia-error">
+            
+            <p class="a-error" id="form-ventas-registrarPago-referencia-error" data-error-for="referencia"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-ventas-registrarPago-resultado">Resultado</label>
+            <select class="a-select" id="form-ventas-registrarPago-resultado" name="resultado" required aria-describedby="form-ventas-registrarPago-resultado-error">
+              <option value="">Elige una opción</option>
+              <option value="aprobado">Aprobado</option>
+              <option value="rechazado">Rechazado</option>
+            </select>
+            
+            <p class="a-error" id="form-ventas-registrarPago-resultado-error" data-error-for="resultado"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-ventas-registrarPago-motivo_rechazo">Motivo rechazo <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="form-ventas-registrarPago-motivo_rechazo" name="motivo_rechazo" data-type="text" autocomplete="off" aria-describedby="form-ventas-registrarPago-motivo_rechazo-error">
+            
+            <p class="a-error" id="form-ventas-registrarPago-motivo_rechazo-error" data-error-for="motivo_rechazo"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-ventas-registrarPago-comprobante_numero">Comprobante número <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="form-ventas-registrarPago-comprobante_numero" name="comprobante_numero" data-type="text" autocomplete="off" aria-describedby="form-ventas-registrarPago-comprobante_numero-error">
+            
+            <p class="a-error" id="form-ventas-registrarPago-comprobante_numero-error" data-error-for="comprobante_numero"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Guardar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      <article class="o-operacion o-operacion--ancha" id="op-ventas-anular" aria-labelledby="op-ventas-anular-t">
+        <h3 id="op-ventas-anular-t">Anular la venta</h3>
+        <p class="o-operacion__ruta">PATCH /api/v1/ventas/:id/anulacion</p>
+        <form class="m-form m-form--app" id="form-ventas-anular" data-action="ventas.anular" data-params="id" data-refresh="lista-ventas-listar" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-ventas-anular-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-ventas-anular-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-ventas-anular-id-error">
+            
+            <p class="a-error" id="form-ventas-anular-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-label" for="form-ventas-anular-motivo_anulacion">Motivo anulación</label>
+            <textarea class="a-textarea" id="form-ventas-anular-motivo_anulacion" name="motivo_anulacion" data-type="text" rows="3" required aria-describedby="form-ventas-anular-motivo_anulacion-error"></textarea>
+            
+            <p class="a-error" id="form-ventas-anular-motivo_anulacion-error" data-error-for="motivo_anulacion"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-ventas-anular-confirmar"><input type="checkbox" id="form-ventas-anular-confirmar" name="_confirmar" required> <span>Confirmo esta acción; no se puede deshacer desde aquí.</span></label>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--peligro a-btn--compacto" type="submit">Anular</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      <article class="o-operacion o-operacion--ancha" id="op-ventas-descargarComprobante" aria-labelledby="op-ventas-descargarComprobante-t">
+        <h3 id="op-ventas-descargarComprobante-t">Descargar el comprobante en PDF</h3>
+        <p class="o-operacion__ruta">GET /api/v1/ventas/:id/comprobante.pdf</p>
+        <form class="m-form m-form--app" id="form-ventas-descargarComprobante" data-action="ventas.descargarComprobante" data-params="id" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-ventas-descargarComprobante-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-ventas-descargarComprobante-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-ventas-descargarComprobante-id-error">
+            
+            <p class="a-error" id="form-ventas-descargarComprobante-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Descargar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      </div>
+    </section>
+      </div>
+      </div>
+      <div class="m-tabs__panel">
+      <div class="o-bloque">
+    <section class="o-crud" id="lista-pagos-listar" data-list="pagos.listar" data-id-field="id" data-autoload data-state="loading" aria-labelledby="lista-pagos-listar-titulo">
+      <div class="o-crud__cabeza">
+        <div>
+          <h2 id="lista-pagos-listar-titulo">Listado de pagos</h2>
+          <p><span class="o-crud__total" data-role="total">0</span> registros</p>
+          <p class="o-operacion__ruta">GET /api/v1/pagos</p>
+        </div>
+        <div class="o-crud__acciones"><a class="a-btn a-btn--compacto" href="#modal-pagos-crear">Nuevo registro en pagos</a></div>
+      </div>
+      <div data-estado-vista="idle" class="m-vacio"><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="loading" aria-hidden="true"><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--corta"></span></div>
+      <div data-estado-vista="empty" class="m-vacio"><p class="m-vacio__titulo">Sin registros</p><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
+      <div class="m-tabla m-tabla--apilable">
+        <table>
+          <thead><tr><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-pagos-obtener" data-fill-target="form-pagos-obtener" data-submit="form-pagos-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-pagos" data-fill-target="form-pagos-actualizar,form-pagos-eliminar">Seleccionar</a></template>
+      </div>
+      
+    </section>
+    <section class="o-bloque" id="ops-pagos" aria-labelledby="ops-pagos-t">
+      <h2 id="ops-pagos-t">Operaciones: pagos</h2>
+      <div class="o-operaciones">
+      <article class="o-operacion o-operacion--ancha" id="op-pagos-obtener" aria-labelledby="op-pagos-obtener-t">
+        <h3 id="op-pagos-obtener-t">Consultar por ID</h3>
+        <p class="o-operacion__ruta">GET /api/v1/pagos/:id</p>
+        <form class="m-form m-form--app" id="form-pagos-obtener" data-action="pagos.obtener" data-params="id" data-result="det-pagos-obtener" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-pagos-obtener-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-pagos-obtener-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-pagos-obtener-id-error">
+            
+            <p class="a-error" id="form-pagos-obtener-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Consultar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <div class="o-detalle" id="det-pagos-obtener" aria-live="polite"><div data-role="detalle"></div></div>
+      </article>
+      <article class="o-operacion" id="op-pagos-actualizar" aria-labelledby="op-pagos-actualizar-t">
+        <h3 id="op-pagos-actualizar-t">Actualizar</h3>
+        <p class="o-operacion__ruta">PUT /api/v1/pagos/:id</p>
+        <form class="m-form m-form--app" id="form-pagos-actualizar" data-action="pagos.actualizar" data-params="id" data-refresh="lista-pagos-listar" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-pagos-actualizar-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-pagos-actualizar-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-pagos-actualizar-id-error">
+            
+            <p class="a-error" id="form-pagos-actualizar-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-pagos-actualizar-idVenta">ID venta <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="number" id="form-pagos-actualizar-idVenta" name="idVenta" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" aria-describedby="form-pagos-actualizar-idVenta-error">
+            
+            <p class="a-error" id="form-pagos-actualizar-idVenta-error" data-error-for="idVenta"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-pagos-actualizar-metodo">Metodo <span class="a-label__opcional">(opcional)</span></label>
+            <select class="a-select" id="form-pagos-actualizar-metodo" name="metodo" aria-describedby="form-pagos-actualizar-metodo-error">
+              <option value="">Sin cambio</option>
+              <option value="tarjeta">Tarjeta</option>
+              <option value="transferencia">Transferencia</option>
+              <option value="efectivo">Efectivo</option>
+            </select>
+            
+            <p class="a-error" id="form-pagos-actualizar-metodo-error" data-error-for="metodo"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-pagos-actualizar-valor">Valor <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="number" id="form-pagos-actualizar-valor" name="valor" data-type="number" step="any" inputmode="decimal" autocomplete="off" aria-describedby="form-pagos-actualizar-valor-error">
+            
+            <p class="a-error" id="form-pagos-actualizar-valor-error" data-error-for="valor"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-pagos-actualizar-referencia">Referencia <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="form-pagos-actualizar-referencia" name="referencia" data-type="text" autocomplete="off" aria-describedby="form-pagos-actualizar-referencia-error">
+            
+            <p class="a-error" id="form-pagos-actualizar-referencia-error" data-error-for="referencia"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-pagos-actualizar-resultado">Resultado <span class="a-label__opcional">(opcional)</span></label>
+            <select class="a-select" id="form-pagos-actualizar-resultado" name="resultado" aria-describedby="form-pagos-actualizar-resultado-error">
+              <option value="">Sin cambio</option>
+              <option value="aprobado">Aprobado</option>
+              <option value="rechazado">Rechazado</option>
+            </select>
+            
+            <p class="a-error" id="form-pagos-actualizar-resultado-error" data-error-for="resultado"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-pagos-actualizar-motivoRechazo">Motivo rechazo <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="form-pagos-actualizar-motivoRechazo" name="motivoRechazo" data-type="text" autocomplete="off" aria-describedby="form-pagos-actualizar-motivoRechazo-error">
+            
+            <p class="a-error" id="form-pagos-actualizar-motivoRechazo-error" data-error-for="motivoRechazo"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-pagos-actualizar-comprobanteNumero">Comprobante número <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="form-pagos-actualizar-comprobanteNumero" name="comprobanteNumero" data-type="text" autocomplete="off" aria-describedby="form-pagos-actualizar-comprobanteNumero-error">
+            
+            <p class="a-error" id="form-pagos-actualizar-comprobanteNumero-error" data-error-for="comprobanteNumero"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-pagos-actualizar-fecha">Fecha <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="datetime-local" id="form-pagos-actualizar-fecha" name="fecha" data-type="datetime" autocomplete="off" aria-describedby="form-pagos-actualizar-fecha-error">
+            
+            <p class="a-error" id="form-pagos-actualizar-fecha-error" data-error-for="fecha"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Guardar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      <article class="o-operacion" id="op-pagos-eliminar" aria-labelledby="op-pagos-eliminar-t">
+        <h3 id="op-pagos-eliminar-t">Eliminar</h3>
+        <p class="o-operacion__ruta">DELETE /api/v1/pagos/:id</p>
+        <form class="m-form m-form--app" id="form-pagos-eliminar" data-action="pagos.eliminar" data-params="id" data-refresh="lista-pagos-listar" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-pagos-eliminar-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-pagos-eliminar-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-pagos-eliminar-id-error">
+            
+            <p class="a-error" id="form-pagos-eliminar-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-pagos-eliminar-confirmar"><input type="checkbox" id="form-pagos-eliminar-confirmar" name="_confirmar" required> <span>Confirmo esta acción; no se puede deshacer desde aquí.</span></label>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--peligro a-btn--compacto" type="submit">Eliminar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      </div>
+    </section>
+      </div>
+      </div>
+    </div>
+    <section class="m-modal" id="modal-ventas-crear" aria-labelledby="modal-ventas-crear-titulo">
+      <div class="m-modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-ventas-crear-titulo">
+        <div class="m-modal__cabeza">
+          <div>
+            <h2 id="modal-ventas-crear-titulo">Nuevo registro en ventas</h2>
+            <span class="m-modal__registro"><code>POST /api/v1/ventas</code></span>
+          </div>
+          <a class="m-modal__cerrar" href="#cerrar" aria-label="Cerrar"><svg class="a-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></a>
+        </div>
+        <form class="m-form m-form--app" id="form-ventas-crear" data-action="ventas.crear" data-refresh="lista-ventas-listar" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-ventas-crear-id_reserva">ID reserva</label>
+            <input class="a-input" type="number" id="form-ventas-crear-id_reserva" name="id_reserva" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required aria-describedby="form-ventas-crear-id_reserva-error">
+            
+            <p class="a-error" id="form-ventas-crear-id_reserva-error" data-error-for="id_reserva"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-ventas-crear-monto">Monto <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="number" id="form-ventas-crear-monto" name="monto" data-type="number" step="any" inputmode="decimal" autocomplete="off" aria-describedby="form-ventas-crear-monto-error">
+            
+            <p class="a-error" id="form-ventas-crear-monto-error" data-error-for="monto"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Crear</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+    <section class="m-modal" id="modal-pagos-crear" aria-labelledby="modal-pagos-crear-titulo">
+      <div class="m-modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-pagos-crear-titulo">
+        <div class="m-modal__cabeza">
+          <div>
+            <h2 id="modal-pagos-crear-titulo">Nuevo registro en pagos</h2>
+            <span class="m-modal__registro"><code>POST /api/v1/pagos</code></span>
+          </div>
+          <a class="m-modal__cerrar" href="#cerrar" aria-label="Cerrar"><svg class="a-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></a>
+        </div>
+        <form class="m-form m-form--app" id="form-pagos-crear" data-action="pagos.crear" data-refresh="lista-pagos-listar" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-pagos-crear-idVenta">ID venta</label>
+            <input class="a-input" type="number" id="form-pagos-crear-idVenta" name="idVenta" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required aria-describedby="form-pagos-crear-idVenta-error">
+            
+            <p class="a-error" id="form-pagos-crear-idVenta-error" data-error-for="idVenta"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-pagos-crear-metodo">Metodo</label>
+            <select class="a-select" id="form-pagos-crear-metodo" name="metodo" required aria-describedby="form-pagos-crear-metodo-error">
+              <option value="">Elige una opción</option>
+              <option value="tarjeta">Tarjeta</option>
+              <option value="transferencia">Transferencia</option>
+              <option value="efectivo">Efectivo</option>
+            </select>
+            
+            <p class="a-error" id="form-pagos-crear-metodo-error" data-error-for="metodo"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-pagos-crear-valor">Valor</label>
+            <input class="a-input" type="number" id="form-pagos-crear-valor" name="valor" data-type="number" step="any" inputmode="decimal" autocomplete="off" required aria-describedby="form-pagos-crear-valor-error">
+            
+            <p class="a-error" id="form-pagos-crear-valor-error" data-error-for="valor"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-pagos-crear-referencia">Referencia <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="form-pagos-crear-referencia" name="referencia" data-type="text" autocomplete="off" aria-describedby="form-pagos-crear-referencia-error">
+            
+            <p class="a-error" id="form-pagos-crear-referencia-error" data-error-for="referencia"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-pagos-crear-resultado">Resultado</label>
+            <select class="a-select" id="form-pagos-crear-resultado" name="resultado" required aria-describedby="form-pagos-crear-resultado-error">
+              <option value="">Elige una opción</option>
+              <option value="aprobado">Aprobado</option>
+              <option value="rechazado">Rechazado</option>
+            </select>
+            
+            <p class="a-error" id="form-pagos-crear-resultado-error" data-error-for="resultado"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-pagos-crear-motivoRechazo">Motivo rechazo <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="form-pagos-crear-motivoRechazo" name="motivoRechazo" data-type="text" autocomplete="off" aria-describedby="form-pagos-crear-motivoRechazo-error">
+            
+            <p class="a-error" id="form-pagos-crear-motivoRechazo-error" data-error-for="motivoRechazo"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-pagos-crear-comprobanteNumero">Comprobante número <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="form-pagos-crear-comprobanteNumero" name="comprobanteNumero" data-type="text" autocomplete="off" aria-describedby="form-pagos-crear-comprobanteNumero-error">
+            
+            <p class="a-error" id="form-pagos-crear-comprobanteNumero-error" data-error-for="comprobanteNumero"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-pagos-crear-fecha">Fecha <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="datetime-local" id="form-pagos-crear-fecha" name="fecha" data-type="datetime" autocomplete="off" aria-describedby="form-pagos-crear-fecha-error">
+            
+            <p class="a-error" id="form-pagos-crear-fecha-error" data-error-for="fecha"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Crear</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+    </main>
+  </div>
+</div>
+</body>
+</html>

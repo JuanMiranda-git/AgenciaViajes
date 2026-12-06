@@ -1,5 +1,7 @@
 # Plan de implementación — Ventas y pagos
 
+> **Cómo leer este documento.** Las secciones iniciales son comunes. La **PARTE A — BACKEND** cubre la API REST y la **PARTE B — FRONTEND** cubre la interfaz web. Cada parte empieza con un encabezado de primer nivel y una franja de color.
+
 ## Información de la especificación
 
 - **Spec**: `011-ventas-pagos`
@@ -18,6 +20,12 @@ Formaliza el cobro de las reservas confirmadas: registra la venta, los pagos y a
 - Historia 2 — Registrar pagos y abonos (Prioridad: P1) · HU-60
 - Historia 3 — Consultar el historial de ventas (Prioridad: P2) · HU-61
 - Historia 4 — Anular una venta (Prioridad: P2) · HU-62
+
+---
+
+# PARTE A — BACKEND (API REST · carpeta `BACKEND/`)
+
+> 🟦 **BACKEND.** Todo lo que sigue, hasta la línea «PARTE B — FRONTEND», describe la API REST (Node.js + Express + MySQL) de la carpeta `BACKEND/`.
 
 ## Plan de ejecución
 
@@ -83,3 +91,89 @@ Commits registrados en la rama de esta especificación (más reciente primero):
 | `ea1503e` | feat(011): ventas y pagos - solo reservas confirmadas, saldo, anulacion y reembolso |
 | `cb12d7a` | feat(011-ventas-pagos): ventas y pagos |
 | `0cf0428` | chore: configuracion base, documentacion SRS y modulo Open-Meteo |
+
+---
+
+# PARTE B — FRONTEND (sitio web · carpeta `FRONTEND/`)
+
+> 🟩 **FRONTEND.** Desde aquí hasta el final, el documento describe la interfaz web de la carpeta `FRONTEND/`: HTML estático, CSS en tres capas y JavaScript con módulos ES, sin framework ni paso de compilación. Consume la API descrita en la Parte A.
+
+## B.1 Alcance del frontend
+
+Ventas, pagos, anulación y comprobantes PDF, con consulta del agente.
+
+## B.2 Pantallas
+
+| Página | Rol | Controlador (`HTML/JavaScript_Fetch/`) | Contenido |
+|---|---|---|---|
+| `HTML/Management_Dashboard/ventas-pagos.html` | Administrador | `pages/mgmt-ventas-pagos.page.js` + `core/bind.js` | Lista, modal de creación, Registrar pago, Anular, Comprobante PDF y tabla CRUD de pagos |
+| `HTML/Worker_Dashboard/ventas.html` | Agente de viajes | `pages/worker.page.js` | Lista, detalle y comprobante en solo lectura |
+
+## B.3 Historias de usuario → interfaz
+
+| Historia | Dónde se resuelve en la interfaz | Operaciones |
+|---|---|---|
+| HU-59 Registrar venta | Modal de Gestión › Ventas y pagos | `ventas.crear` |
+| HU-60 Registrar pago | Formulario «Registrar pago» y tabla de pagos | `ventas.registrarPago`, `pagos.*` |
+| HU-61 Consultar ventas y comprobante | Lista, detalle y PDF; Agente › Ventas | `ventas.listar`, `ventas.obtener`, `ventas.descargarComprobante` |
+| HU-62 Anular venta | Formulario «Anular» con `motivo_anulacion` y `_confirmar` | `ventas.anular` |
+
+## B.4 Operaciones de la API consumidas
+
+Fuente: `FRONTEND/HTML/JavaScript_Fetch/endpoint-manifest.js` (11 operaciones de esta especificación). `PUBLIC*` = router genérico que hoy responde sin token. Cada operación tiene un wrapper y la consola de API de Gestión también puede ejecutarla.
+
+| Operación (`recurso.función`) | Método | Ruta | Acceso | Wrapper | Pantallas |
+|---|---|---|---|---|---|
+| `ventas.crear` | POST | `/api/v1/ventas` | ventas:crear | `ventas.fetch.js#crear` | `Management_Dashboard/ventas-pagos.html` |
+| `ventas.listar` | GET | `/api/v1/ventas` | ventas:ver | `ventas.fetch.js#listar` | `Management_Dashboard/ventas-pagos.html`, `Worker_Dashboard/ventas.html` |
+| `ventas.obtener` | GET | `/api/v1/ventas/:id` | ventas:ver | `ventas.fetch.js#obtener` | `Management_Dashboard/ventas-pagos.html`, `Worker_Dashboard/ventas.html` |
+| `ventas.registrarPago` | POST | `/api/v1/ventas/:id/pagos` | ventas:crear | `ventas.fetch.js#registrarPago` | `Management_Dashboard/ventas-pagos.html` |
+| `ventas.anular` | PATCH | `/api/v1/ventas/:id/anulacion` | ventas:cambiar_estado | `ventas.fetch.js#anular` | `Management_Dashboard/ventas-pagos.html` |
+| `ventas.descargarComprobante` | GET | `/api/v1/ventas/:id/comprobante.pdf` | ventas:ver | `ventas.fetch.js#descargarComprobante` | `Management_Dashboard/ventas-pagos.html`, `Worker_Dashboard/ventas.html` |
+| `pagos.crear` | POST | `/api/v1/pagos` | PUBLIC* | `pagos.fetch.js#crear` | `Management_Dashboard/ventas-pagos.html` |
+| `pagos.listar` | GET | `/api/v1/pagos` | PUBLIC* | `pagos.fetch.js#listar` | `Management_Dashboard/ventas-pagos.html` |
+| `pagos.obtener` | GET | `/api/v1/pagos/:id` | PUBLIC* | `pagos.fetch.js#obtener` | `Management_Dashboard/ventas-pagos.html` |
+| `pagos.actualizar` | PUT | `/api/v1/pagos/:id` | PUBLIC* | `pagos.fetch.js#actualizar` | `Management_Dashboard/ventas-pagos.html` |
+| `pagos.eliminar` | DELETE | `/api/v1/pagos/:id` | PUBLIC* | `pagos.fetch.js#eliminar` | `Management_Dashboard/ventas-pagos.html` |
+
+## B.5 Plan de ejecución (frontend)
+
+### 1. Preparación
+Leer la Parte A y `spec.md`, confirmar en `BACKEND/src/config/app.js` y en `BACKEND/src/routes/` las rutas, permisos y cuerpos, y registrar cada operación en `endpoint-manifest.js`.
+
+### 2. Capa de acceso a la API
+Un wrapper por recurso (`pagos.fetch.js`, `ventas.fetch.js`). Cada función llama a `request()` de `core/http.js`, el único archivo con `fetch`. `http.js` normaliza el sobre (`main`, `crud` o `weather`) a `{ ok, status, data, meta, mensaje, error }` y devuelve `blob` para los PDF.
+
+### 3. Maquetación
+Páginas: `HTML/Management_Dashboard/ventas-pagos.html`, `HTML/Worker_Dashboard/ventas.html`. HTML semántico con regiones `data-state` y vistas `[data-estado-vista]` (idle, loading, empty, error, ready), plantillas `<template>` para las filas y modales `:target` para crear.
+
+### 4. Enlace de datos
+Listas declarativas `section.o-crud[data-list="recurso.función"]` con `data-autoload`, `data-paginated` y filtros `form.m-filtros`; acciones `form[data-action]` con `data-params`, `data-refresh` y `data-result`. `core/bind.js` las conecta; el controlador de página solo agrega lo específico.
+
+### 5. Acceso y sesión
+Guarda de rol al cargar la página (`guard-*.page.js`, `requireRole`). El token viaja en `Authorization: Bearer`; ante un 401 se cierra la sesión y se vuelve a `login.html?motivo=sesion-expirada`. Los permisos finos los aplica el backend (403).
+
+### 6. Estilos
+Solo clases existentes de las capas `CSS/01_atoms`, `02_molecules` y `03_organisms`, con los tokens de `a01-root.css` (diseño Quiet Luxury, `FRONTEND/docs/design.md`). JavaScript no asigna clases ni estilos: solo texto, `data-*` y `aria-*`.
+
+### 7. Pruebas y verificación
+`node tools/verify-coverage.mjs` (191/191), recorrido manual con `FRONTEND/docs/qa-checklist.md`, estados vacío/error/cargando, anchos de 320 a 1440 px sin desbordamiento, y `sloplint` sin FAIL.
+
+### 8. Documentación y cierre
+Actualizar `FRONTEND/docs/endpoint-coverage.md`, `api-contract-notes.md` (hallazgos), el `README.md` de la raíz, `PROJECT_GUIDE.md` y este plan.
+
+## B.6 Reglas de interfaz
+
+- Cada región de datos expone su estado en `data-state`; los mensajes de error vienen del backend y se muestran sin inventar texto.
+- Las acciones destructivas exigen la casilla `_confirmar`.
+- Los importes se muestran en COP con `core/format.js`.
+- Anular exige motivo y la casilla `_confirmar`.
+
+## B.7 Limitaciones y pendientes
+
+- El router genérico `/pagos` responde sin token (G4).
+- Las pantallas de Gestión y Agente se verificaron en maquetación; falta la verificación en vivo con cuentas de administrador y agente.
+
+## B.8 Estado
+
+Implementado en `FRONTEND/`. Las 11 operaciones de esta especificación tienen wrapper y pantalla (verificado con `tools/verify-coverage.mjs`). Visión general en el `README.md` de la raíz; detalle técnico (consumo de la API, endpoints y pantallas) en `PROJECT_GUIDE.md`.
