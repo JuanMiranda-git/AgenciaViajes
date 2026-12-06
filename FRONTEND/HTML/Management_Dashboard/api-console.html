@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consola de API | Panel de gestión | Tours Out Here</title>
+  <meta name="description" content="Consola de API con las 191 operaciones.">
+  <meta name="theme-color" content="#000338">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/playfair-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ebgaramond-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/CSS/01_atoms/a01-root.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a02-typography.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a03-buttons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a04-forms.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a05-badges.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a06-icons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a07-avatars.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a08-skeletons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a09-dividers.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a10-guard.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m01-nav.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m02-dropdown.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m03-hero.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m04-weather-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m05-package-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m06-search-filters.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m07-form-field.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m08-data-table.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m09-pagination.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m10-alert.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m11-modal.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m12-tabs.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m13-stat-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m14-empty-state.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m15-breadcrumb.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o01-site-header.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o02-site-footer.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o03-dashboard-shell.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o04-card-grid.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o05-crud-panel.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o06-auth-panel.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o07-weather-section.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o08-featured-packages.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o09-pqr-section.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o10-dashboard-overview.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o11-itinerary-timeline.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o12-notification-list.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o13-api-console.css">
+  <script type="module" src="/HTML/JavaScript_Fetch/pages/mgmt-api-console.page.js"></script>
+</head>
+<body>
+<a class="a-saltar" href="#contenido">Saltar al contenido</a>
+<div class="o-panel">
+  <input class="o-panel__toggle" type="checkbox" id="menu-panel" aria-label="Mostrar el menú del panel">
+  <aside class="o-panel__lateral">
+    <div class="o-panel__cabeza-movil">
+      <a class="o-panel__marca" href="/index.html" aria-label="Tours Out Here, sitio público">
+        <img class="a-marca" src="/img/favicon.svg" alt="" width="36" height="36">
+        <span>
+          <span class="a-wordmark">Tours Out Here</span>
+          <span class="o-panel__area">Panel de gestión</span>
+        </span>
+      </a>
+      <label class="o-panel__abrir" for="menu-panel" aria-hidden="true">Menú</label>
+    </div>
+    <nav class="o-panel__nav" aria-label="Panel de gestión">
+        <div class="o-panel__grupo">
+          
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/index.html">Resumen</a></li>
+            <li><a href="/HTML/Management_Dashboard/api-console.html" aria-current="page">Consola de API</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Comercial</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/paquetes.html">Paquetes</a></li>
+            <li><a href="/HTML/Management_Dashboard/itinerarios.html">Itinerarios</a></li>
+            <li><a href="/HTML/Management_Dashboard/reservas.html">Reservas</a></li>
+            <li><a href="/HTML/Management_Dashboard/ventas-pagos.html">Ventas y pagos</a></li>
+            <li><a href="/HTML/Management_Dashboard/clientes.html">Clientes</a></li>
+            <li><a href="/HTML/Management_Dashboard/pqr.html">PQR</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Operación</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/proveedores.html">Proveedores</a></li>
+            <li><a href="/HTML/Management_Dashboard/contratos.html">Contratos</a></li>
+            <li><a href="/HTML/Management_Dashboard/transporte.html">Transporte</a></li>
+            <li><a href="/HTML/Management_Dashboard/clima.html">Clima</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Sistema</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/usuarios.html">Usuarios</a></li>
+            <li><a href="/HTML/Management_Dashboard/roles-permisos.html">Roles y permisos</a></li>
+            <li><a href="/HTML/Management_Dashboard/notificaciones.html">Notificaciones</a></li>
+            <li><a href="/HTML/Management_Dashboard/desempeno.html">Desempeño</a></li>
+            <li><a href="/HTML/Management_Dashboard/auditoria.html">Auditoría</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Cuenta</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/perfil.html">Mi perfil</a></li>
+          </ul>
+        </div>
+    </nav>
+    <div class="o-panel__lateral-pie">
+      <p><a href="/index.html">Volver al sitio público</a></p>
+    </div>
+  </aside>
+  <div class="o-panel__trabajo">
+    <header class="o-panel__barra">
+      <h1 class="o-panel__titulo">Consola de API</h1>
+      <div class="o-panel__usuario">
+        <span class="o-panel__quien">
+          <strong data-sesion-nombre></strong>
+          <small data-sesion-rol></small>
+        </span>
+        <span class="a-avatar" data-sesion-iniciales aria-hidden="true"></span>
+        <button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="logout">Cerrar sesión</button>
+      </div>
+    </header>
+    <main class="o-panel__contenido" id="contenido">
+<p class="o-panel__intro">Ejecuta cualquiera de las operaciones del backend con los mismos wrappers que usan las páginas. Solo para administradores.</p>
+    <div class="o-consola">
+      <form class="o-consola__form m-form m-form--app m-form--una" id="form-consola" novalidate>
+        <div class="m-campo">
+          <label class="a-label" for="consola-grupo">Grupo</label>
+          <select class="a-select" id="consola-grupo" name="grupo"></select>
+        </div>
+        <div class="m-campo">
+          <label class="a-label" for="consola-op">Operación</label>
+          <select class="a-select" id="consola-op" name="operacion"></select>
+        </div>
+        <div class="o-consola__operacion">
+          <p><span class="o-consola__metodo" data-role="metodo"></span> <span class="o-consola__ruta" data-role="ruta"></span></p>
+          <p class="a-texto-pequeno"><span data-role="acceso"></span>. Wrapper <code data-role="wrapper"></code>. Pantalla: <span data-role="ui"></span>.</p>
+        </div>
+        <div data-role="params"></div>
+        <template id="tpl-param"><div class="m-campo"><label class="a-label"></label><input class="a-input" required autocomplete="off"></div></template>
+        <div class="m-campo" data-role="campo-query">
+          <label class="a-label" for="consola-query">Query (JSON)</label>
+          <textarea class="a-textarea a-textarea--codigo" id="consola-query" name="query" rows="4" aria-describedby="consola-query-ayuda"></textarea>
+          <p class="a-help" id="consola-query-ayuda" data-role="ayuda-query"></p>
+        </div>
+        <div class="m-campo" data-role="campo-body">
+          <label class="a-label" for="consola-body">Cuerpo (JSON)</label>
+          <textarea class="a-textarea a-textarea--codigo" id="consola-body" name="body" rows="10" aria-describedby="consola-body-ayuda"></textarea>
+          <p class="a-help" id="consola-body-ayuda" data-role="ayuda-body"></p>
+        </div>
+        <label class="a-check" for="consola-confirmar" data-role="campo-confirmar"><input type="checkbox" id="consola-confirmar" name="_confirmar"> <span>Confirmo que esta operación modifica datos.</span></label>
+        <div class="m-form__acciones">
+          <button class="a-btn a-btn--compacto" type="submit">Enviar</button>
+          <p data-role="feedback" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <section class="o-consola__respuesta" id="consola-respuesta" data-state="idle" aria-live="polite" aria-labelledby="respuesta-titulo">
+        <h2 id="respuesta-titulo">Respuesta</h2>
+        <div data-estado-vista="idle" class="m-vacio"><p class="m-vacio__texto">Elige una operación y pulsa Enviar.</p></div>
+        <div data-estado-vista="loading" aria-hidden="true"><span class="a-skeleton a-skeleton--bloque"></span></div>
+        <div data-estado-vista="ready">
+          <dl class="o-consola__estado">
+            <div><dt>Estado HTTP</dt><dd data-role="status"></dd></div>
+            <div><dt>Resultado</dt><dd data-role="ok"></dd></div>
+            <div><dt>Tiempo</dt><dd data-role="ms"></dd></div>
+            <div><dt>Mensaje</dt><dd data-role="mensaje"></dd></div>
+          </dl>
+          <pre class="o-consola__json" tabindex="0" aria-label="Respuesta normalizada"><code data-role="json"></code></pre>
+        </div>
+      </section>
+    </div>
+    <section class="o-bloque" aria-labelledby="cobertura-titulo">
+      <h2 id="cobertura-titulo">Cobertura</h2>
+      <p class="o-bloque__nota"><span data-role="total-ops"></span> operaciones en el manifiesto, de <span data-role="esperadas"></span> esperadas.</p>
+      <ul class="o-consola__cobertura" data-role="cobertura"></ul>
+      <template id="tpl-cobertura"><li><span data-campo="grupo"></span><span data-campo="total"></span></li></template>
+    </section>
+    </main>
+  </div>
+</div>
+</body>
+</html>

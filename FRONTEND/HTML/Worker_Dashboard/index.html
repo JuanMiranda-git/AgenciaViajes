@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resumen | Panel de agente | Tours Out Here</title>
+  <meta name="description" content="Resumen operativo del agente.">
+  <meta name="theme-color" content="#000338">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/playfair-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ebgaramond-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/CSS/01_atoms/a01-root.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a02-typography.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a03-buttons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a04-forms.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a05-badges.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a06-icons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a07-avatars.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a08-skeletons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a09-dividers.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a10-guard.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m01-nav.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m02-dropdown.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m03-hero.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m04-weather-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m05-package-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m06-search-filters.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m07-form-field.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m08-data-table.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m09-pagination.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m10-alert.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m11-modal.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m12-tabs.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m13-stat-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m14-empty-state.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m15-breadcrumb.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o01-site-header.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o02-site-footer.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o03-dashboard-shell.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o04-card-grid.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o05-crud-panel.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o06-auth-panel.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o07-weather-section.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o08-featured-packages.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o09-pqr-section.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o10-dashboard-overview.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o11-itinerary-timeline.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o12-notification-list.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o13-api-console.css">
+  <script type="module" src="/HTML/JavaScript_Fetch/pages/worker.page.js"></script>
+</head>
+<body>
+<a class="a-saltar" href="#contenido">Saltar al contenido</a>
+<div class="o-panel">
+  <input class="o-panel__toggle" type="checkbox" id="menu-panel" aria-label="Mostrar el menú del panel">
+  <aside class="o-panel__lateral">
+    <div class="o-panel__cabeza-movil">
+      <a class="o-panel__marca" href="/index.html" aria-label="Tours Out Here, sitio público">
+        <img class="a-marca" src="/img/favicon.svg" alt="" width="36" height="36">
+        <span>
+          <span class="a-wordmark">Tours Out Here</span>
+          <span class="o-panel__area">Panel de agente</span>
+        </span>
+      </a>
+      <label class="o-panel__abrir" for="menu-panel" aria-hidden="true">Menú</label>
+    </div>
+    <nav class="o-panel__nav" aria-label="Panel de agente">
+        <div class="o-panel__grupo">
+          
+          <ul>
+            <li><a href="/HTML/Worker_Dashboard/index.html" aria-current="page">Resumen</a></li>
+            <li><a href="/HTML/Worker_Dashboard/agenda.html">Agenda</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Consulta</span>
+          <ul>
+            <li><a href="/HTML/Worker_Dashboard/clientes.html">Clientes</a></li>
+            <li><a href="/HTML/Worker_Dashboard/reservas.html">Reservas</a></li>
+            <li><a href="/HTML/Worker_Dashboard/ventas.html">Ventas</a></li>
+            <li><a href="/HTML/Worker_Dashboard/notificaciones.html">Notificaciones</a></li>
+            <li><a href="/HTML/Worker_Dashboard/desempeno.html">Desempeño</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Cuenta</span>
+          <ul>
+            <li><a href="/HTML/Worker_Dashboard/perfil.html">Mi perfil</a></li>
+          </ul>
+        </div>
+    </nav>
+    <div class="o-panel__lateral-pie">
+      <p><a href="/index.html">Volver al sitio público</a></p>
+    </div>
+  </aside>
+  <div class="o-panel__trabajo">
+    <header class="o-panel__barra">
+      <h1 class="o-panel__titulo">Resumen</h1>
+      <div class="o-panel__usuario">
+        <span class="o-panel__quien">
+          <strong data-sesion-nombre></strong>
+          <small data-sesion-rol></small>
+        </span>
+        <span class="a-avatar" data-sesion-iniciales aria-hidden="true"></span>
+        <button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="logout">Cerrar sesión</button>
+      </div>
+    </header>
+    <main class="o-panel__contenido" id="contenido">
+<div class="m-alerta m-alerta--ejecutiva" id="area-ejecutiva" data-tipo="aviso" role="note">
+      <p class="m-alerta__titulo">Esta acción corresponde al área ejecutiva.</p>
+      <p>Contacta al área ejecutiva para realizarla. <a class="a-enlace" href="#cerrar">Entendido</a></p>
+    </div>
+    <p class="o-panel__intro">Hola, <strong data-sesion-nombre></strong>. Esta es la operación del día en modo consulta.</p>
+    <div class="o-resumen__columnas">
+      <section class="o-crud" id="w-reservas" data-list="reservas.listar" data-id-field="id_reserva" data-autoload data-state="loading" aria-labelledby="w-reservas-titulo">
+      <div class="o-crud__cabeza">
+        <div>
+          <h2 id="w-reservas-titulo">Reservas recientes</h2>
+          <p><span class="o-crud__total" data-role="total">0</span> registros</p>
+        </div>
+        <div class="o-crud__acciones"><a class="a-btn a-btn--texto" href="/HTML/Worker_Dashboard/reservas.html">Ver todas</a></div>
+      </div><form data-filter hidden><input type="hidden" name="limit" value="5"></form>
+      <div data-estado-vista="loading" aria-hidden="true"><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--corta"></span></div>
+      <div data-estado-vista="empty" class="m-vacio"><p class="m-vacio__titulo">Sin registros</p><p class="m-vacio__texto">Sin registros por ahora.</p></div>
+      <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
+      <div class="m-tabla m-tabla--apilable">
+        <table>
+          <thead><tr><th scope="col" data-field="codigo">Código</th><th scope="col" data-field="cliente">Cliente</th><th scope="col" data-field="paquete">Paquete</th><th scope="col" data-field="valor_total" data-format="currency">Valor</th><th scope="col" data-field="estado" data-format="estado">Estado</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      
+    </section>
+      <section class="o-crud" id="w-paquetes" data-list="paquetes.listar" data-id-field="id_paquete" data-autoload data-state="loading" aria-labelledby="w-paquetes-titulo">
+      <div class="o-crud__cabeza">
+        <div>
+          <h2 id="w-paquetes-titulo">Paquetes publicados</h2>
+          <p><span class="o-crud__total" data-role="total">0</span> registros</p>
+        </div>
+        <div class="o-crud__acciones"></div>
+      </div><form data-filter hidden><input type="hidden" name="estado" value="publicado"><input type="hidden" name="limit" value="5"></form>
+      <div data-estado-vista="loading" aria-hidden="true"><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--corta"></span></div>
+      <div data-estado-vista="empty" class="m-vacio"><p class="m-vacio__titulo">Sin registros</p><p class="m-vacio__texto">Sin registros por ahora.</p></div>
+      <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
+      <div class="m-tabla m-tabla--apilable">
+        <table>
+          <thead><tr><th scope="col" data-field="nombre">Paquete</th><th scope="col" data-field="destino_principal">Destino</th><th scope="col" data-field="fecha_inicio" data-format="date">Salida</th><th scope="col" data-field="fecha_fin" data-format="date">Regreso</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      
+    </section>
+    </div>
+    <div class="o-resumen__columnas">
+      <section class="o-crud" id="w-itinerarios" data-list="itinerarios.listar" data-id-field="id_itinerario" data-autoload data-state="loading" aria-labelledby="w-itinerarios-titulo">
+      <div class="o-crud__cabeza">
+        <div>
+          <h2 id="w-itinerarios-titulo">Itinerarios</h2>
+          <p><span class="o-crud__total" data-role="total">0</span> registros</p>
+        </div>
+        <div class="o-crud__acciones"></div>
+      </div><form data-filter hidden><input type="hidden" name="limit" value="5"></form>
+      <div data-estado-vista="loading" aria-hidden="true"><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--corta"></span></div>
+      <div data-estado-vista="empty" class="m-vacio"><p class="m-vacio__titulo">Sin registros</p><p class="m-vacio__texto">Sin registros por ahora.</p></div>
+      <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
+      <div class="m-tabla m-tabla--apilable">
+        <table>
+          <thead><tr><th scope="col" data-field="nombre">Itinerario</th><th scope="col" data-field="tipo" data-format="estado">Tipo</th><th scope="col" data-field="fecha_inicio" data-format="date">Inicio</th><th scope="col" data-field="duracion_dias" data-format="number">Días</th><th scope="col" data-field="estado" data-format="estado">Estado</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      
+    </section>
+      <section class="o-crud" id="w-programaciones" data-list="programaciones.listar" data-id-field="id" data-autoload data-state="loading" aria-labelledby="w-programaciones-titulo">
+      <div class="o-crud__cabeza">
+        <div>
+          <h2 id="w-programaciones-titulo">Programación de transporte</h2>
+          <p><span class="o-crud__total" data-role="total">0</span> registros</p>
+        </div>
+        <div class="o-crud__acciones"></div>
+      </div>
+      <div data-estado-vista="loading" aria-hidden="true"><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--corta"></span></div>
+      <div data-estado-vista="empty" class="m-vacio"><p class="m-vacio__titulo">Sin registros</p><p class="m-vacio__texto">Sin registros por ahora.</p></div>
+      <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
+      <div class="m-tabla m-tabla--apilable">
+        <table>
+          <thead><tr></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      
+    </section>
+    </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

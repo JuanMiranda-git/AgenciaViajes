@@ -1,0 +1,66 @@
+/* Organism 13 · API console: the operation picker and request
+   form beside the normalized response. Admin only. */
+
+.o-consola {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-2xl);
+  align-items: start;
+}
+.o-consola__form { display: grid; gap: var(--space-md); }
+.o-consola__operacion {
+  display: grid;
+  gap: var(--space-2xs);
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border: var(--rule-hair) solid var(--color-rule);
+  font-size: var(--app-text-sm);
+}
+.o-consola__metodo { font-weight: var(--weight-medium); }
+.o-consola__ruta { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; overflow-wrap: anywhere; }
+.o-consola__respuesta {
+  position: sticky;
+  top: var(--space-lg); /* inside the dashboard work area, which is the scroller */
+  display: grid;
+  gap: var(--space-md);
+  min-width: 0;
+}
+.o-consola__estado {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.o-consola__estado dt { color: var(--color-muted); font-weight: var(--weight-regular); font-size: var(--app-text-sm); }
+.o-consola__estado dd { font-weight: var(--weight-medium); }
+.o-consola__json {
+  max-height: 32rem;
+  overflow: auto;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+.o-consola__cobertura {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: 0 var(--space-xl);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.o-consola__cobertura li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin: 0;
+  padding-block: var(--space-xs);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  font-size: var(--app-text-sm);
+}
+.o-consola__cobertura span:last-child { font-variant-numeric: lining-nums tabular-nums; }
+
+@media (max-width: 70rem) {
+  .o-consola { grid-template-columns: minmax(0, 1fr); }
+  .o-consola__respuesta { position: static; }
+}
+
+.o-consola__respuesta h2 { font-size: var(--app-text-2xl); max-width: none; }

@@ -1,0 +1,35 @@
+/* Molecule 01 · primary nav: one line, links in one weight
+   across states; the current page carries aria-current. */
+
+.m-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+.m-nav__lista {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.m-nav__lista li + li { margin-top: 0; }
+
+.m-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: var(--space-2xs);
+  color: inherit;
+  font-size: var(--text-md);
+  font-weight: var(--weight-regular);
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: var(--rule-ink) solid transparent;
+  transition: border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+.m-nav__link:hover { color: inherit; border-color: var(--color-gold); }
+.m-nav__link[aria-current="page"] { border-color: var(--color-gold); }
+.m-nav__link:active { opacity: 0.8; }

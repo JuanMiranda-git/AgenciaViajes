@@ -1,0 +1,39 @@
+/* Organism 09 · PQR: the four request types as a ruled
+   definition list beside the form (or the sign-in prompt). */
+
+.o-pqr {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-4xl);
+  align-items: start;
+}
+.o-pqr__tipos {
+  display: grid;
+  grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+  border-top: var(--rule-ink) solid var(--color-rule-ink);
+}
+.o-pqr__tipos dt,
+.o-pqr__tipos dd {
+  padding-block: var(--space-md);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+.o-pqr__tipos dt { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-title); line-height: 1.2; }
+.o-pqr__tipos dd { color: var(--color-ink-2); }
+/* The form sheet: matte surface, a 1px rule, an ink hairline on top */
+.o-pqr__caja {
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-2xl);
+  background: var(--color-surface);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-top: var(--rule-hair) solid var(--color-rule-ink);
+}
+
+@media (max-width: 60rem) {
+  .o-pqr { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .o-pqr__caja { padding: var(--space-lg); }
+}
+@media (max-width: 40rem) {
+  .o-pqr__tipos { grid-template-columns: minmax(0, 1fr); }
+  .o-pqr__tipos dt { border-bottom: 0; padding-bottom: 0; }
+}

@@ -1,0 +1,18 @@
+/* Atom 07 · avatar: the user's initials on the gold seal.
+   Square, like every Loom surface. */
+
+.a-avatar {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  background: var(--color-gold);
+  color: var(--color-field);
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: var(--text-sm);
+  line-height: 1;
+}
+.a-avatar:empty::before { content: "TO"; }
+.a-avatar--grande { width: 64px; height: 64px; font-size: var(--text-lg); }

@@ -1,0 +1,77 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "shape": "editorial-12-column",
+  "theme": "custom: quiet luxury (user brief)",
+  "axes": "light/high-contrast-serif/cool",
+  "hero": "marquee: the branded airplane through the headline, kept; a hairline foot row",
+  "nav": "edge-aligned matte midnight bar, quiet links, ghost session buttons behind a 1px rule",
+  "footer": "letter close on deep midnight, links as a ruled three-column index",
+  "imagery": "user photos gallery-framed at 16:9 and 4:5; magazine spread of three 4:5 plates on Nosotros; Cartagena aerial in a 7/5 feature with a spec sheet",
+  "photos": [
+   "img/optimizadas/cartagenaColombia.jpg",
+   "img/optimizadas/cartagenaMujer.jpg",
+   "img/optimizadas/parisMujer.jpg",
+   "img/optimizadas/romaItalia.jpg",
+   "img/optimizadas/kyotoJapon.jpg",
+   "img/optimizadas/rioBrasil.jpg"
+  ],
+  "entry": "index.html",
+  "fingerprint": "quiet-luxury-folios-hairlines-search-bar",
+  "sections": [
+   "hero",
+   "weather search bar",
+   "package index",
+   "Cartagena feature",
+   "four steps",
+   "account close"
+  ],
+  "signature": "the airplane through the headline, then the compartmentalised weather search bar",
+  "waived": [
+   "1"
+  ],
+  "prompt": "travel agency site for booking Colombian packages, restyled to quiet luxury with a travel-magazine touch",
+  "date": "2026-12-06"
+ },
+ {
+  "shape": "marquee-hero",
+  "theme": "loom",
+  "axes": "light/high-contrast-serif/chromatic-indigo",
+  "hero": "marquee: headline with the branded airplane flying between the two lines, midnight field",
+  "nav": "plan-required header: Inicio, Destinos dropdown, Nosotros dropdown, session area",
+  "footer": "letter close on midnight: Te esperamos a bordo.",
+  "imagery": "user photos (Cartagena full-bleed, Cartagena portrait close); type-led package rows; editorial international photos on Nosotros",
+  "photos": [
+   "img/optimizadas/cartagenaColombia.jpg",
+   "img/optimizadas/cartagenaMujer.jpg",
+   "img/optimizadas/parisMujer.jpg",
+   "img/optimizadas/romaItalia.jpg",
+   "img/optimizadas/kyotoJapon.jpg",
+   "img/optimizadas/rioBrasil.jpg"
+  ],
+  "entry": "index.html",
+  "fingerprint": "tours-out-here-colombian-dfb2·54dc4c0c·2026-12-05·r0",
+  "sections": [
+   "hero",
+   "clima band",
+   "proximas salidas index",
+   "full-bleed Cartagena",
+   "cuatro pasos",
+   "close split with CTA",
+   "footer letter"
+  ],
+  "signature": "airplane passing through the headline; weather scene keyed by data-weather",
+  "waived": [
+   "gate1 Playfair Display kept as brand display face",
+   "56 sticky header vs dashboard shell never share a page",
+   "F7 round shapes in decorative weather scene",
+   "F15 column gaps vary between editorial and app scales",
+   "brand variables live in atom a01-root.css (plan forbids a token layer)"
+  ],
+  "prompt": "Tours Out Here travel agency frontend from FRONTEND_IMPLEMENTATION_PLAN.md",
+  "date": "2026-12-05",
+  "mode": "build"
+ }
+]

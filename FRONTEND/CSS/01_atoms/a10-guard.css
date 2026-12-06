@@ -1,0 +1,6 @@
+/* Atom 10 · access-gate state. The session controller writes
+   data-sesion="invitado|autenticado" on <html>; these rules only
+   decide which session controls exist on screen. No visual design. */
+
+html:not([data-sesion="autenticado"]) [data-solo="autenticado"] { display: none !important; }
+html[data-sesion="autenticado"] [data-solo="invitado"] { display: none !important; }

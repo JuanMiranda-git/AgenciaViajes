@@ -1,0 +1,110 @@
+/* Molecule 03 · hero composition: the branded airplane flying
+   through the headline. The real <h1> stays selectable; an
+   aria-hidden copy of the same words, clipped to its lower
+   half, sits in front of the airplane so the plane passes
+   between the two lines. CSS only. */
+
+.m-hero {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.m-hero__pila {
+  display: grid;
+  align-items: center;
+  isolation: isolate;
+  padding-block-end: calc(var(--space-3xl) * 1.5);
+}
+.m-hero__pila > * { grid-area: 1 / 1; }
+
+.m-hero__titulo,
+.m-hero__frente {
+  max-width: none;
+  font-size: clamp(3rem, 7.4vw, 7.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: var(--color-field-ink);
+}
+.m-hero__titulo { z-index: 1; }
+
+.m-hero__frente {
+  z-index: 3;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+  clip-path: inset(52% 0 0 0);
+  pointer-events: none;
+  user-select: none;
+}
+
+.m-hero__avion {
+  z-index: 2;
+  justify-self: end;
+  align-self: end;
+  width: min(62%, 860px);
+  height: auto;
+  margin-block-end: -9%;
+  transform: translate(0, 0) rotate(0);
+  animation: m-hero-vuelo 1.6s var(--ease-out) 0.15s both;
+  pointer-events: none;
+}
+
+@keyframes m-hero-vuelo {
+  from { opacity: 0; transform: translate(42%, 22%) rotate(4deg); }
+  35% { opacity: 1; }
+  to { opacity: 1; transform: translate(0, 0) rotate(0); }
+}
+
+/* The foot of the hero: a hairline, the sentence on the left
+   columns, the actions on the right ones */
+.m-hero__pie {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  gap: var(--space-xl) var(--gap-columns);
+  padding-top: var(--space-lg);
+  border-top: var(--rule-hair) solid var(--color-field-rule);
+}
+.m-hero__lede {
+  max-width: 44ch;
+  font-size: var(--text-lead);
+  line-height: 1.45;
+  color: var(--color-field-muted);
+}
+.m-hero__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-xl);
+}
+.m-hero__acciones .a-enlace { color: var(--color-field-ink); }
+.m-hero__acciones .a-enlace:hover { color: var(--color-field-ink); text-decoration-color: var(--color-gold); }
+.m-hero__acciones :focus-visible { outline-color: var(--color-focus-on-field); }
+
+@media (max-width: 60rem) {
+  /* Narrow screens: no overlap. The headline reads first and the
+     airplane flies in below it. */
+  .m-hero__pila { padding-block-end: 0; }
+  .m-hero__pila > * { grid-area: auto; }
+  .m-hero__frente { display: none; }
+  .m-hero__avion { width: 100%; margin: 0; justify-self: center; }
+  .m-hero__pie { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .m-hero__acciones { justify-content: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-hero__avion { animation: none; opacity: 1; transform: none; }
+}
+
+/* The hero fills the first screen under the header and only it */
+.m-hero--portada {
+  min-height: calc(100dvh - var(--header-h) - var(--space-2xl) * 2);
+  align-content: center;
+}
+@media (max-width: 60rem) {
+  .m-hero--portada { min-height: 0; }
+}

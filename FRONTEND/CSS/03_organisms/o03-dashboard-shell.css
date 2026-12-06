@@ -1,0 +1,136 @@
+/* Organism 03 · dashboard shell shared by the three panels:
+   midnight sidebar (role-filtered links), top bar with title,
+   user, role and logout, and the work area. From 60rem the shell
+   is one screen tall: the sidebar and the bar stay where they are
+   and only the work area scrolls, so nothing needs to be sticky.
+   Under 60rem the page flows and the sidebar folds behind a
+   CSS-only toggle. */
+
+.o-panel {
+  display: grid;
+  grid-template-columns: var(--sidebar) minmax(0, 1fr);
+  min-height: 100dvh;
+  font-size: var(--app-text-md);
+}
+
+.o-panel__toggle { position: absolute; opacity: 0; width: 0; height: 0; }
+
+.o-panel__lateral {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  overflow-y: auto;
+  padding: var(--space-xl) var(--space-lg);
+  background: var(--color-field);
+  color: var(--color-field-ink);
+  border-inline-end: var(--rule-hair) solid var(--color-field-rule);
+}
+.o-panel__lateral :focus-visible { outline-color: var(--color-focus-on-field); }
+
+.o-panel__marca {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: inherit;
+  text-decoration: none;
+}
+.o-panel__marca:hover { color: var(--color-gold); }
+.o-panel__area { display: block; font-size: var(--app-text-sm); color: var(--color-field-muted); }
+
+.o-panel__nav ul { list-style: none; margin: 0; padding: 0; }
+.o-panel__nav li + li { margin-top: 0; }
+.o-panel__grupo + .o-panel__grupo { margin-top: var(--space-xl); }
+.o-panel__grupo-titulo { display: block; padding-bottom: var(--space-xs); margin-bottom: var(--space-2xs); font-size: var(--app-text-sm); color: var(--color-field-muted); border-bottom: var(--rule-hair) solid var(--color-field-rule); }
+.o-panel__nav a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: var(--space-xs) var(--space-sm);
+  margin-inline: calc(var(--space-sm) * -1);
+  color: var(--color-field-ink);
+  text-decoration: none;
+  border-inline-start: var(--rule-ink) solid transparent;
+  transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+.o-panel__nav a:hover { background: var(--color-field-2); color: var(--color-field-ink); }
+.o-panel__nav a[aria-current="page"] {
+  background: var(--color-field-2);
+  color: var(--color-field-ink);
+  border-color: var(--color-gold);
+  font-weight: var(--weight-medium);
+}
+
+.o-panel__lateral-pie { margin-top: auto; font-size: var(--app-text-sm); color: var(--color-field-muted); }
+.o-panel__lateral-pie a { color: var(--color-field-ink); }
+
+.o-panel__trabajo { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; }
+
+.o-panel__barra {
+  position: relative;
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  min-height: var(--header-h);
+  padding-inline: var(--space-2xl);
+  background: var(--color-paper);
+  border-bottom: var(--rule-hair) solid var(--color-rule-ink);
+}
+.o-panel__titulo { font-size: var(--app-text-2xl); max-width: none; }
+.o-panel__usuario {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-width: 0;
+}
+.o-panel__quien { display: grid; line-height: 1.25; text-align: end; min-width: 0; }
+.o-panel__quien strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.o-panel__quien small { font-weight: var(--weight-regular); }
+
+.o-panel__contenido {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3xl);
+  width: 100%;
+  max-width: var(--container);
+  padding: var(--space-2xl) var(--space-2xl) var(--space-3xl);
+}
+.o-panel__intro { max-width: 70ch; color: var(--color-ink-2); }
+
+@media (min-width: 60.0625rem) {
+  .o-panel { height: 100dvh; min-height: 0; overflow: hidden; }
+  .o-panel__lateral { height: 100dvh; }
+  .o-panel__trabajo { height: 100dvh; }
+  /* The work area is the scroller; its padding keeps the content
+     inside the capped container while the scrollbar sits at the
+     screen edge */
+  .o-panel__contenido {
+    max-width: none;
+    overflow-y: auto;
+    padding-inline: max(var(--space-2xl), calc((100% - var(--container)) / 2));
+    scroll-padding-top: var(--space-xl);
+  }
+}
+
+.o-panel__abrir { display: none; }
+
+@media (max-width: 60rem) {
+  .o-panel { grid-template-columns: minmax(0, 1fr); }
+  .o-panel__lateral { height: auto; padding: var(--space-md) var(--space-lg); gap: var(--space-md); border-inline-end: 0; }
+  .o-panel__cabeza-movil { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); }
+  .o-panel__abrir {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: var(--weight-strong);
+    cursor: pointer;
+  }
+  .o-panel__toggle:focus-visible ~ .o-panel__lateral .o-panel__abrir { outline: 2px solid var(--color-focus-on-field); }
+  .o-panel__nav, .o-panel__lateral-pie { display: none; }
+  .o-panel__toggle:checked ~ .o-panel__lateral .o-panel__nav,
+  .o-panel__toggle:checked ~ .o-panel__lateral .o-panel__lateral-pie { display: block; }
+  .o-panel__barra { padding-inline: var(--space-lg); flex-wrap: wrap; padding-block: var(--space-sm); }
+  .o-panel__quien { text-align: start; }
+  .o-panel__contenido { padding: var(--space-lg); gap: var(--space-2xl); }
+}

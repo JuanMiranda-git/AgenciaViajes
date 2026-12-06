@@ -1,0 +1,77 @@
+/* Organism 02 · footer, a letter close on deep midnight: the
+   sign-off set large on the left columns, the signature on the
+   right, a gold hairline, then the links as a ruled index in three
+   columns and the legal line. Matte, solid, no boxes. */
+
+.o-pie {
+  padding-block: var(--space-4xl) var(--space-xl);
+  background: var(--color-field-deep);
+  color: var(--color-field-ink);
+}
+.o-pie :focus-visible { outline-color: var(--color-focus-on-field); }
+
+.o-pie__carta {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap-columns);
+  align-items: end;
+  padding-bottom: var(--space-2xl);
+  border-bottom: var(--rule-hair) solid var(--color-gold);
+}
+.o-pie__despedida {
+  grid-column: 1 / 8;
+  max-width: 18ch;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: var(--text-display-s);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+.o-pie__firma { grid-column: 9 / 13; display: flex; align-items: center; gap: var(--space-md); justify-self: end; }
+.o-pie__firma p { color: var(--color-field-muted); }
+.o-pie__firma .a-wordmark { color: var(--color-field-ink); }
+
+.o-pie__enlaces {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--gap-columns);
+  padding-block: var(--space-xl) var(--space-2xl);
+  list-style: none;
+  margin: 0;
+  padding-inline: 0;
+}
+.o-pie__enlaces li { margin: 0; border-bottom: var(--rule-hair) solid var(--color-field-rule); }
+.o-pie__enlaces li + li { margin-top: 0; }
+.o-pie__enlaces a {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  color: var(--color-field-ink);
+  text-decoration: none;
+  transition: color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+}
+.o-pie__enlaces a:hover { color: var(--color-gold); transform: translateX(var(--nudge)); }
+
+.o-pie__legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-md);
+  font-size: var(--text-sm);
+  color: var(--color-field-muted);
+}
+.o-pie__legal a { color: inherit; }
+.o-pie__legal a:hover { color: var(--color-gold); text-decoration-color: var(--color-gold); }
+
+@media (max-width: 60rem) {
+  .o-pie { padding-top: var(--space-3xl); }
+  .o-pie__despedida, .o-pie__firma { grid-column: 1 / -1; justify-self: start; }
+  .o-pie__enlaces { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 40rem) {
+  .o-pie__enlaces { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .o-pie__enlaces a:hover { transform: none; }
+}

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tours Out Here | Viajes increíbles a precios creíbles</title>
+  <meta name="description" content="Paquetes de viaje por Colombia con fechas, precio base y cupos publicados, y el pronóstico del clima de cada destino.">
+  <meta name="theme-color" content="#000338">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/playfair-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ebgaramond-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/CSS/01_atoms/a01-root.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a02-typography.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a03-buttons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a04-forms.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a05-badges.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a06-icons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a07-avatars.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a08-skeletons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a09-dividers.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a10-guard.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m01-nav.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m02-dropdown.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m03-hero.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m04-weather-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m05-package-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m06-search-filters.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m07-form-field.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m08-data-table.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m09-pagination.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m10-alert.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m11-modal.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m12-tabs.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m13-stat-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m14-empty-state.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m15-breadcrumb.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o01-site-header.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o02-site-footer.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o03-dashboard-shell.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o04-card-grid.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o05-crud-panel.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o06-auth-panel.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o07-weather-section.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o08-featured-packages.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o09-pqr-section.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o10-dashboard-overview.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o11-itinerary-timeline.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o12-notification-list.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o13-api-console.css">
+  <script type="module" src="/HTML/JavaScript_Fetch/pages/home.page.js"></script>
+</head>
+<body>
+<a class="a-saltar" href="#contenido">Saltar al contenido</a>
+<header class="o-cabecera">
+  <div class="o-contenedor o-cabecera__barra">
+    <a class="o-cabecera__marca" href="/index.html" aria-label="Tours Out Here, inicio">
+      <img class="a-marca" src="/img/favicon.svg" alt="" width="36" height="36">
+      <span class="a-wordmark">Tours Out Here</span>
+    </a>
+    <input class="o-cabecera__toggle" type="checkbox" id="menu-sitio" aria-label="Mostrar el menú">
+    <label class="o-cabecera__abrir" for="menu-sitio" aria-hidden="true">Menú</label>
+    <div class="o-cabecera__menu">
+      <nav class="m-nav" aria-label="Principal">
+        <ul class="m-nav__lista">
+          <li><a class="m-nav__link" href="/index.html" aria-current="page">Inicio</a></li>
+          <li>
+            <details class="m-dropdown">
+              <summary>Destinos</summary>
+              <ul class="m-dropdown__panel">
+                <li><a href="/HTML/Main/catalogo.html">Catálogo</a></li>
+                <li><a href="/HTML/Main/paquetes.html">Paquetes</a></li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="m-dropdown">
+              <summary>Nosotros</summary>
+              <ul class="m-dropdown__panel">
+                <li><a href="/HTML/Main/nosotros.html">Sobre nosotros</a></li>
+                <li><a href="/HTML/Main/proveedores.html">Proveedores</a></li>
+                <li><a href="/HTML/Main/pqr.html">PQR</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+      <div class="o-cabecera__sesion">
+        <a class="a-btn--texto a-btn" href="/HTML/Login/login.html" data-solo="invitado">Iniciar sesión</a>
+        <a class="a-btn a-btn--sobre-campo a-btn--compacto" href="/HTML/Login/registro.html" data-solo="invitado">Registrarme</a>
+        <span class="o-cabecera__usuario" data-solo="autenticado">
+          <strong data-sesion-nombre></strong>
+          <small data-sesion-rol></small>
+        </span>
+        <a class="a-btn a-btn--sobre-campo a-btn--compacto" href="/HTML/Login/login.html" data-sesion-panel data-solo="autenticado">Mi panel</a>
+        <button class="o-cabecera__salir" type="button" data-action="logout" data-solo="autenticado">Cerrar sesión</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="contenido">
+  <section class="o-seccion o-seccion--campo o-seccion--portada" aria-labelledby="hero-titulo">
+    <div class="o-contenedor m-hero m-hero--portada">
+      <div class="m-hero__pila">
+        <h1 class="m-hero__titulo" id="hero-titulo">Viajes increíbles a precios creíbles</h1>
+        <picture>
+          <source srcset="/img/optimizadas/avion-hero.webp" type="image/webp">
+          <img class="m-hero__avion" src="/img/optimizadas/avion-hero.png" alt="" width="1306" height="514" fetchpriority="high">
+        </picture>
+        <p class="m-hero__frente" aria-hidden="true">Viajes increíbles a precios creíbles</p>
+      </div>
+      <div class="m-hero__pie">
+        <p class="m-hero__lede">Paquetes por Colombia con fecha de salida, precio base y cupos a la vista. Antes de reservar, revisa el pronóstico de tu destino.</p>
+        <div class="m-hero__acciones">
+          <a class="a-btn a-btn--sobre-campo" href="/HTML/Main/catalogo.html">Ver el catálogo</a>
+          <a class="a-enlace" href="#clima">Consultar el clima</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="o-seccion o-seccion--amplia o-seccion--banda" id="clima" aria-labelledby="clima-titulo">
+    <div class="o-contenedor o-clima o-clima--barra">
+      <div class="o-folio"><p class="a-folio">Cartagena, Salento, San Andrés y Medellín</p><p class="a-folio" aria-hidden="true">01 / 05</p></div>
+      <div class="o-clima__texto">
+        <h2 id="clima-titulo">El clima en tu destino</h2>
+        <p class="a-lead">Pronóstico diario de Open-Meteo para los destinos de nuestros paquetes.</p>
+        <form class="o-clima__form m-barra" id="form-clima" novalidate>
+          <div class="m-campo">
+            <label class="a-label" for="clima-destino">Destino</label>
+            <select class="a-select" id="clima-destino" name="destino">
+              <option value="Cartagena">Cartagena</option>
+              <option value="Salento">Salento</option>
+              <option value="San Andrés">San Andrés</option>
+              <option value="Medellín">Medellín</option>
+            </select>
+          </div>
+          <div class="o-clima__fechas">
+            <div class="m-campo">
+              <label class="a-label" for="clima-desde">Desde</label>
+              <input class="a-input" type="date" id="clima-desde" name="startDate" required>
+            </div>
+            <div class="m-campo">
+              <label class="a-label" for="clima-hasta">Hasta <span class="a-label__opcional">(opcional)</span></label>
+              <input class="a-input" type="date" id="clima-hasta" name="endDate">
+            </div>
+          </div>
+          <button class="a-btn" type="submit">Consultar el pronóstico</button>
+        </form>
+      </div>
+      <div class="m-clima" id="clima-tarjeta" data-state="idle" aria-live="polite" aria-busy="false">
+          <div class="m-clima__escena" aria-hidden="true">
+            <span class="m-clima__sol"></span>
+            <span class="m-clima__nube m-clima__nube--1"></span>
+            <span class="m-clima__nube m-clima__nube--2"></span>
+            <span class="m-clima__niebla"><i></i><i></i><i></i></span>
+            <span class="m-clima__gotas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="m-clima__copos"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="m-clima__destello"></span>
+            <span class="m-clima__duda"></span>
+          </div>
+          <div class="m-clima__cuerpo">
+            <div data-solo-estado="idle">
+              <p class="m-clima__condicion">Elige un destino y una fecha.</p>
+              <p class="m-clima__nota">El pronóstico de Open-Meteo cubre los próximos 16 días.</p>
+            </div>
+            <div data-solo-estado="loading" aria-hidden="true">
+              <span class="a-skeleton a-skeleton--titulo"></span>
+              <span class="a-skeleton a-skeleton--linea"></span>
+              <span class="a-skeleton a-skeleton--corta"></span>
+            </div>
+            <div data-solo-estado="ready">
+              <p class="m-clima__lugar"><span data-clima="lugar"></span>, <span data-clima="fecha"></span></p>
+              <p class="m-clima__temp"><span data-clima="max"></span> <span class="m-clima__min" data-clima="min"></span></p>
+              <p class="m-clima__condicion" data-clima="condicion"></p>
+              <p class="m-clima__nota" data-clima="nota"></p>
+              <p class="m-clima__aviso" data-clima="aviso"></p>
+              <dl class="m-clima__datos">
+                <div><dt>Probabilidad de lluvia</dt><dd data-clima="probabilidad"></dd></div>
+                <div><dt>Precipitación</dt><dd data-clima="precipitacion"></dd></div>
+                <div><dt>Viento máximo</dt><dd data-clima="viento"></dd></div>
+              </dl>
+              <ol class="m-clima__dias" data-clima="dias" aria-label="Pronóstico por día"></ol>
+            </div>
+            <div data-solo-estado="unavailable">
+              <p class="m-clima__condicion">Todavía no hay pronóstico para esas fechas.</p>
+              <p class="m-clima__nota" data-clima="motivo"></p>
+              <p class="m-clima__nota" data-clima="recomendada"></p>
+            </div>
+            <div data-solo-estado="unsupported">
+              <p class="m-clima__condicion">No tenemos coordenadas para este destino.</p>
+              <p class="m-clima__nota">El clima está disponible para Cartagena, Salento, San Andrés y Medellín.</p>
+            </div>
+            <div data-solo-estado="error">
+              <p class="m-clima__condicion">No pudimos cargar el clima.</p>
+              <p class="m-clima__nota" data-clima="error"></p>
+              <p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="clima-reintentar">Reintentar</button></p>
+            </div>
+            <p class="m-clima__atribucion" data-clima="atribucion"></p>
+          </div>
+          <template data-clima="dia"><li><strong data-campo="fecha"></strong> <span data-campo="rango"></span> <span data-campo="condicion"></span></li></template>
+        </div>
+    </div>
+  </section>
+
+  <section class="o-seccion o-seccion--amplia" aria-labelledby="salidas-titulo">
+    <div class="o-contenedor">
+      <div class="o-folio"><p class="a-folio">Índice de paquetes publicados</p><p class="a-folio" aria-hidden="true">02 / 05</p></div>
+      <div class="o-cabeza">
+        <h2 id="salidas-titulo">Próximas salidas</h2>
+        <p class="a-lead">Cada paquete muestra su fecha de salida y su precio base. El detalle trae los servicios incluidos y el itinerario.</p>
+      </div>
+      <div class="o-paquetes" id="paquetes-inicio" data-state="loading" aria-live="polite">
+        <div data-estado-vista="loading" aria-hidden="true">
+          <span class="a-skeleton a-skeleton--titulo"></span>
+          <span class="a-skeleton a-skeleton--linea"></span>
+          <span class="a-skeleton a-skeleton--titulo"></span>
+          <span class="a-skeleton a-skeleton--linea"></span>
+        </div>
+        <div data-estado-vista="empty" class="m-vacio">
+          <p class="m-vacio__titulo">Sin paquetes</p>
+          <p class="m-vacio__texto">No hay paquetes publicados en este momento.</p>
+        </div>
+        <div data-estado-vista="error" class="m-vacio m-vacio--error">
+          <p class="m-vacio__titulo">No se pudo cargar el catálogo</p>
+          <p class="m-vacio__texto" data-role="estado-texto"></p>
+          <p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p>
+        </div>
+        <ul class="o-paquetes__lista" data-role="lista"></ul>
+        <template id="tpl-paquete">
+          <li class="m-paquete">
+            <div>
+              <p class="m-paquete__destino" data-campo="destino_principal"></p>
+              <h3 class="m-paquete__nombre"><a data-enlace data-campo="nombre"></a></h3>
+              <p class="m-paquete__descripcion" data-campo="descripcion"></p>
+            </div>
+            <dl class="m-paquete__ficha">
+              <dt>Salida</dt><dd data-campo="fecha_inicio" data-formato="date"></dd>
+              <dt>Regreso</dt><dd data-campo="fecha_fin" data-formato="date"></dd>
+              <dt>Tipo</dt><dd data-campo="tipo_destino" data-formato="estado"></dd>
+              <dt>Capacidad</dt><dd><span data-campo="capacidad_maxima" data-formato="number"></span> viajeros</dd>
+            </dl>
+            <div class="m-paquete__compra">
+              <p class="m-paquete__precio"><span data-campo="precio_base" data-formato="currency"></span><small>precio base</small></p>
+              <a class="a-btn a-btn--secundario a-btn--compacto" data-enlace>Ver el paquete</a>
+            </div>
+          </li>
+        </template>
+        
+      </div>
+      <p class="o-paquetes__pie"><a class="a-enlace" href="/HTML/Main/catalogo.html">Buscar en todo el catálogo</a></p>
+    </div>
+  </section>
+
+  <section class="o-seccion o-seccion--sin-fondo-superior" aria-labelledby="cartagena-titulo">
+    <div class="o-contenedor">
+      <div class="o-folio"><p class="a-folio">10,39° N, 75,48° W</p><p class="a-folio" aria-hidden="true">03 / 05</p></div>
+      <div class="o-dividido o-dividido--desfase">
+        <figure class="o-foto o-foto--panoramica">
+          <div class="o-foto__marco"><img src="/img/optimizadas/cartagenaColombia.jpg" alt="Vista aérea de los tejados del centro de Cartagena frente al mar Caribe" width="1400" height="1008" loading="lazy" decoding="async"></div>
+          <figcaption><span>Cartagena, Colombia</span><span>CTG</span></figcaption>
+        </figure>
+        <div class="o-relato">
+          <h2 id="cartagena-titulo">Cartagena</h2>
+          <p>La ciudad amurallada frente al mar Caribe. Revisa su pronóstico antes de reservar.</p>
+          <dl class="o-ficha">
+            <dt>Región</dt><dd>Caribe colombiano</dd>
+            <dt>Aeropuerto</dt><dd>Rafael Núñez, CTG</dd>
+            <dt>Pronóstico</dt><dd><a class="a-enlace" href="#clima">Open-Meteo, 16 días</a></dd>
+          </dl>
+          <p><a class="a-enlace" href="/HTML/Main/catalogo.html">Ver el catálogo</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="o-seccion o-seccion--amplia" aria-labelledby="pasos-titulo">
+    <div class="o-contenedor">
+      <div class="o-folio"><p class="a-folio" aria-hidden="true">04 / 05</p></div>
+      <div class="o-cabeza o-cabeza--simple">
+        <h2 id="pasos-titulo">Cuatro pasos hasta tu reserva</h2>
+      </div>
+      <ol class="o-pasos">
+        <li><h3>Elige el paquete</h3><p>Filtra el catálogo por destino, fechas o precio máximo.</p></li>
+        <li><h3>Revisa el clima</h3><p>Consulta el pronóstico de las fechas del viaje cuando esté disponible.</p></li>
+        <li><h3>Crea tu cuenta</h3><p>Regístrate como cliente con tu documento y tu correo.</p></li>
+        <li><h3>Reserva</h3><p>Indica los pasajeros desde tu panel y sigue el estado de la reserva.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="o-seccion o-seccion--amplia o-seccion--banda" aria-labelledby="cierre-titulo">
+    <div class="o-contenedor">
+    <div class="o-folio"><p class="a-folio">Cuenta de cliente</p><p class="a-folio" aria-hidden="true">05 / 05</p></div>
+    <div class="o-dividido o-dividido--invertido o-dividido--centro">
+      <figure class="o-foto o-foto--retrato">
+        <div class="o-foto__marco"><img src="/img/optimizadas/cartagenaMujer.jpg" alt="Viajera en una calle colonial de Cartagena, con la torre de una iglesia al fondo" width="900" height="1125" loading="lazy" decoding="async"></div>
+        <figcaption>Cartagena, Colombia</figcaption>
+      </figure>
+      <div class="o-prosa">
+        <h2 id="cierre-titulo">Tu próximo viaje empieza con una cuenta</h2>
+        <p>Con tu cuenta de cliente reservas, descargas el informe de tu reserva, radicas peticiones o quejas y calificas el viaje al volver.</p>
+        <p data-solo="invitado"><a class="a-btn" href="/HTML/Login/registro.html">Crear mi cuenta</a> <a class="a-btn a-btn--texto" href="/HTML/Login/login.html">Ya tengo cuenta</a></p>
+        <p data-solo="autenticado"><a class="a-btn" href="/HTML/Login/login.html" data-sesion-panel>Ir a mi panel</a></p>
+      </div>
+    </div>
+    </div>
+  </section>
+</main>
+<footer class="o-pie">
+  <div class="o-contenedor">
+    <div class="o-pie__carta">
+      <p class="o-pie__despedida">Te esperamos a bordo.</p>
+      <div class="o-pie__firma">
+        <img class="a-marca a-marca--grande" src="/img/favicon.svg" alt="" width="36" height="36">
+        <div>
+          <p class="a-wordmark">Tours Out Here</p>
+          <p>Agencia de viajes</p>
+        </div>
+      </div>
+    </div>
+    <ul class="o-pie__enlaces">
+      <li><a href="/HTML/Main/catalogo.html">Catálogo</a></li>
+      <li><a href="/HTML/Main/paquetes.html">Paquetes</a></li>
+      <li><a href="/HTML/Main/nosotros.html">Sobre nosotros</a></li>
+      <li><a href="/HTML/Main/proveedores.html">Proveedores</a></li>
+      <li><a href="/HTML/Main/pqr.html">PQR</a></li>
+      <li><a href="/HTML/Login/login.html">Iniciar sesión</a></li>
+    </ul>
+    <div class="o-pie__legal">
+      <p>© 2026 Tours Out Here.</p>
+      <p>Pronósticos del clima: <a href="https://open-meteo.com/">Open-Meteo</a>, licencia CC BY 4.0.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

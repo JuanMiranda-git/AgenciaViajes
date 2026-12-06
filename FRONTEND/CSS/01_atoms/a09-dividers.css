@@ -1,0 +1,12 @@
+/* Atom 09 · rules. One divider language, all 1px: a hairline in
+   the rule colour, an ink hairline, a gold seal hairline. */
+
+.a-rule {
+  display: block;
+  height: 0;
+  margin: 0;
+  border: 0;
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+.a-rule--tinta { border-top: var(--rule-hair) solid var(--color-rule-ink); }
+.a-rule--sello { border-top: var(--rule-hair) solid var(--color-gold); }

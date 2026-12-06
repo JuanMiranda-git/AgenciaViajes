@@ -1,0 +1,119 @@
+/* Organism 08 · package index (home, catalog, packages): the
+   ruled list of m-paquete rows with its four data states. */
+
+.o-paquetes { display: grid; min-width: 0; }
+.o-paquetes__lista { list-style: none; margin: 0; padding: 0; counter-reset: paquete; }
+.o-paquetes__lista > li + li { margin-top: 0; }
+.o-paquetes__pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-top: var(--space-xl);
+  border-top: var(--rule-hair) solid var(--color-rule-ink);
+}
+.o-paquetes[data-state="loading"] .o-paquetes__lista,
+.o-paquetes[data-state="empty"] .o-paquetes__lista,
+.o-paquetes[data-state="error"] .o-paquetes__lista { display: none; }
+
+/* Package detail */
+/* Package detail on the 12 columns: the story on 1 to 7, the
+   purchase sheet on 9 to 12, sticky under the header */
+.o-detalle-paquete {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-3xl) var(--gap-columns);
+  align-items: start;
+}
+.o-detalle-paquete__principal { grid-column: 1 / 8; display: grid; gap: var(--space-3xl); min-width: 0; }
+.o-detalle-paquete__principal > section { display: grid; gap: var(--space-xl); align-content: start; }
+.o-detalle-paquete__principal h2 { font-size: var(--text-section); }
+.o-detalle-paquete__lateral {
+  grid-column: 9 / 13;
+  position: sticky;
+  top: calc(var(--header-h) + var(--space-lg));
+  display: grid;
+  gap: var(--space-xl);
+}
+/* Purchase sheet: matte midnight, a 1px field rule, a gold
+   hairline over the price, the facts as ruled rows */
+.o-compra {
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-2xl) var(--space-xl);
+  background: var(--color-field);
+  color: var(--color-field-ink);
+  border: var(--rule-hair) solid var(--color-field-rule);
+  border-top: var(--rule-hair) solid var(--color-gold);
+  border-radius: var(--radius-card);
+}
+.o-compra :focus-visible { outline-color: var(--color-focus-on-field); }
+.o-compra__precio {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: var(--text-display-s);
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.o-compra__nota { color: var(--color-field-muted); }
+.o-compra dl { display: grid; grid-template-columns: auto minmax(0, 1fr); border-top: var(--rule-hair) solid var(--color-field-rule); }
+.o-compra dt, .o-compra dd { padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-field-rule); }
+.o-compra dt { padding-inline-end: var(--space-lg); font-weight: var(--weight-regular); color: var(--color-field-muted); }
+.o-compra dd { text-align: end; font-variant-numeric: lining-nums tabular-nums; }
+.o-compra [data-estado] { color: var(--color-gold); }
+.o-compra .a-btn { width: 100%; }
+
+/* What is included: a numbered, ruled list */
+.o-servicios {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: var(--rule-ink) solid var(--color-rule-ink);
+  counter-reset: servicio;
+}
+.o-servicios li {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  gap: var(--space-lg);
+  margin: 0;
+  padding-block: var(--space-lg);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  counter-increment: servicio;
+}
+.o-servicios li::before {
+  content: counter(servicio, decimal-leading-zero);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  font-variant-numeric: lining-nums tabular-nums;
+  padding-top: var(--space-3xs);
+}
+.o-servicios span:last-child { color: var(--color-muted); }
+
+@media (max-width: 60rem) {
+  .o-detalle-paquete { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); }
+  .o-detalle-paquete__principal, .o-detalle-paquete__lateral { grid-column: 1 / -1; }
+  .o-detalle-paquete__principal { gap: var(--space-3xl); }
+  .o-detalle-paquete__lateral { position: static; }
+}
+@media (max-width: 40rem) {
+  .o-servicios li { grid-template-columns: 2rem minmax(0, 1fr); }
+  .o-servicios li > :last-child { grid-column: 2; }
+}
+
+/* Catalogue: the result count sits on the ruled line under the bar */
+.o-resultados { margin-block: var(--space-xl) var(--space-sm); font-variant-numeric: lining-nums tabular-nums; }
+
+/* Detail masthead: the destination as a quiet line above the
+   title, the description as the lead, an ink rule under the block */
+.o-seccion--portada [data-estado-vista="ready"] {
+  padding-bottom: var(--space-2xl);
+  border-bottom: var(--rule-hair) solid var(--color-rule-ink);
+}
+.o-seccion--portada [data-estado-vista="ready"] > .m-paquete__destino {
+  font-size: var(--text-title);
+  color: var(--color-muted);
+  letter-spacing: 0;
+}
+.o-seccion--portada [data-estado-vista="ready"] > h1 { margin-top: var(--space-sm); font-size: var(--text-display); max-width: 18ch; }
+.o-seccion--portada [data-estado-vista="ready"] > .a-lead { margin-top: var(--space-lg); }

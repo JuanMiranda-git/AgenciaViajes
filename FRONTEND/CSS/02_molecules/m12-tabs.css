@@ -1,0 +1,55 @@
+/* Molecule 12 · CSS-only tabs. Radios stay in flow at zero size
+   (gate 53: no absolute top:0, so the page never jumps). Up to
+   six panels per tab set.
+   <div class="m-tabs">
+     <input type="radio" name="t" id="t1" checked><label for="t1">…</label>
+     …
+     <div class="m-tabs__panel">…</div> (same order as the radios) */
+
+.m-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  column-gap: var(--space-xl);
+}
+.m-tabs > input[type="radio"] {
+  width: 0;
+  height: 0;
+  margin: 0;
+  opacity: 0;
+  appearance: none;
+}
+.m-tabs > label {
+  order: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: var(--space-xs);
+  font-weight: var(--weight-regular);
+  color: var(--color-muted);
+  white-space: nowrap;
+  cursor: pointer;
+  border-bottom: var(--rule-ink) solid transparent;
+  transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+}
+.m-tabs > label:hover { color: var(--color-ink); }
+.m-tabs > input:checked + label { color: var(--color-ink); border-color: var(--color-ink); }
+.m-tabs > input:focus-visible + label { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+.m-tabs__panel {
+  order: 1;
+  display: none;
+  flex-basis: 100%;
+  padding-top: var(--space-xl);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+.m-tabs > input:nth-of-type(1):checked ~ .m-tabs__panel:nth-of-type(1),
+.m-tabs > input:nth-of-type(2):checked ~ .m-tabs__panel:nth-of-type(2),
+.m-tabs > input:nth-of-type(3):checked ~ .m-tabs__panel:nth-of-type(3),
+.m-tabs > input:nth-of-type(4):checked ~ .m-tabs__panel:nth-of-type(4),
+.m-tabs > input:nth-of-type(5):checked ~ .m-tabs__panel:nth-of-type(5),
+.m-tabs > input:nth-of-type(6):checked ~ .m-tabs__panel:nth-of-type(6) { display: block; }
+
+@media (max-width: 40rem) {
+  .m-tabs { column-gap: var(--space-md); }
+}

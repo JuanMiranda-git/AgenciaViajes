@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const morgan = require('morgan');
+const path = require('path');
 
 const { rutaNoEncontrada, manejadorErrores } = require('../middlewares/errorHandler');
 
@@ -74,6 +75,14 @@ app.use('/api/v1', v1);
 
 // Open-Meteo (clima) — mantiene su prefijo propio
 app.use('/api/weather', require('../../open_meteo/routes/WeatherRoutes'));
+
+// ----------------------------------------------------------
+// Frontend estatico (FRONTEND/). Las paginas usan rutas absolutas
+// desde la raiz (/CSS/..., /HTML/...), por eso se sirven desde "/".
+// Va despues de la API para que /api/* nunca caiga aqui.
+// ----------------------------------------------------------
+const FRONTEND_DIR = path.resolve(__dirname, '../../../FRONTEND');
+app.use(express.static(FRONTEND_DIR, { index: 'index.html', extensions: ['html'] }));
 
 // ----------------------------------------------------------
 // Ruta no encontrada y manejador global de errores

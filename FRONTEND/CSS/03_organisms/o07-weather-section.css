@@ -1,0 +1,49 @@
+/* Organism 07 · weather section: the destination and date search
+   and the forecast card. On the home page (.o-clima--barra) it is
+   the calm data band after the hero: the head on the 12 columns,
+   the compartmentalised search bar across the container, the card
+   under it as a ruled band. */
+
+.o-clima {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-3xl);
+  align-items: start;
+}
+.o-clima__texto { display: grid; gap: var(--space-lg); }
+.o-clima__texto h2 { max-width: 14ch; }
+.o-clima__form { display: grid; gap: var(--space-md); }
+.o-clima__fechas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
+.o-clima__form .a-btn { justify-self: start; }
+
+/* Home: head, bar, card, one under the other on the 12 columns */
+.o-clima--barra {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0 var(--gap-columns);
+}
+.o-clima--barra > .o-folio { grid-column: 1 / -1; }
+.o-clima--barra .o-clima__texto { display: contents; }
+.o-clima--barra .o-clima__texto h2 { grid-column: 1 / 8; max-width: 16ch; align-self: end; }
+.o-clima--barra .o-clima__texto .a-lead { grid-column: 9 / 13; align-self: end; }
+.o-clima--barra .o-clima__form { grid-column: 1 / -1; margin-block: var(--space-2xl) var(--space-3xl); }
+.o-clima__form.m-barra { display: flex; gap: 0; }
+.o-clima--barra .m-clima { grid-column: 1 / -1; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--space-xl) var(--gap-columns); }
+
+.o-clima--compacto { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+.o-clima--compacto .m-clima { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+.o-clima--compacto .m-clima__escena { width: 6.5rem; }
+.o-clima--compacto .m-clima__temp { font-size: var(--text-section); }
+.o-clima--compacto .m-clima__datos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+@media (max-width: 60rem) {
+  .o-clima { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .o-clima--barra { gap: var(--space-md) 0; }
+  .o-clima--barra > *, .o-clima--barra .o-clima__texto h2, .o-clima--barra .o-clima__texto .a-lead,
+  .o-clima--barra .o-clima__form, .o-clima--barra .m-clima { grid-column: 1 / -1; }
+  .o-clima--barra .o-clima__form { margin-block: var(--space-lg) var(--space-xl); }
+  .o-clima--barra .m-clima { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 40rem) {
+  .o-clima__fechas { grid-template-columns: minmax(0, 1fr); }
+  .o-clima--compacto .m-clima__datos { grid-template-columns: minmax(0, 1fr); }
+}
