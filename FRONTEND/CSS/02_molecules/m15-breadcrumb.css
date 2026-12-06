@@ -1,0 +1,18 @@
+/* Molecule 15 · breadcrumb: one line, slash separators drawn
+   by CSS, the current page unlinked. */
+
+.m-migas ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+.m-migas li + li { margin-top: 0; }
+.m-migas li + li::before { content: "/"; margin-inline-end: var(--space-xs); color: var(--color-rule); }
+.m-migas a { color: inherit; white-space: nowrap; }
+.m-migas a:hover { color: var(--color-accent); }
+.m-migas [aria-current="page"] { color: var(--color-ink); white-space: nowrap; }

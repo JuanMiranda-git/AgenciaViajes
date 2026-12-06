@@ -1,0 +1,242 @@
+/* Hallmark · redesign: full (style layer only; content and wiring kept) · direction: custom, Quiet Luxury with a travel-magazine touch (user brief, frontend_prompt.md) · genre: editorial · brand colourway kept (img/Paleta.png) plus the four supporting tones of the brief · job: book · v2.0.0
+ * shape: editorial 12-column grid, asymmetric 7/5 and 5/7 splits, offset narrative columns · hero: Corridor, the branded airplane crossing the headline (kept) · nav: edge-aligned matte midnight bar, quiet links · footer: letter close on deep midnight with a ruled link index · imagery: the user's photographs, gallery-framed 4:5, 16:9 and 21:9, square edges · signature: the airplane through "Viajes increíbles a precios creíbles", then the ruled weather search bar
+ * surfaces: solid matte paper and midnight, 0 radius on frames, 2px on controls, 1px hairlines instead of shadows · motion: cubic-bezier(0.22, 1, 0.36, 1), 250 to 350ms, colour and 4px transforms only · contrast: pass · fold: pass */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, the package rows have no photographs of their own (the API sends none); carried by numbering, the spec sheet and the price set as the figure */
+/* Hallmark · waive 1 · guard: pre-flight brand faces · Playfair Display is the saturated display face, kept because the Tours Out Here brand reference names it */
+/* Hallmark · answered F4 · .a-btn--sobre-campo appears only on the midnight field and .a-btn only on paper, so each surface carries one filled primary */
+/* Hallmark · answered F7 · the round radius is on the aria-hidden weather drawing (sun, clouds, fog, drops, flakes), not on boxes or media */
+/* Hallmark · answered F15 · the editorial grid keeps one gutter (--gap-columns, 32px); the wider gaps belong to the 5/7 PQR, API console and dashboard pairs, a deliberate second scale for app screens */
+
+/* ==========================================================
+   Atom 00 · brand variables and fonts
+   Brand variables live inside this atom to satisfy the
+   three-layer rule (no token layer). Every other file reads
+   var(--...); no raw colour outside this block.
+   ========================================================== */
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/fonts/playfair-var.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/fonts/playfair-italic-var.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  src: url("/fonts/ebgaramond-var.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  src: url("/fonts/ebgaramond-italic-var.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Paper: the brand creams (#FDF6E4, #F5EEDB, #FFFDF7) */
+  --color-paper: oklch(97.4% 0.025 89);
+  --color-paper-2: oklch(95% 0.026 90);
+  --color-paper-3: oklch(90.5% 0.032 88);
+  --color-surface: oklch(99.4% 0.008 91);
+
+  /* Ink: medianoche #000338 */
+  --color-ink: oklch(16.2% 0.101 264);
+  --color-ink-2: oklch(27% 0.085 266);
+  --color-muted: oklch(44% 0.045 266);
+  --color-rule: oklch(86% 0.026 88);
+  --color-rule-strong: oklch(76% 0.03 88);
+  --color-rule-ink: oklch(16.2% 0.101 264);
+
+  /* Signal: primario #2000B8, indigo #312378 */
+  --color-accent: oklch(36.4% 0.238 270);
+  --color-accent-2: oklch(44% 0.22 270);
+  --color-accent-ink: oklch(97.4% 0.025 89);
+  --color-indigo: oklch(33.1% 0.137 283);
+  --color-focus: oklch(40% 0.22 270);
+  --color-focus-on-field: oklch(71% 0.147 100);
+
+  /* Supporting tones (Quiet Luxury brief): surfaces, states and 1px lines only.
+     They complement the brand colours and never replace them. */
+  --color-midnight: oklch(17.5% 0.095 270);
+  --color-midnight-deep: oklch(13.2% 0.062 270);
+  --color-gold-dark: oklch(46.5% 0.098 96);
+  --color-gold-deep: oklch(39.0% 0.082 94);
+
+  /* Field: the midnight band, sidebar and footer (matte, solid) */
+  --color-field: oklch(16.2% 0.101 264);
+  --color-field-2: var(--color-midnight);
+  --color-field-deep: var(--color-midnight-deep);
+  --color-field-rule: oklch(30% 0.07 268);
+  --color-field-ink: oklch(97.4% 0.025 89);
+  --color-field-muted: oklch(80% 0.03 266);
+
+  /* Seal: dorado #B8A200 on midnight only; oliva #635A00 for gold-toned text on paper */
+  --color-gold: oklch(71.6% 0.147 101);
+  --color-gold-ink: oklch(46.2% 0.097 103);
+  --color-sun: oklch(77.2% 0.16 70);
+
+  /* State */
+  --color-error: oklch(49% 0.19 27);
+  --color-error-paper: oklch(95% 0.03 27);
+  --color-success: oklch(46% 0.12 150);
+  --color-success-paper: oklch(95% 0.035 150);
+  --color-warning: oklch(46.2% 0.097 103);
+  --color-warning-paper: oklch(95% 0.045 100);
+  --color-info-paper: oklch(95% 0.025 270);
+
+  /* Weather layers (decorative) */
+  --color-cloud: oklch(91% 0.012 264);
+  --color-cloud-dark: oklch(62% 0.03 264);
+  --color-fog: oklch(88% 0.01 264);
+  --color-rain: oklch(68% 0.11 245);
+  --color-snow: oklch(98% 0.005 264);
+  --color-flash: oklch(96% 0.06 100);
+  /* Solid, never translucent: the modal backdrop is deep midnight, and
+     "shadow" is a solid hairline tone */
+  --color-overlay: var(--color-midnight-deep);
+  --color-shadow: oklch(86% 0.026 88);
+  --color-line-hover: var(--color-gold-dark);
+
+  /* Type: Playfair Display (display), EB Garamond (body) */
+  --font-display: "Playfair Display", "Playfair", Georgia, serif;
+  --font-body: "EB Garamond", "Garamond", Georgia, serif;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-strong: 600;
+  --weight-display: 500;
+
+  --text-xs: 0.875rem;
+  --text-sm: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.3125rem;
+  --text-title: clamp(1.375rem, 0.75vw + 1rem, 1.75rem);
+  --text-lead: clamp(1.1875rem, 0.4vw + 1.05rem, 1.4375rem);
+  --text-section: clamp(2.125rem, 2.5vw + 1.1rem, 3.5rem);
+  --text-display-s: clamp(2.375rem, 4vw + 0.6rem, 3.875rem);
+  --text-display: clamp(2.75rem, 5.6vw + 0.9rem, 6rem);
+  --tracking-display: -0.02em;
+
+  /* App scale for dashboards (ratio 1.2) */
+  --app-text-sm: 1rem;
+  --app-text-md: 1.0625rem;
+  --app-text-lg: 1.25rem;
+  --app-text-xl: 1.5rem;
+  --app-text-2xl: 1.875rem;
+
+  /* Space */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+
+  /* Canvas */
+  --container: 1320px;
+  --gutter: 80px;
+  --columns: 12;
+  --gap-columns: 32px;
+  --section-gap-s: 112px;
+  --section-gap: 144px;
+  --section-gap-l: 192px;
+  --measure: 62ch;
+  --sidebar: 17rem;
+  --header-h: 80px;
+
+  /* Surfaces (Quiet Luxury: square, matte, ruled) */
+  --radius-card: 0;
+  --radius-frame: 0;
+  --radius-control: 2px;
+  --radius-round: 999px;
+  --rule-hair: 1px;
+  --rule-ink: 1px;  /* every divider is a hairline; ink colour sets the weight */
+  --control-height: 48px;
+  --control-pad-inline: 28px;
+  --control-height-app: 40px;
+  --icon-sm: 16px;
+  --icon-md: 20px;
+  --icon-lg: 24px;
+  --icon-stroke: 1.5;
+  /* Near-zero elevation: one crisp solid line under an overlay, no blur */
+  --shadow-raised: 0 1px 0 var(--color-rule-strong);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 250ms;
+  --dur-short: 300ms;
+  --dur-long: 350ms;
+  --nudge: 4px;
+
+  /* Layers */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+}
+
+@media (max-width: 60rem) {
+  :root { --gutter: 32px; --section-gap-s: 88px; --section-gap: 112px; --section-gap-l: 136px; }
+}
+@media (max-width: 40rem) {
+  :root { --gutter: 20px; --section-gap-s: 64px; --section-gap: 80px; --section-gap-l: 96px; --gap-columns: 16px; }
+}
+
+/* Document-level rules the Floor fixes */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html {
+  scrollbar-color: var(--color-muted) var(--color-paper);
+  scroll-padding-top: var(--space-3xl);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: var(--weight-regular);
+  line-height: 1.55;
+  font-synthesis: none;
+  font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--color-accent);
+}
+::selection { background: var(--color-paper-3); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+img, video { max-width: 100%; height: auto; display: block; }
+svg { display: block; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; color: inherit; }
+
+@media (prefers-reduced-motion: reduce) {
+  *:not(.keep-motion), *:not(.keep-motion)::before, *:not(.keep-motion)::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

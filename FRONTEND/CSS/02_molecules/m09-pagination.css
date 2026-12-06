@@ -1,0 +1,14 @@
+/* Molecule 09 · pagination: previous, the page label, next. */
+
+.m-paginacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-top: var(--space-md);
+  font-size: var(--app-text-sm);
+  color: var(--color-muted);
+}
+.m-paginacion__botones { display: flex; gap: var(--space-sm); }
+[data-pagina-actual], [data-role="pagina-actual"] { font-variant-numeric: lining-nums tabular-nums; }

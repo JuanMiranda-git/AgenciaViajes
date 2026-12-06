@@ -1,0 +1,119 @@
+/* Atom 03 · buttons: one filled primary, a ghost secondary with a
+   1px border, a text link with a thin offset rule, a quiet danger.
+   Rectangular (2px), 48px tall, 28px of horizontal room. Hover is
+   a slow colour shift (300ms, cubic-bezier(0.22, 1, 0.36, 1)),
+   never a scale. Eight states each. */
+
+.a-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: var(--control-height);
+  padding: var(--space-sm) var(--control-pad-inline);
+  border: var(--rule-hair) solid var(--color-accent);
+  border-radius: var(--radius-control);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.005em;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.a-btn:hover { background: var(--color-indigo); border-color: var(--color-indigo); color: var(--color-accent-ink); }
+.a-btn:active { transform: translateY(1px); background: var(--color-field); border-color: var(--color-field); }
+.a-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.a-btn:disabled, .a-btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+.a-btn--secundario {
+  background: transparent;
+  color: var(--color-ink);
+  border-color: var(--color-ink);
+}
+.a-btn--secundario:hover { background: var(--color-paper-2); color: var(--color-ink); border-color: var(--color-line-hover); }
+.a-btn--secundario:active { background: var(--color-paper-3); border-color: var(--color-gold-deep); }
+
+.a-btn--texto {
+  min-height: 44px;
+  padding: var(--space-3xs) 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-ink);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.42em;
+  text-decoration-color: currentColor;
+  transition: color var(--dur-short) var(--ease-out), text-decoration-color var(--dur-short) var(--ease-out);
+}
+.a-btn--texto:hover { background: transparent; color: var(--color-ink); text-decoration-color: var(--color-line-hover); }
+.a-btn--texto:active { background: transparent; color: var(--color-indigo); }
+
+.a-btn--peligro {
+  background: transparent;
+  color: var(--color-error);
+  border-color: var(--color-error);
+}
+.a-btn--peligro:hover { background: var(--color-error-paper); color: var(--color-error); border-color: var(--color-error); }
+.a-btn--peligro:active { background: var(--color-error-paper); border-color: var(--color-error); }
+
+/* On the midnight field the primary turns cream with midnight text */
+.a-btn--sobre-campo {
+  background: var(--color-field-ink);
+  color: var(--color-field);
+  border-color: var(--color-field-ink);
+}
+.a-btn--sobre-campo:hover { background: var(--color-field-ink); border-color: var(--color-gold); color: var(--color-gold-deep); }
+.a-btn--sobre-campo:active { background: var(--color-paper-3); border-color: var(--color-paper-3); color: var(--color-field); }
+.a-btn--sobre-campo:focus-visible { outline-color: var(--color-focus-on-field); }
+
+/* Ghost on the midnight field: 1px cream border, gold on hover */
+.a-btn--fantasma-campo {
+  background: transparent;
+  color: var(--color-field-ink);
+  border-color: var(--color-field-ink);
+}
+.a-btn--fantasma-campo:hover { background: var(--color-field-2); color: var(--color-field-ink); border-color: var(--color-gold); }
+.a-btn--fantasma-campo:active { background: var(--color-field-deep); border-color: var(--color-gold); color: var(--color-field-ink); }
+.a-btn--fantasma-campo:focus-visible { outline-color: var(--color-focus-on-field); }
+
+.a-btn--compacto {
+  min-height: var(--control-height-app);
+  padding: var(--space-xs) var(--space-lg);
+  font-size: var(--app-text-sm);
+}
+
+/* Loading: set by the controller through data-state / aria-busy on the form */
+[data-state="loading"] .a-btn[type="submit"],
+.a-btn[aria-busy="true"] {
+  cursor: progress;
+  opacity: 0.8;
+}
+[data-state="loading"] .a-btn[type="submit"]::after,
+.a-btn[aria-busy="true"]::after {
+  content: "";
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  border: var(--rule-ink) solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: var(--radius-round);
+  animation: a-btn-giro 0.8s linear infinite;
+}
+@keyframes a-btn-giro { to { transform: rotate(1turn); } }
+
+@media (pointer: coarse) {
+  .a-btn--compacto { min-height: var(--control-height); }
+}
+
+/* Two actions set inline in one line keep a quiet gap between them */
+.a-btn + .a-btn { margin-inline-start: var(--space-lg); }
+.m-form__acciones .a-btn + .a-btn,
+.m-hero__acciones .a-btn + .a-btn,
+.o-crud__acciones .a-btn + .a-btn,
+.m-paginacion__botones .a-btn + .a-btn,
+.m-filtros__accion .a-btn + .a-btn { margin-inline-start: 0; }

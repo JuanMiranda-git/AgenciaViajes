@@ -1,0 +1,36 @@
+/* Molecule 14 · the four states of any region that loads data.
+   The controller writes data-state on the region:
+   idle | loading | empty | error | ready. Each child marked with
+   data-estado-vista shows only in its state. */
+
+[data-estado-vista][data-estado-vista] { display: none; }
+[data-state="idle"] > [data-estado-vista="idle"],
+[data-state="loading"] > [data-estado-vista="loading"],
+[data-state="empty"] > [data-estado-vista="empty"],
+[data-state="error"] > [data-estado-vista="error"],
+[data-state="ready"] > [data-estado-vista="ready"] { display: block; }
+
+[data-state="loading"] > table tbody,
+[data-state="error"] > table,
+[data-state="empty"] > table,
+[data-state="idle"] > table,
+[data-state="loading"] > .m-tabla,
+[data-state="error"] > .m-tabla,
+[data-state="empty"] > .m-tabla,
+[data-state="idle"] > .m-tabla,
+[data-state="error"] > .m-paginacion,
+[data-state="empty"] > .m-paginacion,
+[data-state="idle"] > .m-paginacion { display: none; }
+
+.m-vacio {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-xl) 0;
+  border-top: var(--rule-hair) solid var(--color-rule);
+  max-width: 52ch;
+}
+.m-vacio__titulo { font-family: var(--font-display); font-size: var(--app-text-xl); line-height: 1.2; font-weight: var(--weight-display); }
+.m-vacio__texto { color: var(--color-muted); }
+.m-vacio--error .m-vacio__titulo { color: var(--color-error); }
+
+[aria-busy="true"] { cursor: progress; }

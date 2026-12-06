@@ -1,0 +1,21 @@
+/* Atom 08 · skeletons in the shape of what is coming.
+   A loader is the one infinite loop allowed; it stops under
+   reduced motion (a01-root). */
+
+.a-skeleton {
+  display: block;
+  height: 1em;
+  background: linear-gradient(90deg, var(--color-paper-2) 0%, var(--color-paper-3) 50%, var(--color-paper-2) 100%);
+  background-size: 200% 100%;
+  animation: a-skeleton-brillo 1.4s linear infinite;
+}
+.a-skeleton + .a-skeleton { margin-top: var(--space-xs); }
+.a-skeleton--titulo { height: 1.6em; width: 60%; }
+.a-skeleton--linea { width: 100%; }
+.a-skeleton--corta { width: 40%; }
+.a-skeleton--bloque { height: 8rem; }
+
+@keyframes a-skeleton-brillo {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}

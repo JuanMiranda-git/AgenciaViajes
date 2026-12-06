@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resumen | Mi panel | Tours Out Here</title>
+  <meta name="description" content="Resumen de tus reservas y solicitudes.">
+  <meta name="theme-color" content="#000338">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/playfair-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ebgaramond-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/CSS/01_atoms/a01-root.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a02-typography.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a03-buttons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a04-forms.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a05-badges.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a06-icons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a07-avatars.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a08-skeletons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a09-dividers.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a10-guard.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m01-nav.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m02-dropdown.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m03-hero.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m04-weather-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m05-package-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m06-search-filters.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m07-form-field.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m08-data-table.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m09-pagination.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m10-alert.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m11-modal.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m12-tabs.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m13-stat-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m14-empty-state.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m15-breadcrumb.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o01-site-header.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o02-site-footer.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o03-dashboard-shell.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o04-card-grid.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o05-crud-panel.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o06-auth-panel.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o07-weather-section.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o08-featured-packages.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o09-pqr-section.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o10-dashboard-overview.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o11-itinerary-timeline.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o12-notification-list.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o13-api-console.css">
+  <script type="module" src="/HTML/JavaScript_Fetch/pages/personal-index.page.js"></script>
+</head>
+<body>
+<a class="a-saltar" href="#contenido">Saltar al contenido</a>
+<div class="o-panel">
+  <input class="o-panel__toggle" type="checkbox" id="menu-panel" aria-label="Mostrar el menú del panel">
+  <aside class="o-panel__lateral">
+    <div class="o-panel__cabeza-movil">
+      <a class="o-panel__marca" href="/index.html" aria-label="Tours Out Here, sitio público">
+        <img class="a-marca" src="/img/favicon.svg" alt="" width="36" height="36">
+        <span>
+          <span class="a-wordmark">Tours Out Here</span>
+          <span class="o-panel__area">Mi panel</span>
+        </span>
+      </a>
+      <label class="o-panel__abrir" for="menu-panel" aria-hidden="true">Menú</label>
+    </div>
+    <nav class="o-panel__nav" aria-label="Mi panel">
+        <div class="o-panel__grupo">
+          
+          <ul>
+            <li><a href="/HTML/Personal_Dashboard/index.html" aria-current="page">Resumen</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Mis viajes</span>
+          <ul>
+            <li><a href="/HTML/Personal_Dashboard/reservar.html">Reservar un paquete</a></li>
+            <li><a href="/HTML/Personal_Dashboard/reservas.html">Mis reservas</a></li>
+            <li><a href="/HTML/Personal_Dashboard/encuestas.html">Encuestas</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Atención</span>
+          <ul>
+            <li><a href="/HTML/Personal_Dashboard/pqr.html">Mis PQR</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Cuenta</span>
+          <ul>
+            <li><a href="/HTML/Personal_Dashboard/perfil.html">Mi perfil</a></li>
+          </ul>
+        </div>
+    </nav>
+    <div class="o-panel__lateral-pie">
+      <p><a href="/index.html">Volver al sitio público</a></p>
+    </div>
+  </aside>
+  <div class="o-panel__trabajo">
+    <header class="o-panel__barra">
+      <h1 class="o-panel__titulo">Resumen</h1>
+      <div class="o-panel__usuario">
+        <span class="o-panel__quien">
+          <strong data-sesion-nombre></strong>
+          <small data-sesion-rol></small>
+        </span>
+        <span class="a-avatar" data-sesion-iniciales aria-hidden="true"></span>
+        <button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="logout">Cerrar sesión</button>
+      </div>
+    </header>
+    <main class="o-panel__contenido" id="contenido">
+<p class="o-panel__intro">Hola, <strong data-sesion-nombre></strong>. Aquí tienes el estado de tus reservas y solicitudes.</p>
+    <div class="o-resumen">
+      <div class="o-resumen__cifras" id="cifras" data-state="loading" aria-live="polite">
+        <div class="m-cifra"><span class="m-cifra__valor" data-cifra="reservas"></span><span class="m-cifra__etiqueta">Reservas</span></div>
+        <div class="m-cifra"><span class="m-cifra__valor" data-cifra="activas"></span><span class="m-cifra__etiqueta">Pendientes o confirmadas</span></div>
+        <div class="m-cifra"><span class="m-cifra__valor" data-cifra="pqr"></span><span class="m-cifra__etiqueta">PQR en trámite</span></div>
+      </div>
+      <div class="o-resumen__columnas">
+        <section class="o-resumen__proximo" id="ultima-reserva" data-state="loading" aria-labelledby="ultima-titulo">
+          <h2 id="ultima-titulo">Tu reserva más reciente</h2>
+          <div data-estado-vista="loading" aria-hidden="true"><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--corta"></span></div>
+          <div data-estado-vista="empty"><p>Todavía no tienes reservas.</p><p><a class="a-enlace" href="/HTML/Main/catalogo.html">Explorar el catálogo</a></p></div>
+          <div data-estado-vista="error"><p data-role="estado-texto"></p></div>
+          <div data-estado-vista="ready">
+            <p><strong data-campo="paquete"></strong></p>
+            <p>Reserva <span data-campo="id_reserva"></span>, hecha el <span data-campo="fecha_reserva" data-formato="date"></span>.</p>
+            <p>Estado: <span data-campo="estado" data-formato="estado"></span>. Total: <span data-campo="total" data-formato="currency"></span>.</p>
+            <p><a class="a-enlace" href="/HTML/Personal_Dashboard/reservas.html">Ver mis reservas</a></p>
+          </div>
+        </section>
+        <section class="o-bloque" id="pqr-recientes" data-state="loading" aria-labelledby="pqr-rec-titulo">
+          <h2 id="pqr-rec-titulo">Tus PQR recientes</h2>
+          <div data-estado-vista="loading" aria-hidden="true"><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--corta"></span></div>
+          <div data-estado-vista="empty" class="m-vacio"><p class="m-vacio__texto">No has radicado PQR.</p></div>
+          <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__texto" data-role="estado-texto"></p></div>
+          <ul class="o-avisos" data-role="lista"></ul>
+          <template id="tpl-pqr"><li><span class="o-avisos__titulo"><span data-campo="radicado"></span>, <span data-campo="tipo" data-formato="estado"></span></span><span data-campo="estado" data-formato="estado"></span><p class="o-avisos__texto" data-campo="descripcion" data-formato="truncate"></p><p class="o-avisos__meta">Radicada el <span data-campo="fecha_radicacion" data-formato="date"></span></p></li></template>
+        </section>
+      </div>
+      <ul class="o-accesos">
+        <li><a href="/HTML/Personal_Dashboard/reservar.html"><strong>Reservar un paquete</strong><span>Elige el paquete y registra a los pasajeros.</span></a></li>
+        <li><a href="/HTML/Personal_Dashboard/encuestas.html"><strong>Calificar un viaje</strong><span>Cuéntanos cómo te fue en un viaje completado.</span></a></li>
+        <li><a href="/HTML/Personal_Dashboard/perfil.html"><strong>Actualizar mis datos</strong><span>Correo, celular, ciudad y preferencias.</span></a></li>
+      </ul>
+    </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

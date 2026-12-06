@@ -1,0 +1,35 @@
+/* Molecule 10 · alerts and inline feedback. The controller
+   writes data-tipo="info|exito|error|aviso" and the text. An
+   empty feedback region takes no space. */
+
+.m-alerta,
+[data-role="feedback"] {
+  padding: var(--space-sm) var(--space-md);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-inline-start: 2px solid var(--color-accent);
+  background: var(--color-info-paper);
+  color: var(--color-ink);
+  font-size: var(--text-md);
+  max-width: 70ch;
+}
+[data-role="feedback"]:empty { display: none; }
+
+.m-alerta[data-tipo="exito"], [data-role="feedback"][data-tipo="exito"] {
+  border-inline-start-color: var(--color-success);
+  background: var(--color-success-paper);
+}
+.m-alerta[data-tipo="error"], [data-role="feedback"][data-tipo="error"] {
+  border-inline-start-color: var(--color-error);
+  background: var(--color-error-paper);
+}
+.m-alerta[data-tipo="aviso"], [data-role="feedback"][data-tipo="aviso"] {
+  border-inline-start-color: var(--color-gold-dark);
+  background: var(--color-warning-paper);
+}
+
+.m-alerta__titulo { font-weight: var(--weight-medium); }
+.m-alerta p + p { margin-top: var(--space-2xs); }
+
+/* Out-of-scope panel for the Worker Dashboard: opened by :target */
+.m-alerta--ejecutiva { display: none; }
+.m-alerta--ejecutiva:target { display: block; }

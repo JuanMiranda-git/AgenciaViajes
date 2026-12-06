@@ -2,6 +2,12 @@
 
 Checklist derivado de `SRS/specs/001-roles-permisos/plan.md`. Marcar cada ítem al completarlo.
 
+---
+
+# PARTE A — BACKEND (API REST · carpeta `BACKEND/`)
+
+> 🟦 **BACKEND.** Todo lo que sigue, hasta la línea «PARTE B — FRONTEND», es el checklist de la API REST (Node.js + Express + MySQL) de la carpeta `BACKEND/`.
+
 ## 1. Preparación y alineación
 
 - [ ] Revisar la especificación `SRS/specs/001-roles-permisos/spec.md` y sus criterios de aceptación.
@@ -52,3 +58,70 @@ Checklist derivado de `SRS/specs/001-roles-permisos/plan.md`. Marcar cada ítem 
 - [ ] Actualizar documentación de endpoints/README si aplica.
 - [ ] Verificar que las rutas estén conectadas en `BACKEND/src/config/app.js`.
 - [ ] Confirmar commits de la rama de feature y trazabilidad con la spec.
+
+---
+
+# PARTE B — FRONTEND (sitio web · carpeta `FRONTEND/`)
+
+> 🟩 **FRONTEND.** Desde aquí hasta el final, la lista cubre la interfaz web de la carpeta `FRONTEND/`: HTML estático, CSS en tres capas y JavaScript con módulos ES, sin framework ni paso de compilación. Consume la API descrita en la Parte A.
+
+Checklist derivado de la Parte B de `SRS/specs/001-roles-permisos/plan.md`. `[x]` = hecho y verificado; `[ ]` = pendiente.
+
+## B1. Preparación
+
+- [x] Revisar la Parte A de `plan.md` y `SRS/specs/001-roles-permisos/spec.md`.
+- [x] Confirmar rutas, permisos y cuerpos en `BACKEND/src/routes/` y `BACKEND/src/config/app.js`.
+- [x] Registrar las 18 operaciones en `HTML/JavaScript_Fetch/endpoint-manifest.js`.
+
+## B2. Capa de acceso a la API
+
+- [x] `modulos.fetch.js`: `crear`, `listar`, `obtener`, `actualizar`, `eliminar`.
+- [x] `permisos.fetch.js`: `crear`, `listar`, `obtener`, `actualizar`, `eliminar`.
+- [x] `roles.fetch.js`: `crear`, `listar`, `obtener`, `actualizar`, `cambiarEstado`, `asignarModulo`, `listarModulos`, `retirarModulo`.
+- [x] Todas las llamadas pasan por `core/http.js` (ningún `fetch` fuera de ese archivo).
+
+## B3. Maquetación de pantallas
+
+- [x] `HTML/Management_Dashboard/roles-permisos.html` (Administrador): Lista paginada de roles con filtros `q` y `estado`; modal `#modal-roles-crear`; formularios Consultar por ID, Actualizar, Cambiar estado, Asignar un módulo, Módulos asignados al rol y Retirar un módulo; tablas CRUD de `modulos` y `permisos`.
+
+## B4. Historias de usuario en la interfaz
+
+- [x] HU-01 Crear un rol: Enlace «Nuevo registro en roles» → modal `#modal-roles-crear`.
+- [x] HU-02 Editar un rol: Formulario «Actualizar» (también desde la acción de fila).
+- [x] HU-03 Listar y filtrar roles: Lista `section.o-crud[data-list="roles.listar"]`, filtros `q` y `estado`, paginación.
+- [x] HU-04 Cambiar el estado: Formulario «Cambiar estado» (id y estado).
+- [x] HU-05 Ver el detalle: «Consultar por ID» y acción de fila «Ver».
+- [x] HU-06 Asignar módulos: Formulario «Asignar un módulo».
+- [x] HU-07 Ver módulos del rol: Lista «Módulos asignados al rol» (filtro `id`).
+- [x] HU-08 Retirar un módulo: Formulario «Retirar un módulo» con casilla de confirmación.
+
+## B5. Enlace de datos y estados
+
+- [x] Listas `data-list` con carga automática, paginación y filtros donde aplica.
+- [x] Formularios `data-action` con `data-params`, `data-refresh` y región `data-result`.
+- [x] Estados `idle`, `loading`, `empty`, `error` y `ready` con su vista `[data-estado-vista]`.
+- [x] Casilla `_confirmar` en las acciones destructivas.
+
+## B6. Acceso y sesión
+
+- [x] Guarda de rol en cada página privada (`guard-*.page.js`).
+- [x] 401 → cierre de sesión y `login.html?motivo=sesion-expirada`; 403 → mensaje del backend.
+
+## B7. Reglas propias de esta especificación
+
+- [x] Retirar un módulo y eliminar un módulo o permiso exigen marcar la casilla `_confirmar` antes de enviar.
+- [x] La interfaz no oculta botones según permisos: si el usuario no tiene el permiso, el backend responde 403 y la vista muestra el mensaje del servidor.
+- [x] Tras crear, actualizar o cambiar estado, `data-refresh` vuelve a cargar la lista de roles.
+
+## B8. Pruebas
+
+- [x] `node tools/verify-coverage.mjs` reporta 191/191.
+- [x] Sin desbordamiento horizontal a 320, 390, 768, 1024 y 1440 px.
+- [x] `sloplint` sin FAIL ni WARN en las páginas.
+- [ ] Verificación en vivo con una cuenta de Administrador.
+
+## B9. Documentación y cierre
+
+- [x] Actualizar `FRONTEND/docs/endpoint-coverage.md` y `FRONTEND/docs/api-contract-notes.md`.
+- [x] Documentar el frontend en el `README.md` de la raíz (visión general) y en `PROJECT_GUIDE.md` (detalle técnico).
+- [x] Añadir la Parte B a `plan.md` y `task.md` de esta especificación.

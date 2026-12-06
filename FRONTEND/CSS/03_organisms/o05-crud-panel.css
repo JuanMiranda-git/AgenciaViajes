@@ -1,0 +1,74 @@
+/* Organism 05 · CRUD panel: head with count and actions, filter
+   row, table, pagination, the four data states, and the form
+   panels for each operation. */
+
+.o-crud {
+  display: grid;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+.o-crud__cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: var(--rule-hair) solid var(--color-rule-ink);
+}
+.o-crud__cabeza h2 { font-size: var(--app-text-2xl); max-width: none; }
+.o-crud__cabeza p { color: var(--color-muted); }
+.o-crud__acciones { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.o-crud__total { font-variant-numeric: lining-nums tabular-nums; }
+
+/* Operation forms laid out as a ruled list of panels */
+.o-operaciones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2xl) var(--space-3xl);
+}
+.o-operacion {
+  display: grid;
+  align-content: start;
+  gap: var(--space-md);
+  min-width: 0;
+  padding-top: var(--space-lg);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+.o-operacion--ancha { grid-column: 1 / -1; }
+.o-operacion h3 { font-family: var(--font-body); font-weight: var(--weight-medium); font-size: var(--app-text-lg); letter-spacing: 0; }
+.o-operacion__ruta {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  overflow-wrap: anywhere;
+}
+
+/* Record detail: no fill, a ruled sheet with an ink hairline on top */
+.o-detalle {
+  min-width: 0;
+  padding: var(--space-lg) 0;
+  border-top: var(--rule-hair) solid var(--color-rule-ink);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+.o-detalle:not([data-state="ready"]) { display: none; }
+.o-detalle [data-role="detalle"] > dl,
+.o-detalle dd > dl {
+  display: grid;
+  grid-template-columns: minmax(8rem, max-content) minmax(0, 1fr);
+  gap: 0 var(--space-lg);
+}
+.o-detalle [data-role="detalle"] > dl > dt,
+.o-detalle [data-role="detalle"] > dl > dd { padding-block: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.o-detalle dt { color: var(--color-muted); font-weight: var(--weight-regular); }
+.o-detalle dd { overflow-wrap: anywhere; }
+.o-detalle dd > dl { padding: var(--space-sm) 0; border-top: var(--rule-hair) solid var(--color-rule); }
+
+/* Section blocks inside a dashboard page */
+.o-bloque { display: grid; gap: var(--space-xl); min-width: 0; }
+.o-bloque > h2 { font-size: var(--app-text-2xl); max-width: none; }
+.o-bloque__nota { color: var(--color-muted); max-width: 70ch; }
+
+@media (max-width: 70rem) {
+  .o-operaciones { grid-template-columns: minmax(0, 1fr); }
+}

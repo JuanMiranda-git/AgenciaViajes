@@ -1,0 +1,43 @@
+/* Organism 11 · itinerary as a ruled schedule: the day on the
+   left in the display face, the activities as rows beside it. */
+
+/* Each stage carries its number in the corner ("01", "02"…) */
+.o-itinerario {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: var(--rule-ink) solid var(--color-rule-ink);
+  counter-reset: etapa;
+}
+.o-itinerario > li {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 8rem) minmax(0, 1fr);
+  gap: var(--space-lg);
+  margin: 0;
+  padding-block: var(--space-xl);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  counter-increment: etapa;
+}
+.o-itinerario > li::before {
+  content: counter(etapa, decimal-leading-zero);
+  padding-top: var(--space-2xs);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.o-itinerario h3 { font-size: var(--text-title); }
+.o-itinerario__dia {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: var(--text-title);
+  line-height: 1.1;
+}
+.o-itinerario__actividades { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-sm); }
+.o-itinerario__actividades li { display: grid; grid-template-columns: minmax(0, 7rem) minmax(0, 1fr); gap: var(--space-md); margin: 0; }
+.o-itinerario__hora { font-variant-numeric: lining-nums tabular-nums; color: var(--color-muted); }
+.o-itinerario__lugar { display: block; color: var(--color-muted); font-size: var(--text-sm); }
+
+@media (max-width: 40rem) {
+  .o-itinerario > li, .o-itinerario__actividades li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
+  .o-itinerario > li { gap: var(--space-xs); }
+}

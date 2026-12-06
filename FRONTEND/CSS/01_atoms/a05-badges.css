@@ -1,0 +1,40 @@
+/* Atom 05 · status badges. The controller writes data-estado
+   with the raw backend value; CSS decides the colour. Sentence
+   case, untracked, no decorative dot. */
+
+.a-badge,
+td[data-estado],
+dd [data-estado],
+span[data-estado] {
+  font-weight: var(--weight-medium);
+}
+
+.a-badge {
+  display: inline-block;
+  padding: var(--space-3xs) var(--space-xs);
+  border: var(--rule-hair) solid currentColor;
+  border-radius: var(--radius-control);
+  font-size: var(--text-sm);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+[data-estado="publicado"], [data-estado="activo"], [data-estado="confirmada"], [data-estado="pagada"],
+[data-estado="aprobado"], [data-estado="enviado"], [data-estado="respondida"], [data-estado="en_ejecucion"],
+[data-estado="completada"] {
+  color: var(--color-success);
+}
+
+[data-estado="borrador"], [data-estado="pendiente"], [data-estado="parcial"], [data-estado="radicada"],
+[data-estado="en_tramite"], [data-estado="nacional"], [data-estado="internacional"] {
+  color: var(--color-gold-deep);
+}
+
+[data-estado="inactivo"], [data-estado="cancelada"], [data-estado="anulada"], [data-estado="rechazado"],
+[data-estado="fallido"], [data-estado="terminado_anticipadamente"] {
+  color: var(--color-error);
+}
+
+[data-estado="cerrada"], [data-estado="finalizado"], [data-estado="finalizada"] {
+  color: var(--color-muted);
+}

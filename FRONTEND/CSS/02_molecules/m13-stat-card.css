@@ -1,0 +1,22 @@
+/* Molecule 13 · figure: a real number from the API and its
+   label, tabular numerals, no icon, no trend arrow. Siblings
+   part with a vertical hairline. */
+
+.m-cifra {
+  display: grid;
+  gap: var(--space-2xs);
+  min-width: 0;
+  padding-inline: var(--space-lg);
+  border-inline-start: var(--rule-hair) solid var(--color-rule);
+}
+.m-cifra:first-child { padding-inline-start: 0; border-inline-start: 0; }
+.m-cifra__valor {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: clamp(2rem, 1.2vw + 1.5rem, 2.75rem);
+  line-height: 1.1;
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+.m-cifra__valor:empty::before { content: "Sin dato"; font-size: var(--app-text-lg); color: var(--color-muted); }
+.m-cifra__etiqueta { font-size: var(--app-text-sm); color: var(--color-muted); white-space: nowrap; }

@@ -1,0 +1,38 @@
+/* Molecule 07 · form field (label, control, help, error) and the
+   form grid that holds them. */
+
+.m-campo {
+  display: grid;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+.m-campo--ancho { grid-column: 1 / -1; }
+
+.m-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md) var(--space-lg);
+}
+.m-form--una { grid-template-columns: minmax(0, 1fr); }
+.m-form__acciones {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+  padding-top: var(--space-xs);
+}
+.m-form__titulo { grid-column: 1 / -1; }
+.m-form__nota { grid-column: 1 / -1; color: var(--color-muted); font-size: var(--text-sm); max-width: 60ch; }
+
+/* App density */
+.m-form--app { gap: var(--space-sm) var(--space-md); }
+.m-form--app .a-input,
+.m-form--app .a-select,
+.m-form--app .a-textarea { min-height: var(--control-height-app); padding: var(--space-xs) var(--space-sm); font-size: var(--app-text-md); }
+.m-form--app .a-textarea { min-height: calc(var(--control-height-app) * 2.5); }
+.m-form--app .a-label { font-size: var(--app-text-sm); }
+
+@media (max-width: 40rem) {
+  .m-form { grid-template-columns: minmax(0, 1fr); }
+}
