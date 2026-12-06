@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roles y permisos | Panel de gestión | Tours Out Here</title>
+  <meta name="description" content="Define qué módulos ve cada rol y con qué acciones. Los cambios aplican en el siguiente inicio de sesión.">
+  <meta name="theme-color" content="#000338">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/playfair-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ebgaramond-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/CSS/01_atoms/a01-root.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a02-typography.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a03-buttons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a04-forms.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a05-badges.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a06-icons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a07-avatars.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a08-skeletons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a09-dividers.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a10-guard.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m01-nav.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m02-dropdown.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m03-hero.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m04-weather-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m05-package-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m06-search-filters.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m07-form-field.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m08-data-table.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m09-pagination.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m10-alert.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m11-modal.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m12-tabs.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m13-stat-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m14-empty-state.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m15-breadcrumb.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o01-site-header.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o02-site-footer.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o03-dashboard-shell.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o04-card-grid.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o05-crud-panel.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o06-auth-panel.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o07-weather-section.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o08-featured-packages.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o09-pqr-section.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o10-dashboard-overview.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o11-itinerary-timeline.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o12-notification-list.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o13-api-console.css">
+  <script type="module" src="/HTML/JavaScript_Fetch/pages/mgmt-roles-permisos.page.js"></script>
+</head>
+<body>
+<a class="a-saltar" href="#contenido">Saltar al contenido</a>
+<div class="o-panel">
+  <input class="o-panel__toggle" type="checkbox" id="menu-panel" aria-label="Mostrar el menú del panel">
+  <aside class="o-panel__lateral">
+    <div class="o-panel__cabeza-movil">
+      <a class="o-panel__marca" href="/index.html" aria-label="Tours Out Here, sitio público">
+        <img class="a-marca" src="/img/favicon.svg" alt="" width="36" height="36">
+        <span>
+          <span class="a-wordmark">Tours Out Here</span>
+          <span class="o-panel__area">Panel de gestión</span>
+        </span>
+      </a>
+      <label class="o-panel__abrir" for="menu-panel" aria-hidden="true">Menú</label>
+    </div>
+    <nav class="o-panel__nav" aria-label="Panel de gestión">
+        <div class="o-panel__grupo">
+          
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/index.html">Resumen</a></li>
+            <li><a href="/HTML/Management_Dashboard/api-console.html">Consola de API</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Comercial</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/paquetes.html">Paquetes</a></li>
+            <li><a href="/HTML/Management_Dashboard/itinerarios.html">Itinerarios</a></li>
+            <li><a href="/HTML/Management_Dashboard/reservas.html">Reservas</a></li>
+            <li><a href="/HTML/Management_Dashboard/ventas-pagos.html">Ventas y pagos</a></li>
+            <li><a href="/HTML/Management_Dashboard/clientes.html">Clientes</a></li>
+            <li><a href="/HTML/Management_Dashboard/pqr.html">PQR</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Operación</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/proveedores.html">Proveedores</a></li>
+            <li><a href="/HTML/Management_Dashboard/contratos.html">Contratos</a></li>
+            <li><a href="/HTML/Management_Dashboard/transporte.html">Transporte</a></li>
+            <li><a href="/HTML/Management_Dashboard/clima.html">Clima</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Sistema</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/usuarios.html">Usuarios</a></li>
+            <li><a href="/HTML/Management_Dashboard/roles-permisos.html" aria-current="page">Roles y permisos</a></li>
+            <li><a href="/HTML/Management_Dashboard/notificaciones.html">Notificaciones</a></li>
+            <li><a href="/HTML/Management_Dashboard/desempeno.html">Desempeño</a></li>
+            <li><a href="/HTML/Management_Dashboard/auditoria.html">Auditoría</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Cuenta</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/perfil.html">Mi perfil</a></li>
+          </ul>
+        </div>
+    </nav>
+    <div class="o-panel__lateral-pie">
+      <p><a href="/index.html">Volver al sitio público</a></p>
+    </div>
+  </aside>
+  <div class="o-panel__trabajo">
+    <header class="o-panel__barra">
+      <h1 class="o-panel__titulo">Roles y permisos</h1>
+      <div class="o-panel__usuario">
+        <span class="o-panel__quien">
+          <strong data-sesion-nombre></strong>
+          <small data-sesion-rol></small>
+        </span>
+        <span class="a-avatar" data-sesion-iniciales aria-hidden="true"></span>
+        <button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="logout">Cerrar sesión</button>
+      </div>
+    </header>
+    <main class="o-panel__contenido" id="contenido">
+<p class="o-panel__intro">Define qué módulos ve cada rol y con qué acciones. Los cambios aplican en el siguiente inicio de sesión.</p>
+    <div class="m-tabs">
+      <input type="radio" name="pestanas" id="tab-roles" checked><label for="tab-roles">Roles</label>
+      <input type="radio" name="pestanas" id="tab-modulos"><label for="tab-modulos">Módulos</label>
+      <input type="radio" name="pestanas" id="tab-permisos"><label for="tab-permisos">Permisos</label>
+      <div class="m-tabs__panel">
+      <div class="o-bloque">
+    <section class="o-crud" id="lista-roles-listar" data-list="roles.listar" data-id-field="id_rol" data-autoload data-paginated data-limit="20" data-state="loading" aria-labelledby="lista-roles-listar-titulo">
+      <div class="o-crud__cabeza">
+        <div>
+          <h2 id="lista-roles-listar-titulo">Listado de roles</h2>
+          <p><span class="o-crud__total" data-role="total">0</span> registros</p>
+          <p class="o-operacion__ruta">GET /api/v1/roles</p>
+        </div>
+        <div class="o-crud__acciones"><a class="a-btn a-btn--compacto" href="#modal-roles-crear">Nuevo registro en roles</a></div>
+      </div>
+      <form class="m-filtros m-filtros--app" data-filter role="search" aria-label="Filtrar listado de roles">
+        <div class="m-campo">
+            <label class="a-label" for="f-roles-listar-q">Buscar <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="f-roles-listar-q" name="q" data-type="text" autocomplete="off" aria-describedby="f-roles-listar-q-error">
+            
+            <p class="a-error" id="f-roles-listar-q-error" data-error-for="q"></p>
+          </div>
+        <div class="m-campo">
+            <label class="a-label" for="f-roles-listar-estado">Estado <span class="a-label__opcional">(opcional)</span></label>
+            <select class="a-select" id="f-roles-listar-estado" name="estado" aria-describedby="f-roles-listar-estado-error">
+              <option value="">Sin cambio</option>
+              <option value="activo">Activo</option>
+              <option value="inactivo">Inactivo</option>
+            </select>
+            
+            <p class="a-error" id="f-roles-listar-estado-error" data-error-for="estado"></p>
+          </div>
+        <div class="m-filtros__accion"><button class="a-btn a-btn--secundario a-btn--compacto" type="submit">Filtrar</button></div>
+      </form>
+      <div data-estado-vista="idle" class="m-vacio"><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="loading" aria-hidden="true"><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--corta"></span></div>
+      <div data-estado-vista="empty" class="m-vacio"><p class="m-vacio__titulo">Sin registros</p><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
+      <div class="m-tabla m-tabla--apilable">
+        <table>
+          <thead><tr><th scope="col" data-field="nombre">Rol</th><th scope="col" data-field="descripcion" data-format="truncate">Descripción</th><th scope="col" data-field="total_usuarios" data-format="number">Usuarios</th><th scope="col" data-field="estado" data-format="estado">Estado</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-roles-obtener" data-fill-target="form-roles-obtener" data-submit="form-roles-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-roles" data-fill-target="form-roles-actualizar,form-roles-cambiarEstado,form-roles-asignarModulo,form-roles-retirarModulo">Seleccionar</a></template>
+      </div>
+      <nav class="m-paginacion" data-role="paginacion" aria-label="Paginación">
+        <span data-role="pagina-actual"></span>
+        <span class="m-paginacion__botones"><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-page="prev">Anterior</button><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-page="next">Siguiente</button></span>
+      </nav>
+    </section>
+    <section class="o-crud" id="lista-roles-listarModulos" data-list="roles.listarModulos" data-id-field="id_modulo" data-list-params="id" data-state="idle" aria-labelledby="lista-roles-listarModulos-titulo">
+      <div class="o-crud__cabeza">
+        <div>
+          <h2 id="lista-roles-listarModulos-titulo">Módulos asignados al rol</h2>
+          <p><span class="o-crud__total" data-role="total">0</span> registros</p>
+          <p class="o-operacion__ruta">GET /api/v1/roles/:id/modulos</p>
+        </div>
+        <div class="o-crud__acciones"></div>
+      </div>
+      <form class="m-filtros m-filtros--app" data-filter role="search" aria-label="Filtrar módulos asignados al rol">
+        <div class="m-campo">
+            <label class="a-label" for="f-roles-listarModulos-id">ID del registro</label>
+            <input class="a-input" type="number" id="f-roles-listarModulos-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required aria-describedby="f-roles-listarModulos-id-error">
+            
+            <p class="a-error" id="f-roles-listarModulos-id-error" data-error-for="id"></p>
+          </div>
+        <div class="m-filtros__accion"><button class="a-btn a-btn--secundario a-btn--compacto" type="submit">Cargar</button></div>
+      </form>
+      <div data-estado-vista="idle" class="m-vacio"><p class="m-vacio__texto">Indica el ID y pulsa Cargar para ver los registros.</p></div>
+      <div data-estado-vista="loading" aria-hidden="true"><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--corta"></span></div>
+      <div data-estado-vista="empty" class="m-vacio"><p class="m-vacio__titulo">Sin registros</p><p class="m-vacio__texto">Indica el ID y pulsa Cargar para ver los registros.</p></div>
+      <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
+      <div class="m-tabla m-tabla--apilable">
+        <table>
+          <thead><tr><th scope="col" data-field="nombre">Módulo</th><th scope="col" data-field="ruta">Ruta</th><th scope="col" data-field="puede_ver" data-format="bool">Ver</th><th scope="col" data-field="puede_crear" data-format="bool">Crear</th><th scope="col" data-field="puede_editar" data-format="bool">Editar</th><th scope="col" data-field="puede_cambiar_estado" data-format="bool">Cambiar estado</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-roles-obtener" data-fill-target="form-roles-obtener" data-submit="form-roles-obtener">Ver</a></template>
+      </div>
+      
+    </section>
+    <section class="o-bloque" id="ops-roles" aria-labelledby="ops-roles-t">
+      <h2 id="ops-roles-t">Operaciones: roles</h2>
+      <div class="o-operaciones">
+      <article class="o-operacion o-operacion--ancha" id="op-roles-obtener" aria-labelledby="op-roles-obtener-t">
+        <h3 id="op-roles-obtener-t">Consultar por ID</h3>
+        <p class="o-operacion__ruta">GET /api/v1/roles/:id</p>
+        <form class="m-form m-form--app" id="form-roles-obtener" data-action="roles.obtener" data-params="id" data-result="det-roles-obtener" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-roles-obtener-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-roles-obtener-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-roles-obtener-id-error">
+            
+            <p class="a-error" id="form-roles-obtener-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Consultar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <div class="o-detalle" id="det-roles-obtener" aria-live="polite"><div data-role="detalle"></div></div>
+      </article>
+      <article class="o-operacion o-operacion--ancha" id="op-roles-actualizar" aria-labelledby="op-roles-actualizar-t">
+        <h3 id="op-roles-actualizar-t">Actualizar</h3>
+        <p class="o-operacion__ruta">PUT /api/v1/roles/:id</p>
+        <form class="m-form m-form--app" id="form-roles-actualizar" data-action="roles.actualizar" data-params="id" data-refresh="lista-roles-listar" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-roles-actualizar-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-roles-actualizar-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-roles-actualizar-id-error">
+            
+            <p class="a-error" id="form-roles-actualizar-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-roles-actualizar-nombre">Nombre <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="form-roles-actualizar-nombre" name="nombre" data-type="text" autocomplete="off" aria-describedby="form-roles-actualizar-nombre-error">
+            
+            <p class="a-error" id="form-roles-actualizar-nombre-error" data-error-for="nombre"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-label" for="form-roles-actualizar-descripcion">Descripción <span class="a-label__opcional">(opcional)</span></label>
+            <textarea class="a-textarea" id="form-roles-actualizar-descripcion" name="descripcion" data-type="text" rows="3" aria-describedby="form-roles-actualizar-descripcion-error"></textarea>
+            
+            <p class="a-error" id="form-roles-actualizar-descripcion-error" data-error-for="descripcion"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-roles-actualizar-estado">Estado <span class="a-label__opcional">(opcional)</span></label>
+            <select class="a-select" id="form-roles-actualizar-estado" name="estado" aria-describedby="form-roles-actualizar-estado-error">
+              <option value="">Sin cambio</option>
+              <option value="activo">Activo</option>
+              <option value="inactivo">Inactivo</option>
+            </select>
+            
+            <p class="a-error" id="form-roles-actualizar-estado-error" data-error-for="estado"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Guardar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      <article class="o-operacion" id="op-roles-cambiarEstado" aria-labelledby="op-roles-cambiarEstado-t">
+        <h3 id="op-roles-cambiarEstado-t">Cambiar estado</h3>
+        <p class="o-operacion__ruta">PATCH /api/v1/roles/:id/estado</p>
+        <form class="m-form m-form--app" id="form-roles-cambiarEstado" data-action="roles.cambiarEstado" data-params="id" data-refresh="lista-roles-listar" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-roles-cambiarEstado-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-roles-cambiarEstado-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-roles-cambiarEstado-id-error">
+            
+            <p class="a-error" id="form-roles-cambiarEstado-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-roles-cambiarEstado-estado">Estado</label>
+            <select class="a-select" id="form-roles-cambiarEstado-estado" name="estado" required aria-describedby="form-roles-cambiarEstado-estado-error">
+              <option value="">Elige una opción</option>
+              <option value="activo">Activo</option>
+              <option value="inactivo">Inactivo</option>
+            </select>
+            
+            <p class="a-error" id="form-roles-cambiarEstado-estado-error" data-error-for="estado"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Guardar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      <article class="o-operacion" id="op-roles-asignarModulo" aria-labelledby="op-roles-asignarModulo-t">
+        <h3 id="op-roles-asignarModulo-t">Asignar un módulo</h3>
+        <p class="o-operacion__ruta">POST /api/v1/roles/:id/modulos</p>
+        <form class="m-form m-form--app" id="form-roles-asignarModulo" data-action="roles.asignarModulo" data-params="id" data-refresh="lista-roles-listar" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-roles-asignarModulo-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-roles-asignarModulo-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-roles-asignarModulo-id-error">
+            
+            <p class="a-error" id="form-roles-asignarModulo-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-roles-asignarModulo-id_modulo">ID módulo</label>
+            <input class="a-input" type="number" id="form-roles-asignarModulo-id_modulo" name="id_modulo" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required aria-describedby="form-roles-asignarModulo-id_modulo-error">
+            
+            <p class="a-error" id="form-roles-asignarModulo-id_modulo-error" data-error-for="id_modulo"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-roles-asignarModulo-puede_ver"><input type="checkbox" id="form-roles-asignarModulo-puede_ver" name="puede_ver" data-type="bool"> <span>Puede ver</span></label>
+            <p class="a-error" id="form-roles-asignarModulo-puede_ver-error" data-error-for="puede_ver"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-roles-asignarModulo-puede_crear"><input type="checkbox" id="form-roles-asignarModulo-puede_crear" name="puede_crear" data-type="bool"> <span>Puede crear</span></label>
+            <p class="a-error" id="form-roles-asignarModulo-puede_crear-error" data-error-for="puede_crear"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-roles-asignarModulo-puede_editar"><input type="checkbox" id="form-roles-asignarModulo-puede_editar" name="puede_editar" data-type="bool"> <span>Puede editar</span></label>
+            <p class="a-error" id="form-roles-asignarModulo-puede_editar-error" data-error-for="puede_editar"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-roles-asignarModulo-puede_cambiar_estado"><input type="checkbox" id="form-roles-asignarModulo-puede_cambiar_estado" name="puede_cambiar_estado" data-type="bool"> <span>Puede cambiar estado</span></label>
+            <p class="a-error" id="form-roles-asignarModulo-puede_cambiar_estado-error" data-error-for="puede_cambiar_estado"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Guardar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      <article class="o-operacion" id="op-roles-retirarModulo" aria-labelledby="op-roles-retirarModulo-t">
+        <h3 id="op-roles-retirarModulo-t">Retirar un módulo</h3>
+        <p class="o-operacion__ruta">DELETE /api/v1/roles/:id/modulos/:idModulo</p>
+        <form class="m-form m-form--app" id="form-roles-retirarModulo" data-action="roles.retirarModulo" data-params="id,idModulo" data-refresh="lista-roles-listar" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-roles-retirarModulo-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-roles-retirarModulo-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-roles-retirarModulo-id-error">
+            
+            <p class="a-error" id="form-roles-retirarModulo-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-roles-retirarModulo-idModulo">ID del módulo</label>
+            <input class="a-input" type="number" id="form-roles-retirarModulo-idModulo" name="idModulo" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required aria-describedby="form-roles-retirarModulo-idModulo-error">
+            
+            <p class="a-error" id="form-roles-retirarModulo-idModulo-error" data-error-for="idModulo"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-roles-retirarModulo-confirmar"><input type="checkbox" id="form-roles-retirarModulo-confirmar" name="_confirmar" required> <span>Confirmo esta acción; no se puede deshacer desde aquí.</span></label>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--peligro a-btn--compacto" type="submit">Retirar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      </div>
+    </section>
+      </div>
+      </div>
+      <div class="m-tabs__panel">
+      <div class="o-bloque">
+    <section class="o-crud" id="lista-modulos-listar" data-list="modulos.listar" data-id-field="id" data-autoload data-state="loading" aria-labelledby="lista-modulos-listar-titulo">
+      <div class="o-crud__cabeza">
+        <div>
+          <h2 id="lista-modulos-listar-titulo">Listado de módulos</h2>
+          <p><span class="o-crud__total" data-role="total">0</span> registros</p>
+          <p class="o-operacion__ruta">GET /api/v1/modulos</p>
+        </div>
+        <div class="o-crud__acciones"><a class="a-btn a-btn--compacto" href="#modal-modulos-crear">Nuevo registro en módulos</a></div>
+      </div>
+      <div data-estado-vista="idle" class="m-vacio"><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="loading" aria-hidden="true"><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--corta"></span></div>
+      <div data-estado-vista="empty" class="m-vacio"><p class="m-vacio__titulo">Sin registros</p><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
+      <div class="m-tabla m-tabla--apilable">
+        <table>
+          <thead><tr><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-modulos-obtener" data-fill-target="form-modulos-obtener" data-submit="form-modulos-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-modulos" data-fill-target="form-modulos-actualizar,form-modulos-eliminar">Seleccionar</a></template>
+      </div>
+      
+    </section>
+    <section class="o-bloque" id="ops-modulos" aria-labelledby="ops-modulos-t">
+      <h2 id="ops-modulos-t">Operaciones: módulos</h2>
+      <div class="o-operaciones">
+      <article class="o-operacion o-operacion--ancha" id="op-modulos-obtener" aria-labelledby="op-modulos-obtener-t">
+        <h3 id="op-modulos-obtener-t">Consultar por ID</h3>
+        <p class="o-operacion__ruta">GET /api/v1/modulos/:id</p>
+        <form class="m-form m-form--app" id="form-modulos-obtener" data-action="modulos.obtener" data-params="id" data-result="det-modulos-obtener" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-modulos-obtener-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-modulos-obtener-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-modulos-obtener-id-error">
+            
+            <p class="a-error" id="form-modulos-obtener-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Consultar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <div class="o-detalle" id="det-modulos-obtener" aria-live="polite"><div data-role="detalle"></div></div>
+      </article>
+      <article class="o-operacion" id="op-modulos-actualizar" aria-labelledby="op-modulos-actualizar-t">
+        <h3 id="op-modulos-actualizar-t">Actualizar</h3>
+        <p class="o-operacion__ruta">PUT /api/v1/modulos/:id</p>
+        <form class="m-form m-form--app" id="form-modulos-actualizar" data-action="modulos.actualizar" data-params="id" data-refresh="lista-modulos-listar" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-modulos-actualizar-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-modulos-actualizar-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-modulos-actualizar-id-error">
+            
+            <p class="a-error" id="form-modulos-actualizar-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-modulos-actualizar-nombre">Nombre <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="form-modulos-actualizar-nombre" name="nombre" data-type="text" autocomplete="off" aria-describedby="form-modulos-actualizar-nombre-error">
+            
+            <p class="a-error" id="form-modulos-actualizar-nombre-error" data-error-for="nombre"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-modulos-actualizar-ruta">Ruta <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="form-modulos-actualizar-ruta" name="ruta" data-type="text" autocomplete="off" aria-describedby="form-modulos-actualizar-ruta-error">
+            
+            <p class="a-error" id="form-modulos-actualizar-ruta-error" data-error-for="ruta"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-modulos-actualizar-estado">Estado <span class="a-label__opcional">(opcional)</span></label>
+            <select class="a-select" id="form-modulos-actualizar-estado" name="estado" aria-describedby="form-modulos-actualizar-estado-error">
+              <option value="">Sin cambio</option>
+              <option value="activo">Activo</option>
+              <option value="inactivo">Inactivo</option>
+            </select>
+            
+            <p class="a-error" id="form-modulos-actualizar-estado-error" data-error-for="estado"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Guardar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      <article class="o-operacion" id="op-modulos-eliminar" aria-labelledby="op-modulos-eliminar-t">
+        <h3 id="op-modulos-eliminar-t">Eliminar</h3>
+        <p class="o-operacion__ruta">DELETE /api/v1/modulos/:id</p>
+        <form class="m-form m-form--app" id="form-modulos-eliminar" data-action="modulos.eliminar" data-params="id" data-refresh="lista-modulos-listar" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-modulos-eliminar-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-modulos-eliminar-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-modulos-eliminar-id-error">
+            
+            <p class="a-error" id="form-modulos-eliminar-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-modulos-eliminar-confirmar"><input type="checkbox" id="form-modulos-eliminar-confirmar" name="_confirmar" required> <span>Confirmo esta acción; no se puede deshacer desde aquí.</span></label>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--peligro a-btn--compacto" type="submit">Eliminar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      </div>
+    </section>
+      </div>
+      </div>
+      <div class="m-tabs__panel">
+      <div class="o-bloque">
+    <section class="o-crud" id="lista-permisos-listar" data-list="permisos.listar" data-id-field="id" data-autoload data-state="loading" aria-labelledby="lista-permisos-listar-titulo">
+      <div class="o-crud__cabeza">
+        <div>
+          <h2 id="lista-permisos-listar-titulo">Listado de permisos</h2>
+          <p><span class="o-crud__total" data-role="total">0</span> registros</p>
+          <p class="o-operacion__ruta">GET /api/v1/permisos</p>
+        </div>
+        <div class="o-crud__acciones"><a class="a-btn a-btn--compacto" href="#modal-permisos-crear">Nuevo registro en permisos</a></div>
+      </div>
+      <div data-estado-vista="idle" class="m-vacio"><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="loading" aria-hidden="true"><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--corta"></span></div>
+      <div data-estado-vista="empty" class="m-vacio"><p class="m-vacio__titulo">Sin registros</p><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
+      <div class="m-tabla m-tabla--apilable">
+        <table>
+          <thead><tr><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-permisos-obtener" data-fill-target="form-permisos-obtener" data-submit="form-permisos-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-permisos" data-fill-target="form-permisos-actualizar,form-permisos-eliminar">Seleccionar</a></template>
+      </div>
+      
+    </section>
+    <section class="o-bloque" id="ops-permisos" aria-labelledby="ops-permisos-t">
+      <h2 id="ops-permisos-t">Operaciones: permisos</h2>
+      <div class="o-operaciones">
+      <article class="o-operacion o-operacion--ancha" id="op-permisos-obtener" aria-labelledby="op-permisos-obtener-t">
+        <h3 id="op-permisos-obtener-t">Consultar por ID</h3>
+        <p class="o-operacion__ruta">GET /api/v1/permisos/:id</p>
+        <form class="m-form m-form--app" id="form-permisos-obtener" data-action="permisos.obtener" data-params="id" data-result="det-permisos-obtener" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-permisos-obtener-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-permisos-obtener-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-permisos-obtener-id-error">
+            
+            <p class="a-error" id="form-permisos-obtener-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Consultar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <div class="o-detalle" id="det-permisos-obtener" aria-live="polite"><div data-role="detalle"></div></div>
+      </article>
+      <article class="o-operacion" id="op-permisos-actualizar" aria-labelledby="op-permisos-actualizar-t">
+        <h3 id="op-permisos-actualizar-t">Actualizar</h3>
+        <p class="o-operacion__ruta">PUT /api/v1/permisos/:id</p>
+        <form class="m-form m-form--app" id="form-permisos-actualizar" data-action="permisos.actualizar" data-params="id" data-refresh="lista-permisos-listar" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-permisos-actualizar-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-permisos-actualizar-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-permisos-actualizar-id-error">
+            
+            <p class="a-error" id="form-permisos-actualizar-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-permisos-actualizar-idRol">ID rol <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="number" id="form-permisos-actualizar-idRol" name="idRol" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" aria-describedby="form-permisos-actualizar-idRol-error">
+            
+            <p class="a-error" id="form-permisos-actualizar-idRol-error" data-error-for="idRol"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-permisos-actualizar-idModulo">ID del módulo <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="number" id="form-permisos-actualizar-idModulo" name="idModulo" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" aria-describedby="form-permisos-actualizar-idModulo-error">
+            
+            <p class="a-error" id="form-permisos-actualizar-idModulo-error" data-error-for="idModulo"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-permisos-actualizar-puedeVer"><input type="checkbox" id="form-permisos-actualizar-puedeVer" name="puedeVer" data-type="bool"> <span>Puede ver</span></label>
+            <p class="a-error" id="form-permisos-actualizar-puedeVer-error" data-error-for="puedeVer"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-permisos-actualizar-puedeCrear"><input type="checkbox" id="form-permisos-actualizar-puedeCrear" name="puedeCrear" data-type="bool"> <span>Puede crear</span></label>
+            <p class="a-error" id="form-permisos-actualizar-puedeCrear-error" data-error-for="puedeCrear"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-permisos-actualizar-puedeEditar"><input type="checkbox" id="form-permisos-actualizar-puedeEditar" name="puedeEditar" data-type="bool"> <span>Puede editar</span></label>
+            <p class="a-error" id="form-permisos-actualizar-puedeEditar-error" data-error-for="puedeEditar"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-permisos-actualizar-puedeCambiarEstado"><input type="checkbox" id="form-permisos-actualizar-puedeCambiarEstado" name="puedeCambiarEstado" data-type="bool"> <span>Puede cambiar estado</span></label>
+            <p class="a-error" id="form-permisos-actualizar-puedeCambiarEstado-error" data-error-for="puedeCambiarEstado"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-permisos-actualizar-estado">Estado <span class="a-label__opcional">(opcional)</span></label>
+            <select class="a-select" id="form-permisos-actualizar-estado" name="estado" aria-describedby="form-permisos-actualizar-estado-error">
+              <option value="">Sin cambio</option>
+              <option value="activo">Activo</option>
+              <option value="inactivo">Inactivo</option>
+            </select>
+            
+            <p class="a-error" id="form-permisos-actualizar-estado-error" data-error-for="estado"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Guardar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      <article class="o-operacion" id="op-permisos-eliminar" aria-labelledby="op-permisos-eliminar-t">
+        <h3 id="op-permisos-eliminar-t">Eliminar</h3>
+        <p class="o-operacion__ruta">DELETE /api/v1/permisos/:id</p>
+        <form class="m-form m-form--app" id="form-permisos-eliminar" data-action="permisos.eliminar" data-params="id" data-refresh="lista-permisos-listar" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-permisos-eliminar-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-permisos-eliminar-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-permisos-eliminar-id-error">
+            
+            <p class="a-error" id="form-permisos-eliminar-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-permisos-eliminar-confirmar"><input type="checkbox" id="form-permisos-eliminar-confirmar" name="_confirmar" required> <span>Confirmo esta acción; no se puede deshacer desde aquí.</span></label>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--peligro a-btn--compacto" type="submit">Eliminar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      </div>
+    </section>
+      </div>
+      </div>
+    </div>
+    <section class="m-modal" id="modal-roles-crear" aria-labelledby="modal-roles-crear-titulo">
+      <div class="m-modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-roles-crear-titulo">
+        <div class="m-modal__cabeza">
+          <div>
+            <h2 id="modal-roles-crear-titulo">Nuevo registro en roles</h2>
+            <span class="m-modal__registro"><code>POST /api/v1/roles</code></span>
+          </div>
+          <a class="m-modal__cerrar" href="#cerrar" aria-label="Cerrar"><svg class="a-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></a>
+        </div>
+        <form class="m-form m-form--app" id="form-roles-crear" data-action="roles.crear" data-refresh="lista-roles-listar" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-roles-crear-nombre">Nombre</label>
+            <input class="a-input" type="text" id="form-roles-crear-nombre" name="nombre" data-type="text" autocomplete="off" required aria-describedby="form-roles-crear-nombre-error">
+            
+            <p class="a-error" id="form-roles-crear-nombre-error" data-error-for="nombre"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Crear</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+    <section class="m-modal" id="modal-modulos-crear" aria-labelledby="modal-modulos-crear-titulo">
+      <div class="m-modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-modulos-crear-titulo">
+        <div class="m-modal__cabeza">
+          <div>
+            <h2 id="modal-modulos-crear-titulo">Nuevo registro en módulos</h2>
+            <span class="m-modal__registro"><code>POST /api/v1/modulos</code></span>
+          </div>
+          <a class="m-modal__cerrar" href="#cerrar" aria-label="Cerrar"><svg class="a-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></a>
+        </div>
+        <form class="m-form m-form--app" id="form-modulos-crear" data-action="modulos.crear" data-refresh="lista-modulos-listar" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-modulos-crear-nombre">Nombre</label>
+            <input class="a-input" type="text" id="form-modulos-crear-nombre" name="nombre" data-type="text" autocomplete="off" required aria-describedby="form-modulos-crear-nombre-error">
+            
+            <p class="a-error" id="form-modulos-crear-nombre-error" data-error-for="nombre"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-modulos-crear-ruta">Ruta</label>
+            <input class="a-input" type="text" id="form-modulos-crear-ruta" name="ruta" data-type="text" autocomplete="off" required aria-describedby="form-modulos-crear-ruta-error">
+            
+            <p class="a-error" id="form-modulos-crear-ruta-error" data-error-for="ruta"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-modulos-crear-estado">Estado <span class="a-label__opcional">(opcional)</span></label>
+            <select class="a-select" id="form-modulos-crear-estado" name="estado" aria-describedby="form-modulos-crear-estado-error">
+              <option value="">Sin cambio</option>
+              <option value="activo">Activo</option>
+              <option value="inactivo">Inactivo</option>
+            </select>
+            
+            <p class="a-error" id="form-modulos-crear-estado-error" data-error-for="estado"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Crear</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+    <section class="m-modal" id="modal-permisos-crear" aria-labelledby="modal-permisos-crear-titulo">
+      <div class="m-modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-permisos-crear-titulo">
+        <div class="m-modal__cabeza">
+          <div>
+            <h2 id="modal-permisos-crear-titulo">Nuevo registro en permisos</h2>
+            <span class="m-modal__registro"><code>POST /api/v1/permisos</code></span>
+          </div>
+          <a class="m-modal__cerrar" href="#cerrar" aria-label="Cerrar"><svg class="a-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></a>
+        </div>
+        <form class="m-form m-form--app" id="form-permisos-crear" data-action="permisos.crear" data-refresh="lista-permisos-listar" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-permisos-crear-idRol">ID rol</label>
+            <input class="a-input" type="number" id="form-permisos-crear-idRol" name="idRol" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required aria-describedby="form-permisos-crear-idRol-error">
+            
+            <p class="a-error" id="form-permisos-crear-idRol-error" data-error-for="idRol"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-permisos-crear-idModulo">ID del módulo</label>
+            <input class="a-input" type="number" id="form-permisos-crear-idModulo" name="idModulo" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required aria-describedby="form-permisos-crear-idModulo-error">
+            
+            <p class="a-error" id="form-permisos-crear-idModulo-error" data-error-for="idModulo"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-permisos-crear-puedeVer"><input type="checkbox" id="form-permisos-crear-puedeVer" name="puedeVer" data-type="bool"> <span>Puede ver</span></label>
+            <p class="a-error" id="form-permisos-crear-puedeVer-error" data-error-for="puedeVer"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-permisos-crear-puedeCrear"><input type="checkbox" id="form-permisos-crear-puedeCrear" name="puedeCrear" data-type="bool"> <span>Puede crear</span></label>
+            <p class="a-error" id="form-permisos-crear-puedeCrear-error" data-error-for="puedeCrear"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-permisos-crear-puedeEditar"><input type="checkbox" id="form-permisos-crear-puedeEditar" name="puedeEditar" data-type="bool"> <span>Puede editar</span></label>
+            <p class="a-error" id="form-permisos-crear-puedeEditar-error" data-error-for="puedeEditar"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-permisos-crear-puedeCambiarEstado"><input type="checkbox" id="form-permisos-crear-puedeCambiarEstado" name="puedeCambiarEstado" data-type="bool"> <span>Puede cambiar estado</span></label>
+            <p class="a-error" id="form-permisos-crear-puedeCambiarEstado-error" data-error-for="puedeCambiarEstado"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-permisos-crear-estado">Estado <span class="a-label__opcional">(opcional)</span></label>
+            <select class="a-select" id="form-permisos-crear-estado" name="estado" aria-describedby="form-permisos-crear-estado-error">
+              <option value="">Sin cambio</option>
+              <option value="activo">Activo</option>
+              <option value="inactivo">Inactivo</option>
+            </select>
+            
+            <p class="a-error" id="form-permisos-crear-estado-error" data-error-for="estado"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Crear</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+    </main>
+  </div>
+</div>
+</body>
+</html>
