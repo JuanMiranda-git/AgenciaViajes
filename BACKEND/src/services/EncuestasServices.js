@@ -15,7 +15,9 @@ class EncuestasServices {
   // ---- Crear encuesta (cliente envia survey) ----
 
   async crear(data) {
-    const { id_reserva, id_cliente, calificacion, comentario } = data;
+    const { id_reserva, id_cliente, comentario } = data;
+    // La columna es calificacion_general; se acepta tambien "calificacion".
+    const calificacion = data.calificacion_general ?? data.calificacion;
 
     if (!id_reserva) {
       throw AppError.validacion('El id_reserva es obligatorio.');
@@ -37,11 +39,40 @@ class EncuestasServices {
       throw AppError.noEncontrado(`No se encontro la reserva con id ${id_reserva}.`);
     }
 
-    const result = await this.database.ejecutarConsulta(
-      `INSERT INTO encuestas (id_reserva, id_cliente, calificacion, comentario, fecha_envio)
-       VALUES (?, ?, ?, ?, NOW())`,
-      [id_reserva, id_cliente, cal, comentario ?? null]
-    );
+    const opcional = (valor, campo) => {
+      if (valor === undefined || valor === null || valor === '') return null;
+      const n = parseInt(valor, 10);
+      if (!Number.isInteger(n) || n < 1 || n > 5) {
+        throw AppError.validacion(`La ${campo} debe ser un numero entero entre 1 y 5.`);
+      }
+      return n;
+    };
+    const anonima = data.anonima === true || data.anonima === 1 || data.anonima === '1' || data.anonima === 'true';
+
+    let result;
+    try {
+      result = await this.database.ejecutarConsulta(
+        `INSERT INTO encuestas
+           (id_reserva, id_cliente, anonima, calificacion_general, calificacion_transporte,
+            calificacion_alojamiento, calificacion_itinerario, comentario)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
+          id_reserva,
+          anonima ? null : id_cliente,
+          anonima ? 1 : 0,
+          cal,
+          opcional(data.calificacion_transporte, 'calificacion de transporte'),
+          opcional(data.calificacion_alojamiento, 'calificacion de alojamiento'),
+          opcional(data.calificacion_itinerario, 'calificacion de itinerario'),
+          comentario ?? null
+        ]
+      );
+    } catch (error) {
+      if (error.code === 'ER_DUP_ENTRY') {
+        throw AppError.conflicto('Esta reserva ya tiene una encuesta registrada.');
+      }
+      throw error;
+    }
 
     return this._obtenerPorId(result.insertId);
   }
@@ -62,13 +93,13 @@ class EncuestasServices {
     const total = countRow.total;
 
     const filas = await this.database.ejecutarConsulta(
-      `SELECT e.id_encuesta, e.id_reserva, e.id_cliente, e.calificacion, e.comentario,
-              e.fecha_envio, e.fecha_respuesta,
+      `SELECT e.id_encuesta, e.id_reserva, e.id_cliente,
+              e.calificacion_general AS calificacion, e.comentario, e.fecha,
               c.nombre_completo AS cliente
        FROM encuestas e
        LEFT JOIN clientes c ON c.id_cliente = e.id_cliente
        WHERE e.categoria IS NULL
-       ORDER BY e.fecha_envio ASC
+       ORDER BY e.fecha ASC
        LIMIT ? OFFSET ?`,
       [limite, offset]
     );
@@ -87,7 +118,7 @@ class EncuestasServices {
     }
 
     await this.database.ejecutarConsulta(
-      `UPDATE encuestas SET categoria = ?, fecha_respuesta = NOW() WHERE id_encuesta = ?`,
+      'UPDATE encuestas SET categoria = ? WHERE id_encuesta = ?',
       [data.categoria, id]
     );
 
