@@ -19,12 +19,16 @@ class DesempenoServices {
     const params = [];
 
     if (query.desde) {
-      condiciones.push('e.fecha_envio >= ?');
+      condiciones.push('e.fecha >= ?');
       params.push(new Date(query.desde));
     }
     if (query.hasta) {
-      condiciones.push('e.fecha_envio <= ?');
+      condiciones.push('e.fecha <= ?');
       params.push(new Date(query.hasta));
+    }
+    if (query.categoria) {
+      condiciones.push('e.categoria = ?');
+      params.push(String(query.categoria));
     }
     if (query.paquete) {
       const idPaquete = parseInt(query.paquete, 10);
@@ -50,8 +54,9 @@ class DesempenoServices {
     const where = condiciones.length > 0 ? `WHERE ${condiciones.join(' AND ')}` : '';
 
     const filas = await this.database.ejecutarConsulta(
-      `SELECT e.id_encuesta, e.calificacion, e.comentario, e.categoria,
-              e.fecha_envio, e.fecha_respuesta,
+      `SELECT e.id_encuesta, e.id_reserva, e.calificacion_general AS calificacion,
+              e.calificacion_transporte, e.calificacion_alojamiento, e.calificacion_itinerario,
+              e.comentario, e.categoria, e.fecha,
               c.nombre_completo AS cliente,
               p.nombre AS paquete
        FROM encuestas e
@@ -59,7 +64,7 @@ class DesempenoServices {
        LEFT JOIN clientes c ON c.id_cliente = e.id_cliente
        LEFT JOIN paquetes_turisticos p ON p.id_paquete = r.id_paquete
        ${where}
-       ORDER BY e.fecha_envio DESC`,
+       ORDER BY e.fecha DESC`,
       params
     );
 
@@ -88,22 +93,39 @@ class DesempenoServices {
 
   // ---- HU-71: Generar informe ----
 
+  // La tabla guarda titulo, periodo y un JSON de metricas (NOT NULL).
+  // Las metricas se calculan con el reporte de reservas del periodo.
   async generarInforme(data, idUsuario) {
-    if (!data.tipo || typeof data.tipo !== 'string' || data.tipo.trim().length === 0) {
-      throw AppError.validacion('El campo "tipo" es obligatorio.');
+    const titulo = String(data.titulo ?? data.tipo ?? '').trim();
+    if (!titulo) {
+      throw AppError.validacion('El campo "tipo" (titulo del informe) es obligatorio.');
+    }
+    if (titulo.length > 150) {
+      throw AppError.validacion('El titulo del informe no puede superar 150 caracteres.');
     }
     if (!data.periodo_inicio || !data.periodo_fin) {
       throw AppError.validacion('Los campos "periodo_inicio" y "periodo_fin" son obligatorios.');
     }
+    if (String(data.periodo_fin) < String(data.periodo_inicio)) {
+      throw AppError.validacion('"periodo_fin" no puede ser anterior a "periodo_inicio".');
+    }
+
+    const reservas = await this.reporteReservas({ desde: data.periodo_inicio, hasta: `${data.periodo_fin} 23:59:59` });
+    const metricas = {
+      reservas: reservas.resumen,
+      top_paquetes: reservas.top_paquetes,
+      parametros: data.parametros ?? null
+    };
 
     const result = await this.database.ejecutarConsulta(
-      `INSERT INTO informes_desempeno (tipo, periodo_inicio, periodo_fin, parametros, url_archivo, id_usuario)
-       VALUES (?, ?, ?, ?, NULL, ?)`,
+      `INSERT INTO informes_desempeno (titulo, periodo_inicio, periodo_fin, metricas, recomendaciones, id_usuario)
+       VALUES (?, ?, ?, ?, ?, ?)`,
       [
-        data.tipo.trim(),
+        titulo,
         data.periodo_inicio,
         data.periodo_fin,
-        data.parametros ? JSON.stringify(data.parametros) : null,
+        JSON.stringify(metricas),
+        data.recomendaciones ?? null,
         idUsuario ?? null
       ]
     );
@@ -151,10 +173,10 @@ class DesempenoServices {
 
     if (query.periodo) {
       const periodos = {
-        hoy: 'DATE(r.fecha_reserva) = CURDATE()',
-        semana: 'r.fecha_reserva >= DATE_SUB(NOW(), INTERVAL 7 DAY)',
-        mes: 'r.fecha_reserva >= DATE_SUB(NOW(), INTERVAL 30 DAY)',
-        anio: 'r.fecha_reserva >= DATE_SUB(NOW(), INTERVAL 1 YEAR)'
+        hoy: 'DATE(r.created_at) = CURDATE()',
+        semana: 'r.created_at >= DATE_SUB(NOW(), INTERVAL 7 DAY)',
+        mes: 'r.created_at >= DATE_SUB(NOW(), INTERVAL 30 DAY)',
+        anio: 'r.created_at >= DATE_SUB(NOW(), INTERVAL 1 YEAR)'
       };
       if (!periodos[query.periodo]) {
         throw AppError.validacion('El periodo debe ser: hoy, semana, mes, anio.');
@@ -163,11 +185,11 @@ class DesempenoServices {
     }
 
     if (query.desde) {
-      condiciones.push('r.fecha_reserva >= ?');
+      condiciones.push('r.created_at >= ?');
       params.push(new Date(query.desde));
     }
     if (query.hasta) {
-      condiciones.push('r.fecha_reserva <= ?');
+      condiciones.push('r.created_at <= ?');
       params.push(new Date(query.hasta));
     }
 
@@ -180,14 +202,14 @@ class DesempenoServices {
          SUM(CASE WHEN r.estado = 'confirmada' THEN 1 ELSE 0 END) AS confirmadas,
          SUM(CASE WHEN r.estado = 'cancelada' THEN 1 ELSE 0 END) AS canceladas,
          SUM(CASE WHEN r.estado = 'completada' THEN 1 ELSE 0 END) AS completadas,
-         COALESCE(SUM(r.total), 0) AS ventas_total
+         COALESCE(SUM(r.valor_total), 0) AS ventas_total
        FROM reservas r
        ${where}`,
       params
     );
 
     const porPaquete = await this.database.ejecutarConsulta(
-      `SELECT p.nombre AS paquete, COUNT(r.id_reserva) AS reservas, COALESCE(SUM(r.total), 0) AS ventas
+      `SELECT p.nombre AS paquete, COUNT(r.id_reserva) AS reservas, COALESCE(SUM(r.valor_total), 0) AS ventas
        FROM reservas r
        LEFT JOIN paquetes_turisticos p ON p.id_paquete = r.id_paquete
        ${where}
@@ -209,11 +231,11 @@ class DesempenoServices {
     const params = [];
 
     if (query.desde) {
-      condiciones.push('r.fecha_reserva >= ?');
+      condiciones.push('r.created_at >= ?');
       params.push(new Date(query.desde));
     }
     if (query.hasta) {
-      condiciones.push('r.fecha_reserva <= ?');
+      condiciones.push('r.created_at <= ?');
       params.push(new Date(query.hasta));
     }
 

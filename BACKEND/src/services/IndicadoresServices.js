@@ -18,10 +18,10 @@ class IndicadoresServices {
 
     if (query.periodo) {
       const periodos = {
-        hoy: 'DATE(fecha_reserva) = CURDATE()',
-        semana: 'fecha_reserva >= DATE_SUB(NOW(), INTERVAL 7 DAY)',
-        mes: 'fecha_reserva >= DATE_SUB(NOW(), INTERVAL 30 DAY)',
-        anio: 'fecha_reserva >= DATE_SUB(NOW(), INTERVAL 1 YEAR)'
+        hoy: 'DATE(created_at) = CURDATE()',
+        semana: 'created_at >= DATE_SUB(NOW(), INTERVAL 7 DAY)',
+        mes: 'created_at >= DATE_SUB(NOW(), INTERVAL 30 DAY)',
+        anio: 'created_at >= DATE_SUB(NOW(), INTERVAL 1 YEAR)'
       };
       if (!periodos[query.periodo]) {
         throw AppError.validacion('El periodo debe ser: hoy, semana, mes, anio.');
@@ -44,13 +44,13 @@ class IndicadoresServices {
 
     // Total de ventas
     const ventasRows = await this.database.ejecutarConsulta(
-      `SELECT COALESCE(SUM(total), 0) AS ventas_total FROM reservas ${whereFechaReserva}`
+      `SELECT COALESCE(SUM(valor_total), 0) AS ventas_total FROM reservas ${whereFechaReserva}`
     );
     const ventas_total = ventasRows[0].ventas_total;
 
     // Paquetes publicados (activos)
     const paquetesRows = await this.database.ejecutarConsulta(
-      `SELECT COUNT(*) AS total FROM paquetes_turisticos WHERE estado = 'activo' OR estado = 1`
+      `SELECT COUNT(*) AS total FROM paquetes_turisticos WHERE estado = 'publicado'`
     );
     const paquetes_publicados = paquetesRows[0].total;
 
