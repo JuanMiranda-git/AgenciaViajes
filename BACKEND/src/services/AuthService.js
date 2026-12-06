@@ -331,7 +331,7 @@ class AuthService {
 
   async _cargarPermisos(id_rol) {
     return this.db.ejecutarConsulta(
-      `SELECT m.ruta AS modulo,
+      `SELECT TRIM(LEADING '/' FROM m.ruta) AS modulo,
               p.puede_ver, p.puede_crear, p.puede_editar, p.puede_cambiar_estado
          FROM permisos p
          JOIN modulos m ON m.id_modulo = p.id_modulo
