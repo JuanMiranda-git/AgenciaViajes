@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transporte | Panel de gestión | Tours Out Here</title>
+  <meta name="description" content="Vehículos de los proveedores y su programación por paquete.">
+  <meta name="theme-color" content="#000338">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/playfair-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ebgaramond-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/CSS/01_atoms/a01-root.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a02-typography.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a03-buttons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a04-forms.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a05-badges.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a06-icons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a07-avatars.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a08-skeletons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a09-dividers.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a10-guard.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m01-nav.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m02-dropdown.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m03-hero.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m04-weather-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m05-package-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m06-search-filters.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m07-form-field.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m08-data-table.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m09-pagination.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m10-alert.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m11-modal.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m12-tabs.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m13-stat-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m14-empty-state.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m15-breadcrumb.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o01-site-header.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o02-site-footer.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o03-dashboard-shell.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o04-card-grid.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o05-crud-panel.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o06-auth-panel.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o07-weather-section.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o08-featured-packages.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o09-pqr-section.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o10-dashboard-overview.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o11-itinerary-timeline.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o12-notification-list.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o13-api-console.css">
+  <script type="module" src="/HTML/JavaScript_Fetch/pages/mgmt-transporte.page.js"></script>
+</head>
+<body>
+<a class="a-saltar" href="#contenido">Saltar al contenido</a>
+<div class="o-panel">
+  <input class="o-panel__toggle" type="checkbox" id="menu-panel" aria-label="Mostrar el menú del panel">
+  <aside class="o-panel__lateral">
+    <div class="o-panel__cabeza-movil">
+      <a class="o-panel__marca" href="/index.html" aria-label="Tours Out Here, sitio público">
+        <img class="a-marca" src="/img/favicon.svg" alt="" width="36" height="36">
+        <span>
+          <span class="a-wordmark">Tours Out Here</span>
+          <span class="o-panel__area">Panel de gestión</span>
+        </span>
+      </a>
+      <label class="o-panel__abrir" for="menu-panel" aria-hidden="true">Menú</label>
+    </div>
+    <nav class="o-panel__nav" aria-label="Panel de gestión">
+        <div class="o-panel__grupo">
+          
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/index.html">Resumen</a></li>
+            <li><a href="/HTML/Management_Dashboard/api-console.html">Consola de API</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Comercial</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/paquetes.html">Paquetes</a></li>
+            <li><a href="/HTML/Management_Dashboard/itinerarios.html">Itinerarios</a></li>
+            <li><a href="/HTML/Management_Dashboard/reservas.html">Reservas</a></li>
+            <li><a href="/HTML/Management_Dashboard/ventas-pagos.html">Ventas y pagos</a></li>
+            <li><a href="/HTML/Management_Dashboard/clientes.html">Clientes</a></li>
+            <li><a href="/HTML/Management_Dashboard/pqr.html">PQR</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Operación</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/proveedores.html">Proveedores</a></li>
+            <li><a href="/HTML/Management_Dashboard/contratos.html">Contratos</a></li>
+            <li><a href="/HTML/Management_Dashboard/transporte.html" aria-current="page">Transporte</a></li>
+            <li><a href="/HTML/Management_Dashboard/clima.html">Clima</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Sistema</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/usuarios.html">Usuarios</a></li>
+            <li><a href="/HTML/Management_Dashboard/roles-permisos.html">Roles y permisos</a></li>
+            <li><a href="/HTML/Management_Dashboard/notificaciones.html">Notificaciones</a></li>
+            <li><a href="/HTML/Management_Dashboard/desempeno.html">Desempeño</a></li>
+            <li><a href="/HTML/Management_Dashboard/auditoria.html">Auditoría</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Cuenta</span>
+          <ul>
+            <li><a href="/HTML/Management_Dashboard/perfil.html">Mi perfil</a></li>
+          </ul>
+        </div>
+    </nav>
+    <div class="o-panel__lateral-pie">
+      <p><a href="/index.html">Volver al sitio público</a></p>
+    </div>
+  </aside>
+  <div class="o-panel__trabajo">
+    <header class="o-panel__barra">
+      <h1 class="o-panel__titulo">Transporte</h1>
+      <div class="o-panel__usuario">
+        <span class="o-panel__quien">
+          <strong data-sesion-nombre></strong>
+          <small data-sesion-rol></small>
+        </span>
+        <span class="a-avatar" data-sesion-iniciales aria-hidden="true"></span>
+        <button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="logout">Cerrar sesión</button>
+      </div>
+    </header>
+    <main class="o-panel__contenido" id="contenido">
+<p class="o-panel__intro">Vehículos de los proveedores y su programación por paquete.</p>
+    <div class="m-tabs">
+      <input type="radio" name="pestanas" id="tab-transportes" checked><label for="tab-transportes">Transportes</label>
+      <input type="radio" name="pestanas" id="tab-programaciones"><label for="tab-programaciones">Programaciones</label>
+      <div class="m-tabs__panel">
+      <div class="o-bloque">
+    <section class="o-crud" id="lista-transportes-listar" data-list="transportes.listar" data-id-field="id_transporte" data-autoload data-paginated data-limit="20" data-state="loading" aria-labelledby="lista-transportes-listar-titulo">
+      <div class="o-crud__cabeza">
+        <div>
+          <h2 id="lista-transportes-listar-titulo">Listado de transportes</h2>
+          <p><span class="o-crud__total" data-role="total">0</span> registros</p>
+          <p class="o-operacion__ruta">GET /api/v1/transportes</p>
+        </div>
+        <div class="o-crud__acciones"><a class="a-btn a-btn--compacto" href="#modal-transportes-crear">Nuevo registro en transportes</a></div>
+      </div>
+      <form class="m-filtros m-filtros--app" data-filter role="search" aria-label="Filtrar listado de transportes">
+        <div class="m-campo">
+            <label class="a-label" for="f-transportes-listar-tipo">Tipo <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="f-transportes-listar-tipo" name="tipo" data-type="text" autocomplete="off" aria-describedby="f-transportes-listar-tipo-error">
+            
+            <p class="a-error" id="f-transportes-listar-tipo-error" data-error-for="tipo"></p>
+          </div>
+        <div class="m-campo">
+            <label class="a-label" for="f-transportes-listar-disponibilidad">Disponibilidad <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="f-transportes-listar-disponibilidad" name="disponibilidad" data-type="text" autocomplete="off" aria-describedby="f-transportes-listar-disponibilidad-error">
+            
+            <p class="a-error" id="f-transportes-listar-disponibilidad-error" data-error-for="disponibilidad"></p>
+          </div>
+        <div class="m-campo">
+            <label class="a-label" for="f-transportes-listar-proveedor">Proveedor <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="number" id="f-transportes-listar-proveedor" name="proveedor" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" aria-describedby="f-transportes-listar-proveedor-error">
+            
+            <p class="a-error" id="f-transportes-listar-proveedor-error" data-error-for="proveedor"></p>
+          </div>
+        <div class="m-filtros__accion"><button class="a-btn a-btn--secundario a-btn--compacto" type="submit">Filtrar</button></div>
+      </form>
+      <div data-estado-vista="idle" class="m-vacio"><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="loading" aria-hidden="true"><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--corta"></span></div>
+      <div data-estado-vista="empty" class="m-vacio"><p class="m-vacio__titulo">Sin registros</p><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
+      <div class="m-tabla m-tabla--apilable">
+        <table>
+          <thead><tr><th scope="col" data-field="tipo_vehiculo">Vehículo</th><th scope="col" data-field="placa_o_codigo">Placa o código</th><th scope="col" data-field="capacidad" data-format="number">Capacidad</th><th scope="col" data-field="disponibilidad" data-format="bool">Disponible</th><th scope="col" data-field="estado" data-format="estado">Estado</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-transportes-obtener" data-fill-target="form-transportes-obtener" data-submit="form-transportes-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-transportes" data-fill-target="form-transportes-actualizar,form-transportes-cambiarEstado">Seleccionar</a></template>
+      </div>
+      <nav class="m-paginacion" data-role="paginacion" aria-label="Paginación">
+        <span data-role="pagina-actual"></span>
+        <span class="m-paginacion__botones"><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-page="prev">Anterior</button><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-page="next">Siguiente</button></span>
+      </nav>
+    </section>
+    <section class="o-bloque" id="ops-transportes" aria-labelledby="ops-transportes-t">
+      <h2 id="ops-transportes-t">Operaciones: transportes</h2>
+      <div class="o-operaciones">
+      <article class="o-operacion o-operacion--ancha" id="op-transportes-obtener" aria-labelledby="op-transportes-obtener-t">
+        <h3 id="op-transportes-obtener-t">Consultar por ID</h3>
+        <p class="o-operacion__ruta">GET /api/v1/transportes/:id</p>
+        <form class="m-form m-form--app" id="form-transportes-obtener" data-action="transportes.obtener" data-params="id" data-result="det-transportes-obtener" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-transportes-obtener-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-transportes-obtener-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-transportes-obtener-id-error">
+            
+            <p class="a-error" id="form-transportes-obtener-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Consultar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <div class="o-detalle" id="det-transportes-obtener" aria-live="polite"><div data-role="detalle"></div></div>
+      </article>
+      <article class="o-operacion" id="op-transportes-actualizar" aria-labelledby="op-transportes-actualizar-t">
+        <h3 id="op-transportes-actualizar-t">Actualizar</h3>
+        <p class="o-operacion__ruta">PUT /api/v1/transportes/:id</p>
+        <form class="m-form m-form--app" id="form-transportes-actualizar" data-action="transportes.actualizar" data-params="id" data-refresh="lista-transportes-listar" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-transportes-actualizar-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-transportes-actualizar-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-transportes-actualizar-id-error">
+            
+            <p class="a-error" id="form-transportes-actualizar-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-transportes-actualizar-tipo_vehiculo">Tipo vehículo</label>
+            <input class="a-input" type="text" id="form-transportes-actualizar-tipo_vehiculo" name="tipo_vehiculo" data-type="text" autocomplete="off" required aria-describedby="form-transportes-actualizar-tipo_vehiculo-error">
+            
+            <p class="a-error" id="form-transportes-actualizar-tipo_vehiculo-error" data-error-for="tipo_vehiculo"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-transportes-actualizar-placa_o_codigo">Placa o código</label>
+            <input class="a-input" type="text" id="form-transportes-actualizar-placa_o_codigo" name="placa_o_codigo" data-type="text" autocomplete="off" required aria-describedby="form-transportes-actualizar-placa_o_codigo-error">
+            
+            <p class="a-error" id="form-transportes-actualizar-placa_o_codigo-error" data-error-for="placa_o_codigo"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-transportes-actualizar-capacidad">Capacidad</label>
+            <input class="a-input" type="number" id="form-transportes-actualizar-capacidad" name="capacidad" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required aria-describedby="form-transportes-actualizar-capacidad-error">
+            
+            <p class="a-error" id="form-transportes-actualizar-capacidad-error" data-error-for="capacidad"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-transportes-actualizar-disponibilidad"><input type="checkbox" id="form-transportes-actualizar-disponibilidad" name="disponibilidad" data-type="bool"> <span>Disponibilidad</span></label>
+            <p class="a-error" id="form-transportes-actualizar-disponibilidad-error" data-error-for="disponibilidad"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Guardar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      <article class="o-operacion" id="op-transportes-cambiarEstado" aria-labelledby="op-transportes-cambiarEstado-t">
+        <h3 id="op-transportes-cambiarEstado-t">Cambiar estado</h3>
+        <p class="o-operacion__ruta">PATCH /api/v1/transportes/:id/estado</p>
+        <form class="m-form m-form--app" id="form-transportes-cambiarEstado" data-action="transportes.cambiarEstado" data-params="id" data-refresh="lista-transportes-listar" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-transportes-cambiarEstado-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-transportes-cambiarEstado-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-transportes-cambiarEstado-id-error">
+            
+            <p class="a-error" id="form-transportes-cambiarEstado-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-transportes-cambiarEstado-estado">Estado</label>
+            <select class="a-select" id="form-transportes-cambiarEstado-estado" name="estado" required aria-describedby="form-transportes-cambiarEstado-estado-error">
+              <option value="">Elige una opción</option>
+              <option value="activo">Activo</option>
+              <option value="inactivo">Inactivo</option>
+            </select>
+            
+            <p class="a-error" id="form-transportes-cambiarEstado-estado-error" data-error-for="estado"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Guardar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      </div>
+    </section>
+      </div>
+      </div>
+      <div class="m-tabs__panel">
+      <div class="o-bloque">
+    <section class="o-crud" id="lista-programaciones-listar" data-list="programaciones.listar" data-id-field="id" data-autoload data-state="loading" aria-labelledby="lista-programaciones-listar-titulo">
+      <div class="o-crud__cabeza">
+        <div>
+          <h2 id="lista-programaciones-listar-titulo">Listado de programaciones</h2>
+          <p><span class="o-crud__total" data-role="total">0</span> registros</p>
+          <p class="o-operacion__ruta">GET /api/v1/programaciones-transporte</p>
+        </div>
+        <div class="o-crud__acciones"><a class="a-btn a-btn--compacto" href="#modal-programaciones-crear">Nuevo registro en programaciones</a></div>
+      </div>
+      <div data-estado-vista="idle" class="m-vacio"><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="loading" aria-hidden="true"><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--corta"></span></div>
+      <div data-estado-vista="empty" class="m-vacio"><p class="m-vacio__titulo">Sin registros</p><p class="m-vacio__texto">Cuando se cree el primer registro aparecerá aquí.</p></div>
+      <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
+      <div class="m-tabla m-tabla--apilable">
+        <table>
+          <thead><tr><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-programaciones-obtener" data-fill-target="form-programaciones-obtener" data-submit="form-programaciones-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-programaciones" data-fill-target="form-programaciones-actualizar,form-programaciones-eliminar">Seleccionar</a></template>
+      </div>
+      
+    </section>
+    <section class="o-bloque" id="ops-programaciones" aria-labelledby="ops-programaciones-t">
+      <h2 id="ops-programaciones-t">Operaciones: programaciones</h2>
+      <div class="o-operaciones">
+      <article class="o-operacion o-operacion--ancha" id="op-programaciones-obtener" aria-labelledby="op-programaciones-obtener-t">
+        <h3 id="op-programaciones-obtener-t">Consultar por ID</h3>
+        <p class="o-operacion__ruta">GET /api/v1/programaciones-transporte/:id</p>
+        <form class="m-form m-form--app" id="form-programaciones-obtener" data-action="programaciones.obtener" data-params="id" data-result="det-programaciones-obtener" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-programaciones-obtener-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-programaciones-obtener-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-programaciones-obtener-id-error">
+            
+            <p class="a-error" id="form-programaciones-obtener-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Consultar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <div class="o-detalle" id="det-programaciones-obtener" aria-live="polite"><div data-role="detalle"></div></div>
+      </article>
+      <article class="o-operacion" id="op-programaciones-actualizar" aria-labelledby="op-programaciones-actualizar-t">
+        <h3 id="op-programaciones-actualizar-t">Actualizar</h3>
+        <p class="o-operacion__ruta">PUT /api/v1/programaciones-transporte/:id</p>
+        <form class="m-form m-form--app" id="form-programaciones-actualizar" data-action="programaciones.actualizar" data-params="id" data-refresh="lista-programaciones-listar" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-programaciones-actualizar-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-programaciones-actualizar-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-programaciones-actualizar-id-error">
+            
+            <p class="a-error" id="form-programaciones-actualizar-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-programaciones-actualizar-idTransporte">ID transporte <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="number" id="form-programaciones-actualizar-idTransporte" name="idTransporte" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" aria-describedby="form-programaciones-actualizar-idTransporte-error">
+            
+            <p class="a-error" id="form-programaciones-actualizar-idTransporte-error" data-error-for="idTransporte"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-programaciones-actualizar-idPaquete">ID paquete <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="number" id="form-programaciones-actualizar-idPaquete" name="idPaquete" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" aria-describedby="form-programaciones-actualizar-idPaquete-error">
+            
+            <p class="a-error" id="form-programaciones-actualizar-idPaquete-error" data-error-for="idPaquete"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-programaciones-actualizar-fechaHoraSalida">Fecha hora salida <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="datetime-local" id="form-programaciones-actualizar-fechaHoraSalida" name="fechaHoraSalida" data-type="datetime" autocomplete="off" aria-describedby="form-programaciones-actualizar-fechaHoraSalida-error">
+            
+            <p class="a-error" id="form-programaciones-actualizar-fechaHoraSalida-error" data-error-for="fechaHoraSalida"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-programaciones-actualizar-puntoEncuentro">Punto encuentro <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="text" id="form-programaciones-actualizar-puntoEncuentro" name="puntoEncuentro" data-type="text" autocomplete="off" aria-describedby="form-programaciones-actualizar-puntoEncuentro-error">
+            
+            <p class="a-error" id="form-programaciones-actualizar-puntoEncuentro-error" data-error-for="puntoEncuentro"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-programaciones-actualizar-fechaHoraRegreso">Fecha hora regreso <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="datetime-local" id="form-programaciones-actualizar-fechaHoraRegreso" name="fechaHoraRegreso" data-type="datetime" autocomplete="off" aria-describedby="form-programaciones-actualizar-fechaHoraRegreso-error">
+            
+            <p class="a-error" id="form-programaciones-actualizar-fechaHoraRegreso-error" data-error-for="fechaHoraRegreso"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-programaciones-actualizar-cuposAsignados">Cupos asignados <span class="a-label__opcional">(opcional)</span></label>
+            <input class="a-input" type="number" id="form-programaciones-actualizar-cuposAsignados" name="cuposAsignados" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" aria-describedby="form-programaciones-actualizar-cuposAsignados-error">
+            
+            <p class="a-error" id="form-programaciones-actualizar-cuposAsignados-error" data-error-for="cuposAsignados"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Guardar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      <article class="o-operacion" id="op-programaciones-eliminar" aria-labelledby="op-programaciones-eliminar-t">
+        <h3 id="op-programaciones-eliminar-t">Eliminar</h3>
+        <p class="o-operacion__ruta">DELETE /api/v1/programaciones-transporte/:id</p>
+        <form class="m-form m-form--app" id="form-programaciones-eliminar" data-action="programaciones.eliminar" data-params="id" data-refresh="lista-programaciones-listar" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-programaciones-eliminar-id">ID del registro</label>
+            <input class="a-input" type="number" id="form-programaciones-eliminar-id" name="id" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required data-from="@id" aria-describedby="form-programaciones-eliminar-id-error">
+            
+            <p class="a-error" id="form-programaciones-eliminar-id-error" data-error-for="id"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-programaciones-eliminar-confirmar"><input type="checkbox" id="form-programaciones-eliminar-confirmar" name="_confirmar" required> <span>Confirmo esta acción; no se puede deshacer desde aquí.</span></label>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--peligro a-btn--compacto" type="submit">Eliminar</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </article>
+      </div>
+    </section>
+      </div>
+      </div>
+    </div>
+    <section class="m-modal" id="modal-transportes-crear" aria-labelledby="modal-transportes-crear-titulo">
+      <div class="m-modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-transportes-crear-titulo">
+        <div class="m-modal__cabeza">
+          <div>
+            <h2 id="modal-transportes-crear-titulo">Nuevo registro en transportes</h2>
+            <span class="m-modal__registro"><code>POST /api/v1/transportes</code></span>
+          </div>
+          <a class="m-modal__cerrar" href="#cerrar" aria-label="Cerrar"><svg class="a-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></a>
+        </div>
+        <form class="m-form m-form--app" id="form-transportes-crear" data-action="transportes.crear" data-refresh="lista-transportes-listar" novalidate>
+          
+          <div class="m-campo">
+            <label class="a-label" for="form-transportes-crear-id_proveedor">ID proveedor</label>
+            <input class="a-input" type="number" id="form-transportes-crear-id_proveedor" name="id_proveedor" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required aria-describedby="form-transportes-crear-id_proveedor-error">
+            
+            <p class="a-error" id="form-transportes-crear-id_proveedor-error" data-error-for="id_proveedor"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-transportes-crear-tipo_vehiculo">Tipo vehículo</label>
+            <input class="a-input" type="text" id="form-transportes-crear-tipo_vehiculo" name="tipo_vehiculo" data-type="text" autocomplete="off" required aria-describedby="form-transportes-crear-tipo_vehiculo-error">
+            
+            <p class="a-error" id="form-transportes-crear-tipo_vehiculo-error" data-error-for="tipo_vehiculo"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-transportes-crear-placa_o_codigo">Placa o código</label>
+            <input class="a-input" type="text" id="form-transportes-crear-placa_o_codigo" name="placa_o_codigo" data-type="text" autocomplete="off" required aria-describedby="form-transportes-crear-placa_o_codigo-error">
+            
+            <p class="a-error" id="form-transportes-crear-placa_o_codigo-error" data-error-for="placa_o_codigo"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-transportes-crear-capacidad">Capacidad</label>
+            <input class="a-input" type="number" id="form-transportes-crear-capacidad" name="capacidad" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required aria-describedby="form-transportes-crear-capacidad-error">
+            
+            <p class="a-error" id="form-transportes-crear-capacidad-error" data-error-for="capacidad"></p>
+          </div>
+          <div class="m-campo m-campo--ancho">
+            <label class="a-check" for="form-transportes-crear-disponibilidad"><input type="checkbox" id="form-transportes-crear-disponibilidad" name="disponibilidad" data-type="bool"> <span>Disponibilidad</span></label>
+            <p class="a-error" id="form-transportes-crear-disponibilidad-error" data-error-for="disponibilidad"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Crear</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+    <section class="m-modal" id="modal-programaciones-crear" aria-labelledby="modal-programaciones-crear-titulo">
+      <div class="m-modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-programaciones-crear-titulo">
+        <div class="m-modal__cabeza">
+          <div>
+            <h2 id="modal-programaciones-crear-titulo">Nuevo registro en programaciones</h2>
+            <span class="m-modal__registro"><code>POST /api/v1/programaciones-transporte</code></span>
+          </div>
+          <a class="m-modal__cerrar" href="#cerrar" aria-label="Cerrar"><svg class="a-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></a>
+        </div>
+        <form class="m-form m-form--app" id="form-programaciones-crear" data-action="programaciones.crear" data-refresh="lista-programaciones-listar" novalidate>
+          <p class="m-form__nota">Ruta sin token en el backend (hallazgo G4). Úsala solo desde este panel.</p>
+          <div class="m-campo">
+            <label class="a-label" for="form-programaciones-crear-idTransporte">ID transporte</label>
+            <input class="a-input" type="number" id="form-programaciones-crear-idTransporte" name="idTransporte" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required aria-describedby="form-programaciones-crear-idTransporte-error">
+            
+            <p class="a-error" id="form-programaciones-crear-idTransporte-error" data-error-for="idTransporte"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-programaciones-crear-idPaquete">ID paquete</label>
+            <input class="a-input" type="number" id="form-programaciones-crear-idPaquete" name="idPaquete" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required aria-describedby="form-programaciones-crear-idPaquete-error">
+            
+            <p class="a-error" id="form-programaciones-crear-idPaquete-error" data-error-for="idPaquete"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-programaciones-crear-fechaHoraSalida">Fecha hora salida</label>
+            <input class="a-input" type="datetime-local" id="form-programaciones-crear-fechaHoraSalida" name="fechaHoraSalida" data-type="datetime" autocomplete="off" required aria-describedby="form-programaciones-crear-fechaHoraSalida-error">
+            
+            <p class="a-error" id="form-programaciones-crear-fechaHoraSalida-error" data-error-for="fechaHoraSalida"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-programaciones-crear-puntoEncuentro">Punto encuentro</label>
+            <input class="a-input" type="text" id="form-programaciones-crear-puntoEncuentro" name="puntoEncuentro" data-type="text" autocomplete="off" required aria-describedby="form-programaciones-crear-puntoEncuentro-error">
+            
+            <p class="a-error" id="form-programaciones-crear-puntoEncuentro-error" data-error-for="puntoEncuentro"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-programaciones-crear-fechaHoraRegreso">Fecha hora regreso</label>
+            <input class="a-input" type="datetime-local" id="form-programaciones-crear-fechaHoraRegreso" name="fechaHoraRegreso" data-type="datetime" autocomplete="off" required aria-describedby="form-programaciones-crear-fechaHoraRegreso-error">
+            
+            <p class="a-error" id="form-programaciones-crear-fechaHoraRegreso-error" data-error-for="fechaHoraRegreso"></p>
+          </div>
+          <div class="m-campo">
+            <label class="a-label" for="form-programaciones-crear-cuposAsignados">Cupos asignados</label>
+            <input class="a-input" type="number" id="form-programaciones-crear-cuposAsignados" name="cuposAsignados" data-type="int" step="1" inputmode="numeric" min="0" autocomplete="off" required aria-describedby="form-programaciones-crear-cuposAsignados-error">
+            
+            <p class="a-error" id="form-programaciones-crear-cuposAsignados-error" data-error-for="cuposAsignados"></p>
+          </div>
+          <div class="m-form__acciones">
+            <button class="a-btn a-btn--compacto" type="submit">Crear</button>
+            <p data-role="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+    </main>
+  </div>
+</div>
+</body>
+</html>
