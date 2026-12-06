@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservar un paquete | Mi panel | Tours Out Here</title>
+  <meta name="description" content="Reserva un paquete con tus pasajeros.">
+  <meta name="theme-color" content="#000338">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/playfair-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ebgaramond-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/CSS/01_atoms/a01-root.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a02-typography.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a03-buttons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a04-forms.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a05-badges.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a06-icons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a07-avatars.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a08-skeletons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a09-dividers.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a10-guard.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m01-nav.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m02-dropdown.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m03-hero.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m04-weather-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m05-package-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m06-search-filters.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m07-form-field.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m08-data-table.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m09-pagination.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m10-alert.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m11-modal.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m12-tabs.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m13-stat-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m14-empty-state.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m15-breadcrumb.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o01-site-header.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o02-site-footer.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o03-dashboard-shell.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o04-card-grid.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o05-crud-panel.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o06-auth-panel.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o07-weather-section.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o08-featured-packages.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o09-pqr-section.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o10-dashboard-overview.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o11-itinerary-timeline.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o12-notification-list.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o13-api-console.css">
+  <script type="module" src="/HTML/JavaScript_Fetch/pages/personal-reservar.page.js"></script>
+</head>
+<body>
+<a class="a-saltar" href="#contenido">Saltar al contenido</a>
+<div class="o-panel">
+  <input class="o-panel__toggle" type="checkbox" id="menu-panel" aria-label="Mostrar el menú del panel">
+  <aside class="o-panel__lateral">
+    <div class="o-panel__cabeza-movil">
+      <a class="o-panel__marca" href="/index.html" aria-label="Tours Out Here, sitio público">
+        <img class="a-marca" src="/img/favicon.svg" alt="" width="36" height="36">
+        <span>
+          <span class="a-wordmark">Tours Out Here</span>
+          <span class="o-panel__area">Mi panel</span>
+        </span>
+      </a>
+      <label class="o-panel__abrir" for="menu-panel" aria-hidden="true">Menú</label>
+    </div>
+    <nav class="o-panel__nav" aria-label="Mi panel">
+        <div class="o-panel__grupo">
+          
+          <ul>
+            <li><a href="/HTML/Personal_Dashboard/index.html">Resumen</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Mis viajes</span>
+          <ul>
+            <li><a href="/HTML/Personal_Dashboard/reservar.html" aria-current="page">Reservar un paquete</a></li>
+            <li><a href="/HTML/Personal_Dashboard/reservas.html">Mis reservas</a></li>
+            <li><a href="/HTML/Personal_Dashboard/encuestas.html">Encuestas</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Atención</span>
+          <ul>
+            <li><a href="/HTML/Personal_Dashboard/pqr.html">Mis PQR</a></li>
+          </ul>
+        </div>
+        <div class="o-panel__grupo">
+          <span class="o-panel__grupo-titulo">Cuenta</span>
+          <ul>
+            <li><a href="/HTML/Personal_Dashboard/perfil.html">Mi perfil</a></li>
+          </ul>
+        </div>
+    </nav>
+    <div class="o-panel__lateral-pie">
+      <p><a href="/index.html">Volver al sitio público</a></p>
+    </div>
+  </aside>
+  <div class="o-panel__trabajo">
+    <header class="o-panel__barra">
+      <h1 class="o-panel__titulo">Reservar un paquete</h1>
+      <div class="o-panel__usuario">
+        <span class="o-panel__quien">
+          <strong data-sesion-nombre></strong>
+          <small data-sesion-rol></small>
+        </span>
+        <span class="a-avatar" data-sesion-iniciales aria-hidden="true"></span>
+        <button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="logout">Cerrar sesión</button>
+      </div>
+    </header>
+    <main class="o-panel__contenido" id="contenido">
+<p class="o-panel__intro">Elige el paquete, revisa los cupos y el clima, y registra a los pasajeros.</p>
+    <div class="o-detalle-paquete">
+      <div class="o-detalle-paquete__principal">
+        <section class="o-bloque" aria-labelledby="paso-paquete">
+          <h2 id="paso-paquete">1. El paquete</h2>
+          <form class="m-filtros m-filtros--app" id="form-elegir" novalidate>
+            <div class="m-campo">
+              <label class="a-label" for="elegir-paquete">Paquete</label>
+              <select class="a-select" id="elegir-paquete" name="id_paquete" required><option value="">Cargando paquetes…</option></select>
+            </div>
+          </form>
+          <div id="paquete-elegido" data-state="idle" aria-live="polite">
+            <div data-estado-vista="idle" class="m-vacio"><p class="m-vacio__texto">Elige un paquete para ver sus fechas, cupos y clima.</p></div>
+            <div data-estado-vista="loading" aria-hidden="true"><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--linea"></span><span class="a-skeleton a-skeleton--corta"></span></div>
+            <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar el paquete</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
+            <div data-estado-vista="ready" class="o-detalle" data-state="ready">
+              <dl>
+                <dt>Destino</dt><dd data-campo="destino_principal"></dd>
+                <dt>Fechas</dt><dd><span data-campo="fecha_inicio" data-formato="date"></span> a <span data-campo="fecha_fin" data-formato="date"></span></dd>
+                <dt>Precio base</dt><dd data-campo="precio_base" data-formato="currency"></dd>
+                <dt>Cupos disponibles</dt><dd data-disponibilidad="cupos_disponibles"></dd>
+              </dl>
+            </div>
+          </div>
+        </section>
+        <section class="o-clima o-clima--compacto" aria-labelledby="paso-clima">
+          <div class="o-clima__texto"><h2 id="paso-clima">2. El clima en esas fechas</h2></div>
+          <div class="m-clima" id="clima-reserva" data-state="idle" aria-live="polite" aria-busy="false">
+          <div class="m-clima__escena" aria-hidden="true">
+            <span class="m-clima__sol"></span>
+            <span class="m-clima__nube m-clima__nube--1"></span>
+            <span class="m-clima__nube m-clima__nube--2"></span>
+            <span class="m-clima__niebla"><i></i><i></i><i></i></span>
+            <span class="m-clima__gotas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="m-clima__copos"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="m-clima__destello"></span>
+            <span class="m-clima__duda"></span>
+          </div>
+          <div class="m-clima__cuerpo">
+            <div data-solo-estado="idle">
+              <p class="m-clima__condicion">Elige un destino y una fecha.</p>
+              <p class="m-clima__nota">El pronóstico de Open-Meteo cubre los próximos 16 días.</p>
+            </div>
+            <div data-solo-estado="loading" aria-hidden="true">
+              <span class="a-skeleton a-skeleton--titulo"></span>
+              <span class="a-skeleton a-skeleton--linea"></span>
+              <span class="a-skeleton a-skeleton--corta"></span>
+            </div>
+            <div data-solo-estado="ready">
+              <p class="m-clima__lugar"><span data-clima="lugar"></span>, <span data-clima="fecha"></span></p>
+              <p class="m-clima__temp"><span data-clima="max"></span> <span class="m-clima__min" data-clima="min"></span></p>
+              <p class="m-clima__condicion" data-clima="condicion"></p>
+              <p class="m-clima__nota" data-clima="nota"></p>
+              <p class="m-clima__aviso" data-clima="aviso"></p>
+              <dl class="m-clima__datos">
+                <div><dt>Probabilidad de lluvia</dt><dd data-clima="probabilidad"></dd></div>
+                <div><dt>Precipitación</dt><dd data-clima="precipitacion"></dd></div>
+                <div><dt>Viento máximo</dt><dd data-clima="viento"></dd></div>
+              </dl>
+              
+            </div>
+            <div data-solo-estado="unavailable">
+              <p class="m-clima__condicion">Todavía no hay pronóstico para esas fechas.</p>
+              <p class="m-clima__nota" data-clima="motivo"></p>
+              <p class="m-clima__nota" data-clima="recomendada"></p>
+            </div>
+            <div data-solo-estado="unsupported">
+              <p class="m-clima__condicion">No tenemos coordenadas para este destino.</p>
+              <p class="m-clima__nota">El clima está disponible para Cartagena, Salento, San Andrés y Medellín.</p>
+            </div>
+            <div data-solo-estado="error">
+              <p class="m-clima__condicion">No pudimos cargar el clima.</p>
+              <p class="m-clima__nota" data-clima="error"></p>
+              <p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="clima-reintentar">Reintentar</button></p>
+            </div>
+            <p class="m-clima__atribucion" data-clima="atribucion"></p>
+          </div>
+          <template data-clima="dia"><li><strong data-campo="fecha"></strong> <span data-campo="rango"></span> <span data-campo="condicion"></span></li></template>
+        </div>
+        </section>
+        <section class="o-bloque" aria-labelledby="paso-pasajeros">
+          <h2 id="paso-pasajeros">3. Los pasajeros</h2>
+          <form id="form-reservar" class="o-bloque" novalidate>
+            <div data-role="pasajeros">
+        <fieldset class="m-form m-form--app" data-pasajero>
+          <legend>Pasajero <span data-role="numero">1</span></legend>
+          <div class="m-campo"><label class="a-label">Nombre completo<input class="a-input" name="p_nombre_completo" required maxlength="100" autocomplete="off"></label></div>
+          <div class="m-campo"><label class="a-label">Tipo de documento<select class="a-select" name="p_tipo_documento" required><option value="">Elige una opción</option><option value="CC">Cédula de ciudadanía</option><option value="CE">Cédula de extranjería</option><option value="PAS">Pasaporte</option><option value="TI">Tarjeta de identidad</option></select></label></div>
+          <div class="m-campo"><label class="a-label">Número de documento<input class="a-input" name="p_numero_documento" required maxlength="20" autocomplete="off"></label></div>
+          <div class="m-campo"><label class="a-label">Fecha de nacimiento <span class="a-label__opcional">(opcional)</span><input class="a-input" type="date" name="p_fecha_nacimiento"></label></div>
+          <div class="m-campo"><label class="a-label">Teléfono <span class="a-label__opcional">(opcional)</span><input class="a-input" type="tel" name="p_telefono" autocomplete="off"></label></div>
+        </fieldset>
+            </div>
+            <template id="tpl-pasajero"><fieldset class="m-form m-form--app" data-pasajero>
+          <legend>Pasajero <span data-role="numero"></span></legend>
+          <div class="m-campo"><label class="a-label">Nombre completo<input class="a-input" name="p_nombre_completo" required maxlength="100" autocomplete="off"></label></div>
+          <div class="m-campo"><label class="a-label">Tipo de documento<select class="a-select" name="p_tipo_documento" required><option value="">Elige una opción</option><option value="CC">Cédula de ciudadanía</option><option value="CE">Cédula de extranjería</option><option value="PAS">Pasaporte</option><option value="TI">Tarjeta de identidad</option></select></label></div>
+          <div class="m-campo"><label class="a-label">Número de documento<input class="a-input" name="p_numero_documento" required maxlength="20" autocomplete="off"></label></div>
+          <div class="m-campo"><label class="a-label">Fecha de nacimiento <span class="a-label__opcional">(opcional)</span><input class="a-input" type="date" name="p_fecha_nacimiento"></label></div>
+          <div class="m-campo"><label class="a-label">Teléfono <span class="a-label__opcional">(opcional)</span><input class="a-input" type="tel" name="p_telefono" autocomplete="off"></label></div>
+        </fieldset></template>
+            <p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="agregar-pasajero">Agregar otro pasajero</button> <button class="a-btn a-btn--texto" type="button" data-action="quitar-pasajero">Quitar el último</button></p>
+            <label class="a-check" for="reservar-docs"><input type="checkbox" id="reservar-docs" name="documentacion_completa"> <span>Todos los pasajeros tienen sus documentos de viaje al día.</span></label>
+            <div class="m-form__acciones">
+              <button class="a-btn" type="submit">Confirmar la reserva</button>
+              <p data-role="feedback" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </section>
+      </div>
+      <aside class="o-detalle-paquete__lateral" aria-label="Resumen">
+        <div class="o-compra">
+          <p class="o-compra__nota">Precio base por persona</p>
+          <p class="o-compra__precio" data-role="precio">Sin elegir</p>
+          <dl>
+            <dt>Pasajeros</dt><dd data-role="total-pasajeros">1</dd>
+          </dl>
+          <p class="o-compra__nota">El valor final lo calcula el sistema al crear la reserva y aparece en su informe.</p>
+        </div>
+      </aside>
+    </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>
