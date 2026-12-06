@@ -1,5 +1,7 @@
 # Plan de implementación — Paquetes turísticos
 
+> **Cómo leer este documento.** Las secciones iniciales son comunes. La **PARTE A — BACKEND** cubre la API REST y la **PARTE B — FRONTEND** cubre la interfaz web. Cada parte empieza con un encabezado de primer nivel y una franja de color.
+
 ## Información de la especificación
 
 - **Spec**: `004-paquetes-turisticos`
@@ -22,6 +24,12 @@ Permite diseñar y personalizar paquetes turísticos con sus servicios (transpor
 - Historia 6 — Cambiar el estado de un paquete (Prioridad: P1) · HU-26
 - Historia 7 — Asociar servicios de proveedores al paquete (Prioridad: P1) · HU-27
 - Historia 8 — Consultar el catálogo de paquetes (Prioridad: P1) · HU-28
+
+---
+
+# PARTE A — BACKEND (API REST · carpeta `BACKEND/`)
+
+> 🟦 **BACKEND.** Todo lo que sigue, hasta la línea «PARTE B — FRONTEND», describe la API REST (Node.js + Express + MySQL) de la carpeta `BACKEND/`.
 
 ## Plan de ejecución
 
@@ -105,3 +113,102 @@ Commits registrados en la rama de esta especificación (más reciente primero):
 | `c12f005` | feat(004): paquetes turisticos - CRUD, state machine, services, public catalog |
 | `194293b` | feat(004-paquetes-turisticos): paquetes turisticos |
 | `0cf0428` | chore: configuracion base, documentacion SRS y modulo Open-Meteo |
+
+---
+
+# PARTE B — FRONTEND (sitio web · carpeta `FRONTEND/`)
+
+> 🟩 **FRONTEND.** Desde aquí hasta el final, el documento describe la interfaz web de la carpeta `FRONTEND/`: HTML estático, CSS en tres capas y JavaScript con módulos ES, sin framework ni paso de compilación. Consume la API descrita en la Parte A.
+
+## B.1 Alcance del frontend
+
+Administración de paquetes y de sus servicios incluidos, y el catálogo público que ven los visitantes y los clientes.
+
+## B.2 Pantallas
+
+| Página | Rol | Controlador (`HTML/JavaScript_Fetch/`) | Contenido |
+|---|---|---|---|
+| `HTML/Management_Dashboard/paquetes.html` | Administrador | `pages/mgmt-paquetes.page.js` + `core/bind.js` | Pestañas `tab-paquetes` y `tab-serviciosPaquete`; lista con filtros; modal de creación; Actualizar, Cambiar estado, Asociar y Eliminar servicio |
+| `index.html` | Público | `pages/home.page.js` + `core/packages-view.js` | Índice de paquetes destacados |
+| `HTML/Main/catalogo.html` | Público | `pages/catalogo.page.js` | Barra de filtros `destino`, `tipo`, `desde`, `hasta`, `precioMax` sincronizada con la URL; resultados paginados |
+| `HTML/Main/paquetes.html` | Público | `pages/paquetes.page.js` | Listado de paquetes |
+| `HTML/Main/paquete-detalle.html` | Público | `pages/paquete-detalle.page.js` | Ficha del paquete, servicios, itinerario, disponibilidad y clima |
+| `HTML/Worker_Dashboard/agenda.html` | Agente de viajes | `pages/worker.page.js` | Paquetes en solo lectura |
+
+## B.3 Historias de usuario → interfaz
+
+| Historia | Dónde se resuelve en la interfaz | Operaciones |
+|---|---|---|
+| HU-21 Crear un paquete | Modal de creación en Gestión › Paquetes | `paquetes.crear` |
+| HU-22 Listar paquetes | Lista paginada de Gestión › Paquetes; agenda del agente | `paquetes.listar` |
+| HU-23 Buscar paquetes | Filtros de la lista de Gestión › Paquetes | `paquetes.listar` |
+| HU-24 Editar un paquete | Formulario «Actualizar» | `paquetes.actualizar` |
+| HU-25 Ver el detalle | «Consultar por ID» y acción de fila | `paquetes.obtener` |
+| HU-26 Cambiar el estado | Formulario «Cambiar estado» | `paquetes.cambiarEstado` |
+| HU-27 Asociar servicios | «Asociar servicio», «Eliminar servicio» y pestaña Servicios | `paquetes.asociarServicio`, `paquetes.eliminarServicio`, `serviciosPaquete.*` |
+| HU-28 Catálogo público | Portada, Main › Catálogo (barra de filtros `m-barra`), Main › Paquetes y ficha de detalle | `catalogo.listarPaquetes`, `catalogo.obtenerPaquete`, `catalogo.obtenerDisponibilidad` |
+
+## B.4 Operaciones de la API consumidas
+
+Fuente: `FRONTEND/HTML/JavaScript_Fetch/endpoint-manifest.js` (15 operaciones de esta especificación). `PUBLIC*` = router genérico que hoy responde sin token. Cada operación tiene un wrapper y la consola de API de Gestión también puede ejecutarla.
+
+| Operación (`recurso.función`) | Método | Ruta | Acceso | Wrapper | Pantallas |
+|---|---|---|---|---|---|
+| `catalogo.listarPaquetes` | GET | `/api/v1/catalogo/paquetes` | PUBLIC | `catalogo.fetch.js#listarPaquetes` | `Main/catalogo.html`, `Main/paquetes.html`, `Personal_Dashboard/reservar.html`, `index.html` |
+| `catalogo.obtenerPaquete` | GET | `/api/v1/catalogo/paquetes/:id` | PUBLIC | `catalogo.fetch.js#obtenerPaquete` | `Main/paquete-detalle.html`, `Personal_Dashboard/reservar.html` |
+| `catalogo.obtenerDisponibilidad` | GET | `/api/v1/catalogo/paquetes/:id/disponibilidad` | PUBLIC | `catalogo.fetch.js#obtenerDisponibilidad` | `Main/paquete-detalle.html`, `Personal_Dashboard/reservar.html` |
+| `paquetes.crear` | POST | `/api/v1/paquetes` | /paquetes:crear | `paquetes.fetch.js#crear` | `Management_Dashboard/paquetes.html` |
+| `paquetes.listar` | GET | `/api/v1/paquetes` | /paquetes:ver | `paquetes.fetch.js#listar` | `Management_Dashboard/paquetes.html`, `Worker_Dashboard/agenda.html`, `Worker_Dashboard/index.html` |
+| `paquetes.obtener` | GET | `/api/v1/paquetes/:id` | /paquetes:ver | `paquetes.fetch.js#obtener` | `Management_Dashboard/paquetes.html` |
+| `paquetes.actualizar` | PUT | `/api/v1/paquetes/:id` | /paquetes:editar | `paquetes.fetch.js#actualizar` | `Management_Dashboard/paquetes.html` |
+| `paquetes.cambiarEstado` | PATCH | `/api/v1/paquetes/:id/estado` | /paquetes:cambiar_estado | `paquetes.fetch.js#cambiarEstado` | `Management_Dashboard/paquetes.html` |
+| `paquetes.asociarServicio` | POST | `/api/v1/paquetes/:id/servicios` | /paquetes:editar | `paquetes.fetch.js#asociarServicio` | `Management_Dashboard/paquetes.html` |
+| `paquetes.eliminarServicio` | DELETE | `/api/v1/paquetes/:id/servicios/:idServicio` | /paquetes:editar | `paquetes.fetch.js#eliminarServicio` | `Management_Dashboard/paquetes.html` |
+| `serviciosPaquete.crear` | POST | `/api/v1/servicios-paquete` | PUBLIC* | `serviciosPaquete.fetch.js#crear` | `Management_Dashboard/paquetes.html` |
+| `serviciosPaquete.listar` | GET | `/api/v1/servicios-paquete` | PUBLIC* | `serviciosPaquete.fetch.js#listar` | `Management_Dashboard/paquetes.html` |
+| `serviciosPaquete.obtener` | GET | `/api/v1/servicios-paquete/:id` | PUBLIC* | `serviciosPaquete.fetch.js#obtener` | `Management_Dashboard/paquetes.html` |
+| `serviciosPaquete.actualizar` | PUT | `/api/v1/servicios-paquete/:id` | PUBLIC* | `serviciosPaquete.fetch.js#actualizar` | `Management_Dashboard/paquetes.html` |
+| `serviciosPaquete.eliminar` | DELETE | `/api/v1/servicios-paquete/:id` | PUBLIC* | `serviciosPaquete.fetch.js#eliminar` | `Management_Dashboard/paquetes.html` |
+
+## B.5 Plan de ejecución (frontend)
+
+### 1. Preparación
+Leer la Parte A y `spec.md`, confirmar en `BACKEND/src/config/app.js` y en `BACKEND/src/routes/` las rutas, permisos y cuerpos, y registrar cada operación en `endpoint-manifest.js`.
+
+### 2. Capa de acceso a la API
+Un wrapper por recurso (`catalogo.fetch.js`, `paquetes.fetch.js`, `serviciosPaquete.fetch.js`). Cada función llama a `request()` de `core/http.js`, el único archivo con `fetch`. `http.js` normaliza el sobre (`main`, `crud` o `weather`) a `{ ok, status, data, meta, mensaje, error }` y devuelve `blob` para los PDF.
+
+### 3. Maquetación
+Páginas: `HTML/Management_Dashboard/paquetes.html`, `index.html`, `HTML/Main/catalogo.html`, `HTML/Main/paquetes.html`, `HTML/Main/paquete-detalle.html`, `HTML/Worker_Dashboard/agenda.html`. HTML semántico con regiones `data-state` y vistas `[data-estado-vista]` (idle, loading, empty, error, ready), plantillas `<template>` para las filas y modales `:target` para crear.
+
+### 4. Enlace de datos
+Listas declarativas `section.o-crud[data-list="recurso.función"]` con `data-autoload`, `data-paginated` y filtros `form.m-filtros`; acciones `form[data-action]` con `data-params`, `data-refresh` y `data-result`. `core/bind.js` las conecta; el controlador de página solo agrega lo específico.
+
+### 5. Acceso y sesión
+Guarda de rol al cargar la página (`guard-*.page.js`, `requireRole`). El token viaja en `Authorization: Bearer`; ante un 401 se cierra la sesión y se vuelve a `login.html?motivo=sesion-expirada`. Los permisos finos los aplica el backend (403).
+
+### 6. Estilos
+Solo clases existentes de las capas `CSS/01_atoms`, `02_molecules` y `03_organisms`, con los tokens de `a01-root.css` (diseño Quiet Luxury, `FRONTEND/docs/design.md`). JavaScript no asigna clases ni estilos: solo texto, `data-*` y `aria-*`.
+
+### 7. Pruebas y verificación
+`node tools/verify-coverage.mjs` (191/191), recorrido manual con `FRONTEND/docs/qa-checklist.md`, estados vacío/error/cargando, anchos de 320 a 1440 px sin desbordamiento, y `sloplint` sin FAIL.
+
+### 8. Documentación y cierre
+Actualizar `FRONTEND/docs/endpoint-coverage.md`, `api-contract-notes.md` (hallazgos), el `README.md` de la raíz, `PROJECT_GUIDE.md` y este plan.
+
+## B.6 Reglas de interfaz
+
+- Cada región de datos expone su estado en `data-state`; los mensajes de error vienen del backend y se muestran sin inventar texto.
+- Las acciones destructivas exigen la casilla `_confirmar`.
+- El catálogo copia los filtros a la URL (`?destino=…&page=…`), así un enlace reproduce la búsqueda.
+- Los precios y fechas se formatean con `core/format.js` (es-CO, COP).
+- Si el paquete no existe, la ficha de detalle pasa a `data-state="empty"` con enlace al catálogo.
+
+## B.7 Limitaciones y pendientes
+
+- El router genérico `/servicios-paquete` responde sin token (G4).
+- Las pantallas de Gestión y Agente se verificaron en maquetación; falta la verificación en vivo con cuentas de administrador y agente.
+
+## B.8 Estado
+
+Implementado en `FRONTEND/`. Las 15 operaciones de esta especificación tienen wrapper y pantalla (verificado con `tools/verify-coverage.mjs`). Visión general en el `README.md` de la raíz; detalle técnico (consumo de la API, endpoints y pantallas) en `PROJECT_GUIDE.md`.
