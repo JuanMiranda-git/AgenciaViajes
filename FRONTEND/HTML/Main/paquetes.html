@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paquetes | Tours Out Here</title>
+  <meta name="description" content="Todos los paquetes de viaje publicados por Tours Out Here.">
+  <meta name="theme-color" content="#000338">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/playfair-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ebgaramond-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/CSS/01_atoms/a01-root.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a02-typography.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a03-buttons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a04-forms.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a05-badges.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a06-icons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a07-avatars.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a08-skeletons.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a09-dividers.css">
+  <link rel="stylesheet" href="/CSS/01_atoms/a10-guard.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m01-nav.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m02-dropdown.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m03-hero.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m04-weather-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m05-package-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m06-search-filters.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m07-form-field.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m08-data-table.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m09-pagination.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m10-alert.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m11-modal.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m12-tabs.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m13-stat-card.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m14-empty-state.css">
+  <link rel="stylesheet" href="/CSS/02_molecules/m15-breadcrumb.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o01-site-header.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o02-site-footer.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o03-dashboard-shell.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o04-card-grid.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o05-crud-panel.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o06-auth-panel.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o07-weather-section.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o08-featured-packages.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o09-pqr-section.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o10-dashboard-overview.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o11-itinerary-timeline.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o12-notification-list.css">
+  <link rel="stylesheet" href="/CSS/03_organisms/o13-api-console.css">
+  <script type="module" src="/HTML/JavaScript_Fetch/pages/paquetes.page.js"></script>
+</head>
+<body>
+<a class="a-saltar" href="#contenido">Saltar al contenido</a>
+<header class="o-cabecera">
+  <div class="o-contenedor o-cabecera__barra">
+    <a class="o-cabecera__marca" href="/index.html" aria-label="Tours Out Here, inicio">
+      <img class="a-marca" src="/img/favicon.svg" alt="" width="36" height="36">
+      <span class="a-wordmark">Tours Out Here</span>
+    </a>
+    <input class="o-cabecera__toggle" type="checkbox" id="menu-sitio" aria-label="Mostrar el menú">
+    <label class="o-cabecera__abrir" for="menu-sitio" aria-hidden="true">Menú</label>
+    <div class="o-cabecera__menu">
+      <nav class="m-nav" aria-label="Principal">
+        <ul class="m-nav__lista">
+          <li><a class="m-nav__link" href="/index.html">Inicio</a></li>
+          <li>
+            <details class="m-dropdown" data-actual>
+              <summary>Destinos</summary>
+              <ul class="m-dropdown__panel">
+                <li><a href="/HTML/Main/catalogo.html">Catálogo</a></li>
+                <li><a href="/HTML/Main/paquetes.html" aria-current="page">Paquetes</a></li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="m-dropdown">
+              <summary>Nosotros</summary>
+              <ul class="m-dropdown__panel">
+                <li><a href="/HTML/Main/nosotros.html">Sobre nosotros</a></li>
+                <li><a href="/HTML/Main/proveedores.html">Proveedores</a></li>
+                <li><a href="/HTML/Main/pqr.html">PQR</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+      <div class="o-cabecera__sesion">
+        <a class="a-btn--texto a-btn" href="/HTML/Login/login.html" data-solo="invitado">Iniciar sesión</a>
+        <a class="a-btn a-btn--sobre-campo a-btn--compacto" href="/HTML/Login/registro.html" data-solo="invitado">Registrarme</a>
+        <span class="o-cabecera__usuario" data-solo="autenticado">
+          <strong data-sesion-nombre></strong>
+          <small data-sesion-rol></small>
+        </span>
+        <a class="a-btn a-btn--sobre-campo a-btn--compacto" href="/HTML/Login/login.html" data-sesion-panel data-solo="autenticado">Mi panel</a>
+        <button class="o-cabecera__salir" type="button" data-action="logout" data-solo="autenticado">Cerrar sesión</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="contenido">
+<section class="o-seccion o-seccion--portada">
+    <div class="o-contenedor">
+      <nav class="m-migas" aria-label="Ruta de navegación"><ol><li><a href="/index.html">Inicio</a></li><li><span aria-current="page" data-campo-migas>Paquetes</span></li></ol></nav>
+      <div class="o-cabeza">
+        <h1>Paquetes</h1>
+        <p class="a-lead">Todos los paquetes publicados, ordenados por fecha de salida. Cada uno trae sus servicios incluidos y su itinerario.</p>
+      </div>
+    </div>
+  </section>
+  <section class="o-seccion" aria-label="Paquetes publicados">
+    <div class="o-contenedor">
+      <h2 class="a-visualmente-oculto">Paquetes publicados</h2>
+      <div class="o-paquetes" id="paquetes-todos" data-state="loading" aria-live="polite">
+        <div data-estado-vista="loading" aria-hidden="true">
+          <span class="a-skeleton a-skeleton--titulo"></span>
+          <span class="a-skeleton a-skeleton--linea"></span>
+          <span class="a-skeleton a-skeleton--titulo"></span>
+          <span class="a-skeleton a-skeleton--linea"></span>
+        </div>
+        <div data-estado-vista="empty" class="m-vacio">
+          <p class="m-vacio__titulo">Sin paquetes</p>
+          <p class="m-vacio__texto">No hay paquetes publicados en este momento.</p>
+        </div>
+        <div data-estado-vista="error" class="m-vacio m-vacio--error">
+          <p class="m-vacio__titulo">No se pudo cargar el catálogo</p>
+          <p class="m-vacio__texto" data-role="estado-texto"></p>
+          <p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p>
+        </div>
+        <ul class="o-paquetes__lista" data-role="lista"></ul>
+        <template id="tpl-paquete">
+          <li class="m-paquete">
+            <div>
+              <p class="m-paquete__destino" data-campo="destino_principal"></p>
+              <h3 class="m-paquete__nombre"><a data-enlace data-campo="nombre"></a></h3>
+              <p class="m-paquete__descripcion" data-campo="descripcion"></p>
+            </div>
+            <dl class="m-paquete__ficha">
+              <dt>Salida</dt><dd data-campo="fecha_inicio" data-formato="date"></dd>
+              <dt>Regreso</dt><dd data-campo="fecha_fin" data-formato="date"></dd>
+              <dt>Tipo</dt><dd data-campo="tipo_destino" data-formato="estado"></dd>
+              <dt>Capacidad</dt><dd><span data-campo="capacidad_maxima" data-formato="number"></span> viajeros</dd>
+            </dl>
+            <div class="m-paquete__compra">
+              <p class="m-paquete__precio"><span data-campo="precio_base" data-formato="currency"></span><small>precio base</small></p>
+              <a class="a-btn a-btn--secundario a-btn--compacto" data-enlace>Ver el paquete</a>
+            </div>
+          </li>
+        </template>
+        <nav class="o-paquetes__pie m-paginacion" data-role="paginacion" aria-label="Paginación del catálogo">
+          <span data-role="pagina-actual"></span>
+          <span class="m-paginacion__botones"><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-page="prev">Anterior</button><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-page="next">Siguiente</button></span>
+        </nav>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="o-pie">
+  <div class="o-contenedor">
+    <div class="o-pie__carta">
+      <p class="o-pie__despedida">Te esperamos a bordo.</p>
+      <div class="o-pie__firma">
+        <img class="a-marca a-marca--grande" src="/img/favicon.svg" alt="" width="36" height="36">
+        <div>
+          <p class="a-wordmark">Tours Out Here</p>
+          <p>Agencia de viajes</p>
+        </div>
+      </div>
+    </div>
+    <ul class="o-pie__enlaces">
+      <li><a href="/HTML/Main/catalogo.html">Catálogo</a></li>
+      <li><a href="/HTML/Main/paquetes.html">Paquetes</a></li>
+      <li><a href="/HTML/Main/nosotros.html">Sobre nosotros</a></li>
+      <li><a href="/HTML/Main/proveedores.html">Proveedores</a></li>
+      <li><a href="/HTML/Main/pqr.html">PQR</a></li>
+      <li><a href="/HTML/Login/login.html">Iniciar sesión</a></li>
+    </ul>
+    <div class="o-pie__legal">
+      <p>© 2026 Tours Out Here.</p>
+      <p>Pronósticos del clima: <a href="https://open-meteo.com/">Open-Meteo</a>, licencia CC BY 4.0.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
