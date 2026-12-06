@@ -14,6 +14,8 @@ Tours Out Here es un sistema para una agencia de viajes. Tiene tres partes:
 
 Otras carpetas: `SRS/` (requisitos, especificaciones y el plan del frontend `FRONTEND_IMPLEMENTATION_PLAN.md`) y `Pruebas/` (planes de prueba de la API por especificación).
 
+**Repositorio oficial:** [github.com/JuanMiranda-git/AgenciaViajes](https://github.com/JuanMiranda-git/AgenciaViajes). El repositorio se llamaba antes `AgenciaViajesBACKEND`; el nombre actual refleja que el proyecto ahora incluye backend y frontend.
+
 > **Cómo está organizada la documentación.** Toda la información está en dos archivos:
 >
 > - **`README.md`** (este archivo): visión general del proyecto y de su contenido.
@@ -98,7 +100,7 @@ El detalle endpoint por endpoint está en `PROJECT_GUIDE.md` (secciones 5 y 7) y
 ## 5. Estructura del repositorio
 
 ```text
-AgenciaViajesBACKENDdev/
+AgenciaViajes/
 ├── README.md                         visión general (este documento)
 ├── PROJECT_GUIDE.md                  guía de instalación, uso y referencia de la API (backend + frontend)
 ├── Parametrizacion/                  agencia_viajes.sql, admin.sql, seed.sql
@@ -172,6 +174,7 @@ Todos los pasos están en `PROJECT_GUIDE.md`:
 
 | Documento | Contenido |
 |---|---|
+| [Repositorio en GitHub](https://github.com/JuanMiranda-git/AgenciaViajes) | Código fuente, ramas por especificación y releases |
 | `PROJECT_GUIDE.md` | Guía completa de instalación, ejecución y uso, referencia de la API y relación entre endpoints y pantallas |
 | `FRONTEND/docs/design.md` | Sistema de diseño |
 | `FRONTEND/docs/endpoint-coverage.md` | Las 191 operaciones con su wrapper y su pantalla |
