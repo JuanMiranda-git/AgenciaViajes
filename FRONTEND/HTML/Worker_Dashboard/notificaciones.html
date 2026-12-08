@@ -133,6 +133,7 @@
           <thead><tr><th scope="col" data-field="tipo">Tipo</th><th scope="col" data-field="asunto">Asunto</th><th scope="col" data-field="activa" data-format="bool">Activa</th><th scope="col" data-field="updated_at" data-format="datetime">Actualizada</th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="tipo" data-label="Tipo"></td><td data-field="asunto" data-label="Asunto"></td><td data-field="activa" data-format="bool" data-label="Activa"></td><td data-field="updated_at" data-format="datetime" data-label="Actualizada"></td></tr></template>
       </div>
       
     </section>
@@ -176,16 +177,29 @@
       <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
       <div class="m-tabla m-tabla--apilable">
         <table>
-          <thead><tr></tr></thead>
+          <thead><tr><th scope="col" data-field="id_envio">ID envio</th><th scope="col" data-field="id_reserva">ID reserva</th><th scope="col" data-field="id_plantilla">ID plantilla</th><th scope="col" data-field="tipo">Tipo</th><th scope="col" data-field="destinatario">Destinatario</th><th scope="col" data-field="estado">Estado</th><th scope="col" data-field="error">Error</th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="id_envio" data-label="ID envio"></td><td data-field="id_reserva" data-label="ID reserva"></td><td data-field="id_plantilla" data-label="ID plantilla"></td><td data-field="tipo" data-label="Tipo"></td><td data-field="destinatario" data-label="Destinatario"></td><td data-field="estado" data-label="Estado"></td><td data-field="error" data-label="Error"></td></tr></template>
       </div>
       <nav class="m-paginacion" data-role="paginacion" aria-label="Paginación">
         <span data-role="pagina-actual"></span>
         <span class="m-paginacion__botones"><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-page="prev">Anterior</button><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-page="next">Siguiente</button></span>
       </nav>
     </section>
-    </main>
+        <div hidden aria-hidden="true" data-templates="detalle">
+      <template data-role="tpl-detalle-mensaje"><p data-texto></p></template>
+      <template data-role="tpl-detalle-vacio"><span data-texto></span></template>
+      <template data-role="tpl-detalle-escalar"><span data-texto></span></template>
+      <template data-role="tpl-detalle-lista"><span data-texto></span></template>
+      <template data-role="tpl-detalle-dl"><dl></dl></template>
+      <template data-role="tpl-detalle-campo"><dt data-campo-nombre></dt><dd data-campo-valor></dd></template>
+      <template data-role="tpl-detalle-tabla-wrap"><div data-role="tabla-anidada"><table><thead><tr></tr></thead><tbody></tbody></table></div></template>
+      <template data-role="tpl-detalle-th"><th scope="col"></th></template>
+      <template data-role="tpl-detalle-tr"><tr></tr></template>
+      <template data-role="tpl-detalle-td"><td></td></template>
+    </div>
+</main>
   </div>
 </div>
 </body>

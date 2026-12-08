@@ -175,6 +175,7 @@
           <thead><tr><th scope="col" data-field="nombre">Proveedor</th><th scope="col" data-field="nit">NIT</th><th scope="col" data-field="tipo">Tipo</th><th scope="col" data-field="ciudad">Ciudad</th><th scope="col" data-field="estado" data-format="estado">Estado</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="nombre" data-label="Proveedor"></td><td data-field="nit" data-label="NIT"></td><td data-field="tipo" data-label="Tipo"></td><td data-field="ciudad" data-label="Ciudad"></td><td data-field="estado" data-format="estado" data-label="Estado"></td><td data-role="acciones" data-label="Acciones"></td></tr></template>
         <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-proveedores-obtener" data-fill-target="form-proveedores-obtener" data-submit="form-proveedores-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-proveedores" data-fill-target="form-proveedores-actualizar,form-proveedores-cambiarEstado,form-proveedores-crearServicio">Seleccionar</a></template>
       </div>
       <nav class="m-paginacion" data-role="paginacion" aria-label="Paginación">
@@ -209,6 +210,7 @@
           <thead><tr><th scope="col" data-field="nombre">Servicio</th><th scope="col" data-field="tipo">Tipo</th><th scope="col" data-field="tarifa" data-format="currency">Tarifa</th><th scope="col" data-field="unidad">Unidad</th><th scope="col" data-field="estado" data-format="estado">Estado</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="nombre" data-label="Servicio"></td><td data-field="tipo" data-label="Tipo"></td><td data-field="tarifa" data-format="currency" data-label="Tarifa"></td><td data-field="unidad" data-label="Unidad"></td><td data-field="estado" data-format="estado" data-label="Estado"></td><td data-role="acciones" data-label="Acciones"></td></tr></template>
         <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-proveedores-obtener" data-fill-target="form-proveedores-obtener" data-submit="form-proveedores-obtener">Ver</a></template>
       </div>
       
@@ -529,7 +531,19 @@
       </div>
     </section>
     
-    </main>
+        <div hidden aria-hidden="true" data-templates="detalle">
+      <template data-role="tpl-detalle-mensaje"><p data-texto></p></template>
+      <template data-role="tpl-detalle-vacio"><span data-texto></span></template>
+      <template data-role="tpl-detalle-escalar"><span data-texto></span></template>
+      <template data-role="tpl-detalle-lista"><span data-texto></span></template>
+      <template data-role="tpl-detalle-dl"><dl></dl></template>
+      <template data-role="tpl-detalle-campo"><dt data-campo-nombre></dt><dd data-campo-valor></dd></template>
+      <template data-role="tpl-detalle-tabla-wrap"><div data-role="tabla-anidada"><table><thead><tr></tr></thead><tbody></tbody></table></div></template>
+      <template data-role="tpl-detalle-th"><th scope="col"></th></template>
+      <template data-role="tpl-detalle-tr"><tr></tr></template>
+      <template data-role="tpl-detalle-td"><td></td></template>
+    </div>
+</main>
   </div>
 </div>
 </body>

@@ -183,6 +183,7 @@
           <thead><tr><th scope="col" data-field="codigo">Código</th><th scope="col" data-field="proveedor_nombre">Proveedor</th><th scope="col" data-field="fecha_inicio" data-format="date">Inicio</th><th scope="col" data-field="fecha_vencimiento_efectiva" data-format="date">Vence</th><th scope="col" data-field="valor_pactado" data-format="currency">Valor</th><th scope="col" data-field="estado" data-format="estado">Estado</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="codigo" data-label="Código"></td><td data-field="proveedor_nombre" data-label="Proveedor"></td><td data-field="fecha_inicio" data-format="date" data-label="Inicio"></td><td data-field="fecha_vencimiento_efectiva" data-format="date" data-label="Vence"></td><td data-field="valor_pactado" data-format="currency" data-label="Valor"></td><td data-field="estado" data-format="estado" data-label="Estado"></td><td data-role="acciones" data-label="Acciones"></td></tr></template>
         <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-contratos-obtener" data-fill-target="form-contratos-obtener" data-submit="form-contratos-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-contratos" data-fill-target="form-contratos-actualizar,form-contratos-registrarOtrosi">Seleccionar</a></template>
       </div>
       <nav class="m-paginacion" data-role="paginacion" aria-label="Paginación">
@@ -217,6 +218,7 @@
           <thead><tr><th scope="col" data-field="codigo">Código</th><th scope="col" data-field="proveedor_nombre">Proveedor</th><th scope="col" data-field="fecha_vencimiento_efectiva" data-format="date">Vence</th><th scope="col" data-field="estado" data-format="estado">Estado</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="codigo" data-label="Código"></td><td data-field="proveedor_nombre" data-label="Proveedor"></td><td data-field="fecha_vencimiento_efectiva" data-format="date" data-label="Vence"></td><td data-field="estado" data-format="estado" data-label="Estado"></td><td data-role="acciones" data-label="Acciones"></td></tr></template>
         <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-contratos-obtener" data-fill-target="form-contratos-obtener" data-submit="form-contratos-obtener">Ver</a></template>
       </div>
       
@@ -362,9 +364,10 @@
       <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
       <div class="m-tabla m-tabla--apilable">
         <table>
-          <thead><tr><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
+          <thead><tr><th scope="col" data-field="id">ID</th><th scope="col" data-field="idContrato">ID contrato</th><th scope="col" data-field="numero">Número</th><th scope="col" data-field="fecha">Fecha</th><th scope="col" data-field="descripcion">Descripción</th><th scope="col" data-field="nuevaFechaFin">Nueva fecha fin</th><th scope="col" data-field="documentoUrl">Documento URL</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="id" data-label="ID"></td><td data-field="idContrato" data-label="ID contrato"></td><td data-field="numero" data-label="Número"></td><td data-field="fecha" data-label="Fecha"></td><td data-field="descripcion" data-label="Descripción"></td><td data-field="nuevaFechaFin" data-label="Nueva fecha fin"></td><td data-field="documentoUrl" data-label="Documento URL"></td><td data-role="acciones" data-label="Acciones"></td></tr></template>
         <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-otrosies-obtener" data-fill-target="form-otrosies-obtener" data-submit="form-otrosies-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-otrosies" data-fill-target="form-otrosies-actualizar,form-otrosies-eliminar">Seleccionar</a></template>
       </div>
       
@@ -484,9 +487,10 @@
       <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
       <div class="m-tabla m-tabla--apilable">
         <table>
-          <thead><tr><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
+          <thead><tr><th scope="col" data-field="id">ID</th><th scope="col" data-field="idContrato">ID contrato</th><th scope="col" data-field="tipo">Tipo</th><th scope="col" data-field="mensaje">Mensaje</th><th scope="col" data-field="fechaAlerta">Fecha alerta</th><th scope="col" data-field="enviada">Enviada</th><th scope="col" data-field="leida">Leida</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="id" data-label="ID"></td><td data-field="idContrato" data-label="ID contrato"></td><td data-field="tipo" data-label="Tipo"></td><td data-field="mensaje" data-label="Mensaje"></td><td data-field="fechaAlerta" data-label="Fecha alerta"></td><td data-field="enviada" data-label="Enviada"></td><td data-field="leida" data-label="Leida"></td><td data-role="acciones" data-label="Acciones"></td></tr></template>
         <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-alertasContrato-obtener" data-fill-target="form-alertasContrato-obtener" data-submit="form-alertasContrato-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-alertasContrato" data-fill-target="form-alertasContrato-actualizar,form-alertasContrato-eliminar">Seleccionar</a></template>
       </div>
       
@@ -755,7 +759,19 @@
         </form>
       </div>
     </section>
-    </main>
+        <div hidden aria-hidden="true" data-templates="detalle">
+      <template data-role="tpl-detalle-mensaje"><p data-texto></p></template>
+      <template data-role="tpl-detalle-vacio"><span data-texto></span></template>
+      <template data-role="tpl-detalle-escalar"><span data-texto></span></template>
+      <template data-role="tpl-detalle-lista"><span data-texto></span></template>
+      <template data-role="tpl-detalle-dl"><dl></dl></template>
+      <template data-role="tpl-detalle-campo"><dt data-campo-nombre></dt><dd data-campo-valor></dd></template>
+      <template data-role="tpl-detalle-tabla-wrap"><div data-role="tabla-anidada"><table><thead><tr></tr></thead><tbody></tbody></table></div></template>
+      <template data-role="tpl-detalle-th"><th scope="col"></th></template>
+      <template data-role="tpl-detalle-tr"><tr></tr></template>
+      <template data-role="tpl-detalle-td"><td></td></template>
+    </div>
+</main>
   </div>
 </div>
 </body>

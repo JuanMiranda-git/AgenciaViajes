@@ -126,6 +126,7 @@
           <thead><tr><th scope="col" data-field="id_reserva">Reserva</th><th scope="col" data-field="paquete">Paquete</th><th scope="col" data-field="fecha_reserva" data-format="date">Fecha</th><th scope="col" data-field="total" data-format="currency">Total</th><th scope="col" data-field="estado" data-format="estado">Estado</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="id_reserva" data-label="Reserva"></td><td data-field="paquete" data-label="Paquete"></td><td data-field="fecha_reserva" data-format="date" data-label="Fecha"></td><td data-field="total" data-format="currency" data-label="Total"></td><td data-field="estado" data-format="estado" data-label="Estado"></td><td data-role="acciones" data-label="Acciones"></td></tr></template>
         <template data-role="acciones"><a class="a-btn a-btn--texto" href="#mis-reservas" data-fill-target="form-informe" data-submit="form-informe">Informe PDF</a> <a class="a-btn a-btn--texto" href="#modal-cancelar" data-fill-target="form-cancelar">Cancelar</a></template>
       </div>
       
@@ -161,7 +162,8 @@
         </form>
       </div>
     </section>
-    </main>
+        <a hidden aria-hidden="true" tabindex="-1" data-role="descarga"></a>
+</main>
   </div>
 </div>
 </body>

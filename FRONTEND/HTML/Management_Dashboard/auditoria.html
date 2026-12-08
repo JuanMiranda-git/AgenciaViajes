@@ -187,9 +187,10 @@
       <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
       <div class="m-tabla m-tabla--apilable">
         <table>
-          <thead><tr><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
+          <thead><tr><th scope="col" data-field="id">ID</th><th scope="col" data-field="idUsuario">ID usuario</th><th scope="col" data-field="tablaAfectada">Tabla afectada</th><th scope="col" data-field="idRegistro">ID registro</th><th scope="col" data-field="accion">Accion</th><th scope="col" data-field="descripcion">Descripción</th><th scope="col" data-field="fechaHora">Fecha hora</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="id" data-label="ID"></td><td data-field="idUsuario" data-label="ID usuario"></td><td data-field="tablaAfectada" data-label="Tabla afectada"></td><td data-field="idRegistro" data-label="ID registro"></td><td data-field="accion" data-label="Accion"></td><td data-field="descripcion" data-label="Descripción"></td><td data-field="fechaHora" data-label="Fecha hora"></td><td data-role="acciones" data-label="Acciones"></td></tr></template>
         <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-bitacora-obtener" data-fill-target="form-bitacora-obtener" data-submit="form-bitacora-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-bitacora" data-fill-target="form-bitacora-actualizar,form-bitacora-eliminar">Seleccionar</a></template>
       </div>
       
@@ -316,9 +317,10 @@
       <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
       <div class="m-tabla m-tabla--apilable">
         <table>
-          <thead><tr><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
+          <thead><tr><th scope="col" data-field="id">ID</th><th scope="col" data-field="idUsuario">ID usuario</th><th scope="col" data-field="expiraEn">Expira en</th><th scope="col" data-field="usado">Usado</th><th scope="col" data-field="createdAt">Created at</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="id" data-label="ID"></td><td data-field="idUsuario" data-label="ID usuario"></td><td data-field="expiraEn" data-label="Expira en"></td><td data-field="usado" data-label="Usado"></td><td data-field="createdAt" data-label="Created at"></td><td data-role="acciones" data-label="Acciones"></td></tr></template>
         <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-tokensRecuperacion-obtener" data-fill-target="form-tokensRecuperacion-obtener" data-submit="form-tokensRecuperacion-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-tokensRecuperacion" data-fill-target="form-tokensRecuperacion-actualizar,form-tokensRecuperacion-eliminar">Seleccionar</a></template>
       </div>
       
@@ -424,9 +426,10 @@
       <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
       <div class="m-tabla m-tabla--apilable">
         <table>
-          <thead><tr><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
+          <thead><tr><th scope="col" data-field="id">ID</th><th scope="col" data-field="jti">JTI</th><th scope="col" data-field="idUsuario">ID usuario</th><th scope="col" data-field="expiraEn">Expira en</th><th scope="col" data-field="createdAt">Created at</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="id" data-label="ID"></td><td data-field="jti" data-label="JTI"></td><td data-field="idUsuario" data-label="ID usuario"></td><td data-field="expiraEn" data-label="Expira en"></td><td data-field="createdAt" data-label="Created at"></td><td data-role="acciones" data-label="Acciones"></td></tr></template>
         <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-tokensRevocados-obtener" data-fill-target="form-tokensRevocados-obtener" data-submit="form-tokensRevocados-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-tokensRevocados" data-fill-target="form-tokensRevocados-actualizar,form-tokensRevocados-eliminar">Seleccionar</a></template>
       </div>
       
@@ -650,7 +653,19 @@
         </form>
       </div>
     </section>
-    </main>
+        <div hidden aria-hidden="true" data-templates="detalle">
+      <template data-role="tpl-detalle-mensaje"><p data-texto></p></template>
+      <template data-role="tpl-detalle-vacio"><span data-texto></span></template>
+      <template data-role="tpl-detalle-escalar"><span data-texto></span></template>
+      <template data-role="tpl-detalle-lista"><span data-texto></span></template>
+      <template data-role="tpl-detalle-dl"><dl></dl></template>
+      <template data-role="tpl-detalle-campo"><dt data-campo-nombre></dt><dd data-campo-valor></dd></template>
+      <template data-role="tpl-detalle-tabla-wrap"><div data-role="tabla-anidada"><table><thead><tr></tr></thead><tbody></tbody></table></div></template>
+      <template data-role="tpl-detalle-th"><th scope="col"></th></template>
+      <template data-role="tpl-detalle-tr"><tr></tr></template>
+      <template data-role="tpl-detalle-td"><td></td></template>
+    </div>
+</main>
   </div>
 </div>
 </body>

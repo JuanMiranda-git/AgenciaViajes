@@ -167,6 +167,7 @@
           <thead><tr><th scope="col" data-field="nombre_completo">Cliente</th><th scope="col" data-field="tipo_documento">Documento</th><th scope="col" data-field="numero_documento">Número</th><th scope="col" data-field="correo">Correo</th><th scope="col" data-field="ciudad">Ciudad</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="nombre_completo" data-label="Cliente"></td><td data-field="tipo_documento" data-label="Documento"></td><td data-field="numero_documento" data-label="Número"></td><td data-field="correo" data-label="Correo"></td><td data-field="ciudad" data-label="Ciudad"></td><td data-role="acciones" data-label="Acciones"></td></tr></template>
         <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-clientes-obtener" data-fill-target="form-clientes-obtener" data-submit="form-clientes-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-clientes" data-fill-target="form-clientes-actualizar,form-clientes-historial,form-clientes-registrarInteraccion,form-clientes-setCategorias">Seleccionar</a></template>
       </div>
       <nav class="m-paginacion" data-role="paginacion" aria-label="Paginación">
@@ -362,9 +363,10 @@
       <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
       <div class="m-tabla m-tabla--apilable">
         <table>
-          <thead><tr></tr></thead>
+          <thead><tr><th scope="col" data-field="idCliente">ID cliente</th><th scope="col" data-field="idCategoria">ID categoría</th><th scope="col" data-field="createdAt">Created at</th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="idCliente" data-label="ID cliente"></td><td data-field="idCategoria" data-label="ID categoría"></td><td data-field="createdAt" data-label="Created at"></td></tr></template>
       </div>
       
     </section>
@@ -445,6 +447,7 @@
           <thead><tr><th scope="col" data-field="id_categoria">ID</th><th scope="col" data-field="nombre">Categoría</th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="id_categoria" data-label="ID"></td><td data-field="nombre" data-label="Categoría"></td></tr></template>
       </div>
       
     </section>
@@ -468,9 +471,10 @@
       <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
       <div class="m-tabla m-tabla--apilable">
         <table>
-          <thead><tr><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
+          <thead><tr><th scope="col" data-field="id">ID</th><th scope="col" data-field="idCliente">ID cliente</th><th scope="col" data-field="idUsuario">ID usuario</th><th scope="col" data-field="tipo">Tipo</th><th scope="col" data-field="descripcion">Descripción</th><th scope="col" data-field="resultado">Resultado</th><th scope="col" data-field="fechaHora">Fecha hora</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="id" data-label="ID"></td><td data-field="idCliente" data-label="ID cliente"></td><td data-field="idUsuario" data-label="ID usuario"></td><td data-field="tipo" data-label="Tipo"></td><td data-field="descripcion" data-label="Descripción"></td><td data-field="resultado" data-label="Resultado"></td><td data-field="fechaHora" data-label="Fecha hora"></td><td data-role="acciones" data-label="Acciones"></td></tr></template>
         <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-interacciones-obtener" data-fill-target="form-interacciones-obtener" data-submit="form-interacciones-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-interacciones" data-fill-target="form-interacciones-actualizar,form-interacciones-eliminar">Seleccionar</a></template>
       </div>
       
@@ -778,7 +782,19 @@
         </form>
       </div>
     </section>
-    </main>
+        <div hidden aria-hidden="true" data-templates="detalle">
+      <template data-role="tpl-detalle-mensaje"><p data-texto></p></template>
+      <template data-role="tpl-detalle-vacio"><span data-texto></span></template>
+      <template data-role="tpl-detalle-escalar"><span data-texto></span></template>
+      <template data-role="tpl-detalle-lista"><span data-texto></span></template>
+      <template data-role="tpl-detalle-dl"><dl></dl></template>
+      <template data-role="tpl-detalle-campo"><dt data-campo-nombre></dt><dd data-campo-valor></dd></template>
+      <template data-role="tpl-detalle-tabla-wrap"><div data-role="tabla-anidada"><table><thead><tr></tr></thead><tbody></tbody></table></div></template>
+      <template data-role="tpl-detalle-th"><th scope="col"></th></template>
+      <template data-role="tpl-detalle-tr"><tr></tr></template>
+      <template data-role="tpl-detalle-td"><td></td></template>
+    </div>
+</main>
   </div>
 </div>
 </body>

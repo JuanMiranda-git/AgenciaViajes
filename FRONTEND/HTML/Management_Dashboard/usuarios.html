@@ -170,6 +170,7 @@
           <thead><tr><th scope="col" data-field="nombre_completo">Nombre</th><th scope="col" data-field="correo">Correo</th><th scope="col" data-field="rol">Rol</th><th scope="col" data-field="estado" data-format="estado">Estado</th><th scope="col" data-field="ultimo_acceso" data-format="datetime">Último acceso</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="nombre_completo" data-label="Nombre"></td><td data-field="correo" data-label="Correo"></td><td data-field="rol" data-label="Rol"></td><td data-field="estado" data-format="estado" data-label="Estado"></td><td data-field="ultimo_acceso" data-format="datetime" data-label="Último acceso"></td><td data-role="acciones" data-label="Acciones"></td></tr></template>
         <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-usuarios-obtener" data-fill-target="form-usuarios-obtener" data-submit="form-usuarios-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-usuarios" data-fill-target="form-usuarios-actualizar,form-usuarios-cambiarEstado">Seleccionar</a></template>
       </div>
       <nav class="m-paginacion" data-role="paginacion" aria-label="Paginación">
@@ -310,7 +311,19 @@
         </form>
       </div>
     </section>
-    </main>
+        <div hidden aria-hidden="true" data-templates="detalle">
+      <template data-role="tpl-detalle-mensaje"><p data-texto></p></template>
+      <template data-role="tpl-detalle-vacio"><span data-texto></span></template>
+      <template data-role="tpl-detalle-escalar"><span data-texto></span></template>
+      <template data-role="tpl-detalle-lista"><span data-texto></span></template>
+      <template data-role="tpl-detalle-dl"><dl></dl></template>
+      <template data-role="tpl-detalle-campo"><dt data-campo-nombre></dt><dd data-campo-valor></dd></template>
+      <template data-role="tpl-detalle-tabla-wrap"><div data-role="tabla-anidada"><table><thead><tr></tr></thead><tbody></tbody></table></div></template>
+      <template data-role="tpl-detalle-th"><th scope="col"></th></template>
+      <template data-role="tpl-detalle-tr"><tr></tr></template>
+      <template data-role="tpl-detalle-td"><td></td></template>
+    </div>
+</main>
   </div>
 </div>
 </body>
