@@ -1196,7 +1196,11 @@ La mayoría de las páginas de los paneles no necesitan código propio: el HTML 
 ```html
 <!-- una lista cargada desde paquetes.fetch.js#listar -->
 <section data-list="paquetes.listar" data-id-field="id_paquete" data-autoload data-paginated>
-  …<table><thead><tr><th data-field="nombre">Paquete</th></tr></thead><tbody></tbody></table>
+  …<table><thead><tr><th data-field="nombre">Paquete</th><th data-role="col-acciones">Acciones</th></tr></thead><tbody></tbody></table>
+  <!-- la fila ya maquetada: un <td data-field> por cada <th data-field>, en el mismo orden -->
+  <template data-role="fila"><tr><td data-field="nombre" data-label="Paquete"></td><td data-role="acciones" data-label="Acciones"></td></tr></template>
+  <!-- los botones que se clonan dentro de <td data-role="acciones"> -->
+  <template data-role="acciones"><a href="#det-paquetes-obtener" data-fill-target="form-paquetes-obtener" data-submit="form-paquetes-obtener">Ver</a></template>
 </section>
 
 <!-- un formulario que llama a paquetes.fetch.js#cambiarEstado(id, body) -->
@@ -1215,7 +1219,9 @@ La mayoría de las páginas de los paneles no necesitan código propio: el HTML 
 - Las listas muestran su estado en `data-state` (`idle`, `loading`, `empty`, `error`, `ready`). Cada estado tiene su vista `[data-estado-vista]`.
 - Los formularios de creación se abren en modales `:target` (`#modal-<recurso>-crear`).
 - Las acciones destructivas exigen la casilla `_confirmar`.
-- JavaScript solo escribe texto, `data-state`, atributos `data-*` y `aria-*`, y clona filas de `<template>`. Nunca asigna clases ni estilos. Todo el estilo, los menús, las pestañas y los modales son CSS.
+- **Toda la estructura está en el HTML como `<template>`.** Cada lista tiene su fila maquetada `<template data-role="fila">`; `core/bind.js` la clona por cada registro y escribe el texto de cada `<td data-field>` (el formato sale de `data-format` o se infiere del nombre del campo). Las acciones por fila se clonan de `<template data-role="acciones">`. El detalle de «Consultar por ID» (`<dl>`, pares `<dt>`/`<dd>` y tablas anidadas) se arma clonando las plantillas `tpl-detalle-*` del bloque `<div hidden data-templates="detalle">` de cada página, y las descargas de PDF usan el enlace oculto `<a data-role="descarga">` de la página.
+- JavaScript solo clona plantillas y escribe texto, `data-state`, atributos `data-*` y `aria-*`. No crea elementos con `createElement`, `insertRow` ni `insertCell`, no usa `innerHTML` y nunca asigna clases ni estilos. Todo el estilo, los menús, las pestañas y los modales son CSS.
+- Si una lista no tiene `<template data-role="fila">`, queda en estado `error` y la consola indica qué lista es.
 
 ### 7.3 Cada endpoint, su función del frontend y su pantalla
 
@@ -1635,7 +1641,7 @@ La mayoría de las páginas de los paneles no necesitan código propio: el HTML 
 1. Agrega una función al archivo `*.fetch.js` correspondiente.
 2. Agrega una entrada en `HTML/JavaScript_Fetch/endpoint-manifest.js`.
 3. Agrégalo a `core/registry.js` si es un archivo nuevo.
-4. Úsalo desde una página con `data-list` o `data-action`, o impórtalo en el controlador de la página (`HTML/JavaScript_Fetch/pages/*.page.js`).
+4. Úsalo desde una página con `data-list` o `data-action`, o impórtalo en el controlador de la página (`HTML/JavaScript_Fetch/pages/*.page.js`). Una lista nueva necesita sus `<th data-field>` y su `<template data-role="fila">` con los mismos campos; si la página muestra detalles o descarga archivos, copia también el bloque `data-templates="detalle"` y el enlace `data-role="descarga"` de otra página del panel.
 5. Ejecuta `node tools/verify-coverage.mjs`.
 
 ### 7.5 Reglas del frontend
@@ -1664,6 +1670,7 @@ grep -R "\.style\." HTML/JavaScript_Fetch
 grep -R "requestAnimationFrame\|setInterval\|setTimeout" HTML/JavaScript_Fetch
 grep -R "innerHTML" HTML/JavaScript_Fetch
 grep -R "fetch(" HTML/JavaScript_Fetch | grep -v "core/http.js"
+grep -n "createElement\|insertRow\|insertCell" HTML/JavaScript_Fetch/core/bind.js
 
 # cada archivo CSS se enlaza una vez
 test "$(find CSS -name '*.css' | wc -l)" -eq "$(grep -c '<link rel="stylesheet"' index.html)" && echo "manifest OK"

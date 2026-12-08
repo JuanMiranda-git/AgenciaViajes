@@ -170,6 +170,7 @@
           <thead><tr><th scope="col" data-field="nombre">Itinerario</th><th scope="col" data-field="tipo" data-format="estado">Tipo</th><th scope="col" data-field="fecha_inicio" data-format="date">Inicio</th><th scope="col" data-field="duracion_dias" data-format="number">Días</th><th scope="col" data-field="precio_persona" data-format="currency">Por persona</th><th scope="col" data-field="estado" data-format="estado">Estado</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="nombre" data-label="Itinerario"></td><td data-field="tipo" data-format="estado" data-label="Tipo"></td><td data-field="fecha_inicio" data-format="date" data-label="Inicio"></td><td data-field="duracion_dias" data-format="number" data-label="Días"></td><td data-field="precio_persona" data-format="currency" data-label="Por persona"></td><td data-field="estado" data-format="estado" data-label="Estado"></td><td data-role="acciones" data-label="Acciones"></td></tr></template>
         <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-itinerarios-obtener" data-fill-target="form-itinerarios-obtener" data-submit="form-itinerarios-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-itinerarios" data-fill-target="form-itinerarios-actualizar,form-itinerarios-cambiarEstado,form-itinerarios-agregarActividad">Seleccionar</a></template>
       </div>
       <nav class="m-paginacion" data-role="paginacion" aria-label="Paginación">
@@ -428,7 +429,19 @@
     </div>
     
     
-    </main>
+        <div hidden aria-hidden="true" data-templates="detalle">
+      <template data-role="tpl-detalle-mensaje"><p data-texto></p></template>
+      <template data-role="tpl-detalle-vacio"><span data-texto></span></template>
+      <template data-role="tpl-detalle-escalar"><span data-texto></span></template>
+      <template data-role="tpl-detalle-lista"><span data-texto></span></template>
+      <template data-role="tpl-detalle-dl"><dl></dl></template>
+      <template data-role="tpl-detalle-campo"><dt data-campo-nombre></dt><dd data-campo-valor></dd></template>
+      <template data-role="tpl-detalle-tabla-wrap"><div data-role="tabla-anidada"><table><thead><tr></tr></thead><tbody></tbody></table></div></template>
+      <template data-role="tpl-detalle-th"><th scope="col"></th></template>
+      <template data-role="tpl-detalle-tr"><tr></tr></template>
+      <template data-role="tpl-detalle-td"><td></td></template>
+    </div>
+</main>
   </div>
 </div>
 </body>

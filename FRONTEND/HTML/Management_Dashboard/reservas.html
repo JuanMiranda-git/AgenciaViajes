@@ -189,6 +189,7 @@
           <thead><tr><th scope="col" data-field="codigo">Código</th><th scope="col" data-field="cliente">Cliente</th><th scope="col" data-field="paquete">Paquete</th><th scope="col" data-field="valor_total" data-format="currency">Valor</th><th scope="col" data-field="estado" data-format="estado">Estado</th><th scope="col" data-field="created_at" data-format="datetime">Creada</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="codigo" data-label="Código"></td><td data-field="cliente" data-label="Cliente"></td><td data-field="paquete" data-label="Paquete"></td><td data-field="valor_total" data-format="currency" data-label="Valor"></td><td data-field="estado" data-format="estado" data-label="Estado"></td><td data-field="created_at" data-format="datetime" data-label="Creada"></td><td data-role="acciones" data-label="Acciones"></td></tr></template>
         <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-reservas-obtener" data-fill-target="form-reservas-obtener" data-submit="form-reservas-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-reservas" data-fill-target="form-reservas-confirmar,form-reservas-actualizar,form-reservas-cancelar,form-reservas-descargarInforme,form-reservas-enviarVoucher">Seleccionar</a></template>
       </div>
       <nav class="m-paginacion" data-role="paginacion" aria-label="Paginación">
@@ -348,9 +349,10 @@
       <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
       <div class="m-tabla m-tabla--apilable">
         <table>
-          <thead><tr><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
+          <thead><tr><th scope="col" data-field="id">ID</th><th scope="col" data-field="idReserva">ID reserva</th><th scope="col" data-field="nombreCompleto">Nombre completo</th><th scope="col" data-field="tipoDocumento">Tipo documento</th><th scope="col" data-field="numeroDocumento">Número documento</th><th scope="col" data-field="fechaNacimiento">Fecha nacimiento</th><th scope="col" data-field="telefono">Teléfono</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="id" data-label="ID"></td><td data-field="idReserva" data-label="ID reserva"></td><td data-field="nombreCompleto" data-label="Nombre completo"></td><td data-field="tipoDocumento" data-label="Tipo documento"></td><td data-field="numeroDocumento" data-label="Número documento"></td><td data-field="fechaNacimiento" data-label="Fecha nacimiento"></td><td data-field="telefono" data-label="Teléfono"></td><td data-role="acciones" data-label="Acciones"></td></tr></template>
         <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-pasajeros-obtener" data-fill-target="form-pasajeros-obtener" data-submit="form-pasajeros-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-pasajeros" data-fill-target="form-pasajeros-actualizar,form-pasajeros-eliminar">Seleccionar</a></template>
       </div>
       
@@ -574,7 +576,20 @@
         </form>
       </div>
     </section>
-    </main>
+        <div hidden aria-hidden="true" data-templates="detalle">
+      <template data-role="tpl-detalle-mensaje"><p data-texto></p></template>
+      <template data-role="tpl-detalle-vacio"><span data-texto></span></template>
+      <template data-role="tpl-detalle-escalar"><span data-texto></span></template>
+      <template data-role="tpl-detalle-lista"><span data-texto></span></template>
+      <template data-role="tpl-detalle-dl"><dl></dl></template>
+      <template data-role="tpl-detalle-campo"><dt data-campo-nombre></dt><dd data-campo-valor></dd></template>
+      <template data-role="tpl-detalle-tabla-wrap"><div data-role="tabla-anidada"><table><thead><tr></tr></thead><tbody></tbody></table></div></template>
+      <template data-role="tpl-detalle-th"><th scope="col"></th></template>
+      <template data-role="tpl-detalle-tr"><tr></tr></template>
+      <template data-role="tpl-detalle-td"><td></td></template>
+    </div>
+    <a hidden aria-hidden="true" tabindex="-1" data-role="descarga"></a>
+</main>
   </div>
 </div>
 </body>

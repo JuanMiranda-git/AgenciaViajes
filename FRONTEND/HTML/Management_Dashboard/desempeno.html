@@ -252,9 +252,10 @@
       <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
       <div class="m-tabla m-tabla--apilable">
         <table>
-          <thead><tr></tr></thead>
+          <thead><tr><th scope="col" data-field="total">Total</th><th scope="col" data-field="promedio_calificacion">Promedio calificación</th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="total" data-label="Total"></td><td data-field="promedio_calificacion" data-label="Promedio calificación"></td></tr></template>
       </div>
       <nav class="m-paginacion" data-role="paginacion" aria-label="Paginación">
         <span data-role="pagina-actual"></span>
@@ -376,6 +377,7 @@
           <thead><tr><th scope="col" data-field="id_encuesta">ID</th><th scope="col" data-field="id_reserva">Reserva</th><th scope="col" data-field="calificacion" data-format="number">Calificación</th><th scope="col" data-field="comentario" data-format="truncate">Comentario</th><th scope="col" data-field="fecha" data-format="date">Fecha</th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="id_encuesta" data-label="ID"></td><td data-field="id_reserva" data-label="Reserva"></td><td data-field="calificacion" data-format="number" data-label="Calificación"></td><td data-field="comentario" data-format="truncate" data-label="Comentario"></td><td data-field="fecha" data-format="date" data-label="Fecha"></td></tr></template>
       </div>
       <nav class="m-paginacion" data-role="paginacion" aria-label="Paginación">
         <span data-role="pagina-actual"></span>
@@ -429,9 +431,10 @@
       <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
       <div class="m-tabla m-tabla--apilable">
         <table>
-          <thead><tr><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
+          <thead><tr><th scope="col" data-field="id">ID</th><th scope="col" data-field="titulo">Titulo</th><th scope="col" data-field="periodoInicio">Período inicio</th><th scope="col" data-field="periodoFin">Período fin</th><th scope="col" data-field="recomendaciones">Recomendaciones</th><th scope="col" data-field="idUsuario">ID usuario</th><th scope="col" data-field="fechaGeneracion">Fecha generación</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="id" data-label="ID"></td><td data-field="titulo" data-label="Titulo"></td><td data-field="periodoInicio" data-label="Período inicio"></td><td data-field="periodoFin" data-label="Período fin"></td><td data-field="recomendaciones" data-label="Recomendaciones"></td><td data-field="idUsuario" data-label="ID usuario"></td><td data-field="fechaGeneracion" data-label="Fecha generación"></td><td data-role="acciones" data-label="Acciones"></td></tr></template>
         <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-informesDesempeno-obtener" data-fill-target="form-informesDesempeno-obtener" data-submit="form-informesDesempeno-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-informesDesempeno" data-fill-target="form-informesDesempeno-actualizar,form-informesDesempeno-eliminar">Seleccionar</a></template>
       </div>
       
@@ -604,7 +607,19 @@
         </form>
       </div>
     </section>
-    </main>
+        <div hidden aria-hidden="true" data-templates="detalle">
+      <template data-role="tpl-detalle-mensaje"><p data-texto></p></template>
+      <template data-role="tpl-detalle-vacio"><span data-texto></span></template>
+      <template data-role="tpl-detalle-escalar"><span data-texto></span></template>
+      <template data-role="tpl-detalle-lista"><span data-texto></span></template>
+      <template data-role="tpl-detalle-dl"><dl></dl></template>
+      <template data-role="tpl-detalle-campo"><dt data-campo-nombre></dt><dd data-campo-valor></dd></template>
+      <template data-role="tpl-detalle-tabla-wrap"><div data-role="tabla-anidada"><table><thead><tr></tr></thead><tbody></tbody></table></div></template>
+      <template data-role="tpl-detalle-th"><th scope="col"></th></template>
+      <template data-role="tpl-detalle-tr"><tr></tr></template>
+      <template data-role="tpl-detalle-td"><td></td></template>
+    </div>
+</main>
   </div>
 </div>
 </body>

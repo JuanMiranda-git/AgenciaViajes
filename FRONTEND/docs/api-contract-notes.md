@@ -28,7 +28,7 @@ Verified by calling every read-only service method against the live database (no
 | crud | Generic CRUD routers (pagos, permisos, plantillas, bitácora, tokens…) | `{ success: true, message, data }`, with **camelCase** fields | `{ success: false, message }`, or a bare `{ message }` on a 500 |
 | weather | `GET /api/weather` | `{ success: true, message, data: { status, forecastAvailability, daily, locations, attribution… } }` | `{ success: false, message, data: { error } }` (400 on bad coordinates) |
 
-The plan expected camelCase fields only from the weather API. The generic CRUD routers use them too. Tables for these resources fall back to automatic columns (`core/bind.js`, `listColumns`).
+The plan expected camelCase fields only from the weather API. The generic CRUD routers use them too. The admin tables for these resources declare their columns in HTML (`<th data-field>`) and a row template (`<template data-role="fila">`); `core/bind.js` reads those declared columns and clones the row template (it does not auto-generate columns).
 
 ## Defects found (backend)
 

@@ -128,6 +128,7 @@
           <thead><tr><th scope="col" data-field="codigo">Código</th><th scope="col" data-field="cliente">Cliente</th><th scope="col" data-field="paquete">Paquete</th><th scope="col" data-field="valor_total" data-format="currency">Valor</th><th scope="col" data-field="estado" data-format="estado">Estado</th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="codigo" data-label="Código"></td><td data-field="cliente" data-label="Cliente"></td><td data-field="paquete" data-label="Paquete"></td><td data-field="valor_total" data-format="currency" data-label="Valor"></td><td data-field="estado" data-format="estado" data-label="Estado"></td></tr></template>
       </div>
       
     </section>
@@ -147,6 +148,7 @@
           <thead><tr><th scope="col" data-field="nombre">Paquete</th><th scope="col" data-field="destino_principal">Destino</th><th scope="col" data-field="fecha_inicio" data-format="date">Salida</th><th scope="col" data-field="fecha_fin" data-format="date">Regreso</th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="nombre" data-label="Paquete"></td><td data-field="destino_principal" data-label="Destino"></td><td data-field="fecha_inicio" data-format="date" data-label="Salida"></td><td data-field="fecha_fin" data-format="date" data-label="Regreso"></td></tr></template>
       </div>
       
     </section>
@@ -168,6 +170,7 @@
           <thead><tr><th scope="col" data-field="nombre">Itinerario</th><th scope="col" data-field="tipo" data-format="estado">Tipo</th><th scope="col" data-field="fecha_inicio" data-format="date">Inicio</th><th scope="col" data-field="duracion_dias" data-format="number">Días</th><th scope="col" data-field="estado" data-format="estado">Estado</th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="nombre" data-label="Itinerario"></td><td data-field="tipo" data-format="estado" data-label="Tipo"></td><td data-field="fecha_inicio" data-format="date" data-label="Inicio"></td><td data-field="duracion_dias" data-format="number" data-label="Días"></td><td data-field="estado" data-format="estado" data-label="Estado"></td></tr></template>
       </div>
       
     </section>
@@ -184,9 +187,10 @@
       <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
       <div class="m-tabla m-tabla--apilable">
         <table>
-          <thead><tr></tr></thead>
+          <thead><tr><th scope="col" data-field="id">ID</th><th scope="col" data-field="idTransporte">ID transporte</th><th scope="col" data-field="idPaquete">ID paquete</th><th scope="col" data-field="fechaHoraSalida">Fecha hora salida</th><th scope="col" data-field="puntoEncuentro">Punto encuentro</th><th scope="col" data-field="fechaHoraRegreso">Fecha hora regreso</th><th scope="col" data-field="cuposAsignados">Cupos asignados</th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="id" data-label="ID"></td><td data-field="idTransporte" data-label="ID transporte"></td><td data-field="idPaquete" data-label="ID paquete"></td><td data-field="fechaHoraSalida" data-label="Fecha hora salida"></td><td data-field="puntoEncuentro" data-label="Punto encuentro"></td><td data-field="fechaHoraRegreso" data-label="Fecha hora regreso"></td><td data-field="cuposAsignados" data-label="Cupos asignados"></td></tr></template>
       </div>
       
     </section>

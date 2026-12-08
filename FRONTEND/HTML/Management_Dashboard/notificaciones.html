@@ -153,6 +153,7 @@
           <thead><tr><th scope="col" data-field="tipo">Tipo</th><th scope="col" data-field="asunto">Asunto</th><th scope="col" data-field="activa" data-format="bool">Activa</th><th scope="col" data-field="updated_at" data-format="datetime">Actualizada</th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="tipo" data-label="Tipo"></td><td data-field="asunto" data-label="Asunto"></td><td data-field="activa" data-format="bool" data-label="Activa"></td><td data-field="updated_at" data-format="datetime" data-label="Actualizada"></td></tr></template>
       </div>
       
     </section>
@@ -270,6 +271,7 @@
           <thead><tr><th scope="col" data-field="id_envio">ID</th><th scope="col" data-field="destinatario">Destinatario</th><th scope="col" data-field="fecha" data-format="datetime">Fecha</th><th scope="col" data-field="estado" data-format="estado">Estado</th><th scope="col" data-field="intentos" data-format="number">Intentos</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="id_envio" data-label="ID"></td><td data-field="destinatario" data-label="Destinatario"></td><td data-field="fecha" data-format="datetime" data-label="Fecha"></td><td data-field="estado" data-format="estado" data-label="Estado"></td><td data-field="intentos" data-format="number" data-label="Intentos"></td><td data-role="acciones" data-label="Acciones"></td></tr></template>
         <template data-role="acciones"><a class="a-btn a-btn--texto" href="#ops-enviosNotificacion" data-fill-target="form-enviosNotificacion-reenviar">Seleccionar</a></template>
       </div>
       <nav class="m-paginacion" data-role="paginacion" aria-label="Paginación">
@@ -318,9 +320,10 @@
       <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
       <div class="m-tabla m-tabla--apilable">
         <table>
-          <thead><tr><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
+          <thead><tr><th scope="col" data-field="id">ID</th><th scope="col" data-field="tipo">Tipo</th><th scope="col" data-field="asunto">Asunto</th><th scope="col" data-field="activa">Activa</th><th scope="col" data-field="createdAt">Created at</th><th scope="col" data-field="updatedAt">Updated at</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="id" data-label="ID"></td><td data-field="tipo" data-label="Tipo"></td><td data-field="asunto" data-label="Asunto"></td><td data-field="activa" data-label="Activa"></td><td data-field="createdAt" data-label="Created at"></td><td data-field="updatedAt" data-label="Updated at"></td><td data-role="acciones" data-label="Acciones"></td></tr></template>
         <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-plantillas-obtener" data-fill-target="form-plantillas-obtener" data-submit="form-plantillas-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-plantillas" data-fill-target="form-plantillas-actualizar,form-plantillas-eliminar">Seleccionar</a></template>
       </div>
       
@@ -432,9 +435,10 @@
       <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
       <div class="m-tabla m-tabla--apilable">
         <table>
-          <thead><tr><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
+          <thead><tr><th scope="col" data-field="id">ID</th><th scope="col" data-field="notificacionesGlobales">Notificaciones globales</th><th scope="col" data-field="createdAt">Created at</th><th scope="col" data-field="updatedAt">Updated at</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="id" data-label="ID"></td><td data-field="notificacionesGlobales" data-label="Notificaciones globales"></td><td data-field="createdAt" data-label="Created at"></td><td data-field="updatedAt" data-label="Updated at"></td><td data-role="acciones" data-label="Acciones"></td></tr></template>
         <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-configuracionNotif-obtener" data-fill-target="form-configuracionNotif-obtener" data-submit="form-configuracionNotif-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-configuracionNotif" data-fill-target="form-configuracionNotif-actualizar,form-configuracionNotif-eliminar">Seleccionar</a></template>
       </div>
       
@@ -522,9 +526,10 @@
       <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
       <div class="m-tabla m-tabla--apilable">
         <table>
-          <thead><tr><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
+          <thead><tr><th scope="col" data-field="id">ID</th><th scope="col" data-field="idInforme">ID informe</th><th scope="col" data-field="correo">Correo</th><th scope="col" data-field="fechaEnvio">Fecha envio</th><th scope="col" data-field="estado">Estado</th><th scope="col" data-field="error">Error</th><th scope="col" data-field="createdAt">Created at</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="id" data-label="ID"></td><td data-field="idInforme" data-label="ID informe"></td><td data-field="correo" data-label="Correo"></td><td data-field="fechaEnvio" data-label="Fecha envio"></td><td data-field="estado" data-label="Estado"></td><td data-field="error" data-label="Error"></td><td data-field="createdAt" data-label="Created at"></td><td data-role="acciones" data-label="Acciones"></td></tr></template>
         <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-informesEnvio-obtener" data-fill-target="form-informesEnvio-obtener" data-submit="form-informesEnvio-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-informesEnvio" data-fill-target="form-informesEnvio-actualizar,form-informesEnvio-eliminar">Seleccionar</a></template>
       </div>
       
@@ -740,7 +745,19 @@
         </form>
       </div>
     </section>
-    </main>
+        <div hidden aria-hidden="true" data-templates="detalle">
+      <template data-role="tpl-detalle-mensaje"><p data-texto></p></template>
+      <template data-role="tpl-detalle-vacio"><span data-texto></span></template>
+      <template data-role="tpl-detalle-escalar"><span data-texto></span></template>
+      <template data-role="tpl-detalle-lista"><span data-texto></span></template>
+      <template data-role="tpl-detalle-dl"><dl></dl></template>
+      <template data-role="tpl-detalle-campo"><dt data-campo-nombre></dt><dd data-campo-valor></dd></template>
+      <template data-role="tpl-detalle-tabla-wrap"><div data-role="tabla-anidada"><table><thead><tr></tr></thead><tbody></tbody></table></div></template>
+      <template data-role="tpl-detalle-th"><th scope="col"></th></template>
+      <template data-role="tpl-detalle-tr"><tr></tr></template>
+      <template data-role="tpl-detalle-td"><td></td></template>
+    </div>
+</main>
   </div>
 </div>
 </body>

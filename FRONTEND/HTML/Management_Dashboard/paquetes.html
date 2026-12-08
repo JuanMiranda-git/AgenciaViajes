@@ -170,6 +170,7 @@
           <thead><tr><th scope="col" data-field="nombre">Paquete</th><th scope="col" data-field="destino_principal">Destino</th><th scope="col" data-field="fecha_inicio" data-format="date">Salida</th><th scope="col" data-field="precio_base" data-format="currency">Precio</th><th scope="col" data-field="capacidad_maxima" data-format="number">Cupo</th><th scope="col" data-field="estado" data-format="estado">Estado</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="nombre" data-label="Paquete"></td><td data-field="destino_principal" data-label="Destino"></td><td data-field="fecha_inicio" data-format="date" data-label="Salida"></td><td data-field="precio_base" data-format="currency" data-label="Precio"></td><td data-field="capacidad_maxima" data-format="number" data-label="Cupo"></td><td data-field="estado" data-format="estado" data-label="Estado"></td><td data-role="acciones" data-label="Acciones"></td></tr></template>
         <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-paquetes-obtener" data-fill-target="form-paquetes-obtener" data-submit="form-paquetes-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-paquetes" data-fill-target="form-paquetes-actualizar,form-paquetes-cambiarEstado,form-paquetes-asociarServicio,form-paquetes-eliminarServicio,form-paquetes-crearItinerario,form-paquetes-programarTransporte">Seleccionar</a></template>
       </div>
       <nav class="m-paginacion" data-role="paginacion" aria-label="Paginación">
@@ -204,6 +205,7 @@
           <thead><tr><th scope="col" data-field="tipo_vehiculo">Vehículo</th><th scope="col" data-field="nombre_proveedor">Proveedor</th><th scope="col" data-field="fecha_hora_salida" data-format="datetime">Salida</th><th scope="col" data-field="punto_encuentro">Punto de encuentro</th><th scope="col" data-field="cupos_asignados" data-format="number">Cupos</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="tipo_vehiculo" data-label="Vehículo"></td><td data-field="nombre_proveedor" data-label="Proveedor"></td><td data-field="fecha_hora_salida" data-format="datetime" data-label="Salida"></td><td data-field="punto_encuentro" data-label="Punto de encuentro"></td><td data-field="cupos_asignados" data-format="number" data-label="Cupos"></td><td data-role="acciones" data-label="Acciones"></td></tr></template>
         <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-paquetes-obtener" data-fill-target="form-paquetes-obtener" data-submit="form-paquetes-obtener">Ver</a></template>
       </div>
       
@@ -534,9 +536,10 @@
       <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
       <div class="m-tabla m-tabla--apilable">
         <table>
-          <thead><tr><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
+          <thead><tr><th scope="col" data-field="id">ID</th><th scope="col" data-field="idPaquete">ID paquete</th><th scope="col" data-field="tipo">Tipo</th><th scope="col" data-field="idServicioProveedor">ID servicio proveedor</th><th scope="col" data-field="descripcion">Descripción</th><th scope="col" data-field="precioIncluido">Precio incluido</th><th scope="col" data-field="createdAt">Created at</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="id" data-label="ID"></td><td data-field="idPaquete" data-label="ID paquete"></td><td data-field="tipo" data-label="Tipo"></td><td data-field="idServicioProveedor" data-label="ID servicio proveedor"></td><td data-field="descripcion" data-label="Descripción"></td><td data-field="precioIncluido" data-label="Precio incluido"></td><td data-field="createdAt" data-label="Created at"></td><td data-role="acciones" data-label="Acciones"></td></tr></template>
         <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-serviciosPaquete-obtener" data-fill-target="form-serviciosPaquete-obtener" data-submit="form-serviciosPaquete-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-serviciosPaquete" data-fill-target="form-serviciosPaquete-actualizar,form-serviciosPaquete-eliminar">Seleccionar</a></template>
       </div>
       
@@ -774,7 +777,19 @@
         </form>
       </div>
     </section>
-    </main>
+        <div hidden aria-hidden="true" data-templates="detalle">
+      <template data-role="tpl-detalle-mensaje"><p data-texto></p></template>
+      <template data-role="tpl-detalle-vacio"><span data-texto></span></template>
+      <template data-role="tpl-detalle-escalar"><span data-texto></span></template>
+      <template data-role="tpl-detalle-lista"><span data-texto></span></template>
+      <template data-role="tpl-detalle-dl"><dl></dl></template>
+      <template data-role="tpl-detalle-campo"><dt data-campo-nombre></dt><dd data-campo-valor></dd></template>
+      <template data-role="tpl-detalle-tabla-wrap"><div data-role="tabla-anidada"><table><thead><tr></tr></thead><tbody></tbody></table></div></template>
+      <template data-role="tpl-detalle-th"><th scope="col"></th></template>
+      <template data-role="tpl-detalle-tr"><tr></tr></template>
+      <template data-role="tpl-detalle-td"><td></td></template>
+    </div>
+</main>
   </div>
 </div>
 </body>

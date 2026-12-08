@@ -154,6 +154,7 @@
           <thead><tr><th scope="col" data-field="id_venta">Venta</th><th scope="col" data-field="id_reserva">Reserva</th><th scope="col" data-field="monto" data-format="currency">Monto</th><th scope="col" data-field="saldo" data-format="currency">Saldo</th><th scope="col" data-field="fecha_venta" data-format="date">Fecha</th><th scope="col" data-field="estado" data-format="estado">Estado</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="id_venta" data-label="Venta"></td><td data-field="id_reserva" data-label="Reserva"></td><td data-field="monto" data-format="currency" data-label="Monto"></td><td data-field="saldo" data-format="currency" data-label="Saldo"></td><td data-field="fecha_venta" data-format="date" data-label="Fecha"></td><td data-field="estado" data-format="estado" data-label="Estado"></td><td data-role="acciones" data-label="Acciones"></td></tr></template>
         <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-form-venta" data-fill-target="form-venta" data-submit="form-venta">Ver</a> <a class="a-btn a-btn--texto" href="#w-ventas" data-fill-target="form-comprobante" data-submit="form-comprobante">Comprobante PDF</a></template>
       </div>
       <nav class="m-paginacion" data-role="paginacion" aria-label="Paginación">
@@ -170,7 +171,20 @@
         <input type="hidden" name="id" data-from="@id">
         <p data-role="feedback" role="status" aria-live="polite"></p>
       </form>
-    </main>
+        <div hidden aria-hidden="true" data-templates="detalle">
+      <template data-role="tpl-detalle-mensaje"><p data-texto></p></template>
+      <template data-role="tpl-detalle-vacio"><span data-texto></span></template>
+      <template data-role="tpl-detalle-escalar"><span data-texto></span></template>
+      <template data-role="tpl-detalle-lista"><span data-texto></span></template>
+      <template data-role="tpl-detalle-dl"><dl></dl></template>
+      <template data-role="tpl-detalle-campo"><dt data-campo-nombre></dt><dd data-campo-valor></dd></template>
+      <template data-role="tpl-detalle-tabla-wrap"><div data-role="tabla-anidada"><table><thead><tr></tr></thead><tbody></tbody></table></div></template>
+      <template data-role="tpl-detalle-th"><th scope="col"></th></template>
+      <template data-role="tpl-detalle-tr"><tr></tr></template>
+      <template data-role="tpl-detalle-td"><td></td></template>
+    </div>
+    <a hidden aria-hidden="true" tabindex="-1" data-role="descarga"></a>
+</main>
   </div>
 </div>
 </body>
