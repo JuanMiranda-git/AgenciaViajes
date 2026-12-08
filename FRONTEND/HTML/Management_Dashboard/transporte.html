@@ -171,6 +171,7 @@
           <thead><tr><th scope="col" data-field="tipo_vehiculo">Vehículo</th><th scope="col" data-field="placa_o_codigo">Placa o código</th><th scope="col" data-field="capacidad" data-format="number">Capacidad</th><th scope="col" data-field="disponibilidad" data-format="bool">Disponible</th><th scope="col" data-field="estado" data-format="estado">Estado</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="tipo_vehiculo" data-label="Vehículo"></td><td data-field="placa_o_codigo" data-label="Placa o código"></td><td data-field="capacidad" data-format="number" data-label="Capacidad"></td><td data-field="disponibilidad" data-format="bool" data-label="Disponible"></td><td data-field="estado" data-format="estado" data-label="Estado"></td><td data-role="acciones" data-label="Acciones"></td></tr></template>
         <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-transportes-obtener" data-fill-target="form-transportes-obtener" data-submit="form-transportes-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-transportes" data-fill-target="form-transportes-actualizar,form-transportes-cambiarEstado">Seleccionar</a></template>
       </div>
       <nav class="m-paginacion" data-role="paginacion" aria-label="Paginación">
@@ -286,9 +287,10 @@
       <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
       <div class="m-tabla m-tabla--apilable">
         <table>
-          <thead><tr><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
+          <thead><tr><th scope="col" data-field="id">ID</th><th scope="col" data-field="idTransporte">ID transporte</th><th scope="col" data-field="idPaquete">ID paquete</th><th scope="col" data-field="fechaHoraSalida">Fecha hora salida</th><th scope="col" data-field="puntoEncuentro">Punto encuentro</th><th scope="col" data-field="fechaHoraRegreso">Fecha hora regreso</th><th scope="col" data-field="cuposAsignados">Cupos asignados</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="id" data-label="ID"></td><td data-field="idTransporte" data-label="ID transporte"></td><td data-field="idPaquete" data-label="ID paquete"></td><td data-field="fechaHoraSalida" data-label="Fecha hora salida"></td><td data-field="puntoEncuentro" data-label="Punto encuentro"></td><td data-field="fechaHoraRegreso" data-label="Fecha hora regreso"></td><td data-field="cuposAsignados" data-label="Cupos asignados"></td><td data-role="acciones" data-label="Acciones"></td></tr></template>
         <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-programaciones-obtener" data-fill-target="form-programaciones-obtener" data-submit="form-programaciones-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-programaciones" data-fill-target="form-programaciones-actualizar,form-programaciones-eliminar">Seleccionar</a></template>
       </div>
       
@@ -492,7 +494,19 @@
         </form>
       </div>
     </section>
-    </main>
+        <div hidden aria-hidden="true" data-templates="detalle">
+      <template data-role="tpl-detalle-mensaje"><p data-texto></p></template>
+      <template data-role="tpl-detalle-vacio"><span data-texto></span></template>
+      <template data-role="tpl-detalle-escalar"><span data-texto></span></template>
+      <template data-role="tpl-detalle-lista"><span data-texto></span></template>
+      <template data-role="tpl-detalle-dl"><dl></dl></template>
+      <template data-role="tpl-detalle-campo"><dt data-campo-nombre></dt><dd data-campo-valor></dd></template>
+      <template data-role="tpl-detalle-tabla-wrap"><div data-role="tabla-anidada"><table><thead><tr></tr></thead><tbody></tbody></table></div></template>
+      <template data-role="tpl-detalle-th"><th scope="col"></th></template>
+      <template data-role="tpl-detalle-tr"><tr></tr></template>
+      <template data-role="tpl-detalle-td"><td></td></template>
+    </div>
+</main>
   </div>
 </div>
 </body>

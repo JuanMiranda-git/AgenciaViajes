@@ -166,9 +166,10 @@
       <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
       <div class="m-tabla m-tabla--apilable">
         <table>
-          <thead><tr></tr></thead>
+          <thead><tr><th scope="col" data-field="total">Total</th><th scope="col" data-field="promedio_calificacion">Promedio calificación</th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="total" data-label="Total"></td><td data-field="promedio_calificacion" data-label="Promedio calificación"></td></tr></template>
       </div>
       <nav class="m-paginacion" data-role="paginacion" aria-label="Paginación">
         <span data-role="pagina-actual"></span>
@@ -191,13 +192,26 @@
           <thead><tr><th scope="col" data-field="id_encuesta">ID</th><th scope="col" data-field="id_reserva">Reserva</th><th scope="col" data-field="calificacion" data-format="number">Calificación</th><th scope="col" data-field="comentario" data-format="truncate">Comentario</th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="id_encuesta" data-label="ID"></td><td data-field="id_reserva" data-label="Reserva"></td><td data-field="calificacion" data-format="number" data-label="Calificación"></td><td data-field="comentario" data-format="truncate" data-label="Comentario"></td></tr></template>
       </div>
       <nav class="m-paginacion" data-role="paginacion" aria-label="Paginación">
         <span data-role="pagina-actual"></span>
         <span class="m-paginacion__botones"><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-page="prev">Anterior</button><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-page="next">Siguiente</button></span>
       </nav>
     </section>
-    </main>
+        <div hidden aria-hidden="true" data-templates="detalle">
+      <template data-role="tpl-detalle-mensaje"><p data-texto></p></template>
+      <template data-role="tpl-detalle-vacio"><span data-texto></span></template>
+      <template data-role="tpl-detalle-escalar"><span data-texto></span></template>
+      <template data-role="tpl-detalle-lista"><span data-texto></span></template>
+      <template data-role="tpl-detalle-dl"><dl></dl></template>
+      <template data-role="tpl-detalle-campo"><dt data-campo-nombre></dt><dd data-campo-valor></dd></template>
+      <template data-role="tpl-detalle-tabla-wrap"><div data-role="tabla-anidada"><table><thead><tr></tr></thead><tbody></tbody></table></div></template>
+      <template data-role="tpl-detalle-th"><th scope="col"></th></template>
+      <template data-role="tpl-detalle-tr"><tr></tr></template>
+      <template data-role="tpl-detalle-td"><td></td></template>
+    </div>
+</main>
   </div>
 </div>
 </body>

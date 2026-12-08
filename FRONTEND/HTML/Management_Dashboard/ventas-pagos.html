@@ -182,6 +182,7 @@
           <thead><tr><th scope="col" data-field="id_reserva">Reserva</th><th scope="col" data-field="monto" data-format="currency">Monto</th><th scope="col" data-field="saldo" data-format="currency">Saldo</th><th scope="col" data-field="fecha_venta" data-format="date">Fecha</th><th scope="col" data-field="estado" data-format="estado">Estado</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="id_reserva" data-label="Reserva"></td><td data-field="monto" data-format="currency" data-label="Monto"></td><td data-field="saldo" data-format="currency" data-label="Saldo"></td><td data-field="fecha_venta" data-format="date" data-label="Fecha"></td><td data-field="estado" data-format="estado" data-label="Estado"></td><td data-role="acciones" data-label="Acciones"></td></tr></template>
         <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-ventas-obtener" data-fill-target="form-ventas-obtener" data-submit="form-ventas-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-ventas" data-fill-target="form-ventas-registrarPago,form-ventas-anular,form-ventas-descargarComprobante">Seleccionar</a></template>
       </div>
       <nav class="m-paginacion" data-role="paginacion" aria-label="Paginación">
@@ -336,9 +337,10 @@
       <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
       <div class="m-tabla m-tabla--apilable">
         <table>
-          <thead><tr><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
+          <thead><tr><th scope="col" data-field="id">ID</th><th scope="col" data-field="idVenta">ID venta</th><th scope="col" data-field="metodo">Metodo</th><th scope="col" data-field="valor">Valor</th><th scope="col" data-field="referencia">Referencia</th><th scope="col" data-field="resultado">Resultado</th><th scope="col" data-field="motivoRechazo">Motivo rechazo</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="id" data-label="ID"></td><td data-field="idVenta" data-label="ID venta"></td><td data-field="metodo" data-label="Metodo"></td><td data-field="valor" data-label="Valor"></td><td data-field="referencia" data-label="Referencia"></td><td data-field="resultado" data-label="Resultado"></td><td data-field="motivoRechazo" data-label="Motivo rechazo"></td><td data-role="acciones" data-label="Acciones"></td></tr></template>
         <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-pagos-obtener" data-fill-target="form-pagos-obtener" data-submit="form-pagos-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-pagos" data-fill-target="form-pagos-actualizar,form-pagos-eliminar">Seleccionar</a></template>
       </div>
       
@@ -568,7 +570,20 @@
         </form>
       </div>
     </section>
-    </main>
+        <div hidden aria-hidden="true" data-templates="detalle">
+      <template data-role="tpl-detalle-mensaje"><p data-texto></p></template>
+      <template data-role="tpl-detalle-vacio"><span data-texto></span></template>
+      <template data-role="tpl-detalle-escalar"><span data-texto></span></template>
+      <template data-role="tpl-detalle-lista"><span data-texto></span></template>
+      <template data-role="tpl-detalle-dl"><dl></dl></template>
+      <template data-role="tpl-detalle-campo"><dt data-campo-nombre></dt><dd data-campo-valor></dd></template>
+      <template data-role="tpl-detalle-tabla-wrap"><div data-role="tabla-anidada"><table><thead><tr></tr></thead><tbody></tbody></table></div></template>
+      <template data-role="tpl-detalle-th"><th scope="col"></th></template>
+      <template data-role="tpl-detalle-tr"><tr></tr></template>
+      <template data-role="tpl-detalle-td"><td></td></template>
+    </div>
+    <a hidden aria-hidden="true" tabindex="-1" data-role="descarga"></a>
+</main>
   </div>
 </div>
 </body>

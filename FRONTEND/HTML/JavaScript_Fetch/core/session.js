@@ -51,8 +51,9 @@ export function can(modulo, accion) {
   const sesion = getSession();
   if (!sesion) return false;
   if (sesion.usuario.rol === 'Administrador') return true;
+  const moduloNormalizado = String(modulo).replace(/^\//, '');
   const permisos = (sesion.payload && sesion.payload.permisos) || [];
-  const fila = permisos.find((p) => p.modulo === modulo);
+  const fila = permisos.find((p) => String(p.modulo ?? '').replace(/^\//, '') === moduloNormalizado);
   if (!fila) return false;
   return Number(fila[`puede_${accion}`]) === 1 || fila[`puede_${accion}`] === true;
 }

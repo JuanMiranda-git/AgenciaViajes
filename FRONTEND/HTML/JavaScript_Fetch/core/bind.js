@@ -1,19 +1,25 @@
 // ==========================================================
 // core/bind.js
-// Enlace de datos declarativo. La estructura vive en el HTML;
-// este modulo solo llama wrappers, escribe texto con textContent,
-// crea filas/celdas para los datos y cambia atributos de estado
-// (data-state, data-tipo, aria-*). No aplica estilos.
+// Enlace de datos declarativo. Toda la estructura vive en el HTML
+// como <template>: este modulo solo llama wrappers, clona plantillas
+// (template.content.cloneNode), escribe texto con textContent y cambia
+// atributos de estado (data-state, data-tipo, data-estado, aria-*).
+// Nunca crea elementos con la API del DOM ni inyecta HTML como texto,
+// y no aplica estilos.
 //
 // Listas    <div data-list="paquetes.listar" data-id-field="id_paquete">
 //             <form data-filter>…</form>
 //             <table><thead><tr><th data-field="nombre" data-format="estado">
+//             <template data-role="fila"><tr><td data-field="nombre" data-label="Paquete">…
+//                                         <td data-role="acciones" data-label="Acciones"></td></tr></template>
 //             <template data-role="acciones">…</template>
 //             <nav data-role="paginacion">…</nav>
 //           </div>
 // Acciones  <form data-action="paquetes.crear" data-params="id" data-refresh="lista-x">
 // Detalle   <form data-action="paquetes.obtener" data-result="detalle-x">
 //           <div id="detalle-x"><div data-role="detalle"></div></div>
+//           <div hidden data-templates="detalle"><template data-role="tpl-detalle-…">…</div>
+// Descarga  <a hidden data-role="descarga"></a>
 // ==========================================================
 
 import { resolve } from './registry.js';
@@ -40,78 +46,92 @@ function esEscalar(v) {
 }
 
 // ---- detalle generico ---------------------------------------------------
+// Las piezas del detalle (dl, dt/dd, tabla anidada, celdas, textos) son
+// <template data-role="tpl-detalle-*"> dentro de [data-templates="detalle"].
+
+function plantillaDetalle(rol) {
+  const caja = document.querySelector('[data-templates="detalle"]');
+  return caja ? caja.querySelector(`template[data-role="tpl-detalle-${rol}"]`) : null;
+}
+
+function clonar(rol) {
+  const tpl = plantillaDetalle(rol);
+  if (!tpl) throw new Error(`Falta la plantilla tpl-detalle-${rol} en la página.`);
+  return tpl.content.cloneNode(true);
+}
+
+/** Clona una plantilla de texto y escribe el texto en su [data-texto]. */
+function textoDesde(rol, texto) {
+  const frag = clonar(rol);
+  const nodo = frag.querySelector('[data-texto]');
+  nodo.textContent = texto;
+  return nodo;
+}
 
 function renderValue(campo, valor) {
   if (Array.isArray(valor)) {
-    if (valor.length === 0) {
-      const vacio = document.createElement('span');
-      vacio.textContent = 'Sin registros';
-      return vacio;
-    }
-    if (valor.every(esEscalar)) {
-      const span = document.createElement('span');
-      span.textContent = valor.join(', ');
-      return span;
-    }
+    if (valor.length === 0) return textoDesde('vacio', 'Sin registros');
+    if (valor.every(esEscalar)) return textoDesde('lista', valor.join(', '));
     return buildTable(valor);
   }
   if (valor && typeof valor === 'object') return buildDl(valor);
-  const span = document.createElement('span');
   const formato = inferFormat(campo, valor);
-  span.textContent = formatBy(formato, valor);
-  if (formato === 'estado' && valor) span.dataset.estado = String(valor);
-  return span;
+  const nodo = textoDesde('escalar', formatBy(formato, valor));
+  if (formato === 'estado' && valor) nodo.dataset.estado = String(valor);
+  return nodo;
 }
 
 export function buildDl(objeto) {
-  const dl = document.createElement('dl');
+  const dl = clonar('dl').querySelector('dl');
   for (const [campo, valor] of Object.entries(objeto || {})) {
     if (/hash|contrasena/i.test(campo)) continue;
-    const dt = document.createElement('dt');
-    dt.textContent = humanize(campo);
-    const dd = document.createElement('dd');
-    dd.append(renderValue(campo, valor));
-    dl.append(dt, dd);
+    const par = clonar('campo');
+    par.querySelector('[data-campo-nombre]').textContent = humanize(campo);
+    par.querySelector('[data-campo-valor]').append(renderValue(campo, valor));
+    dl.append(par);
   }
   return dl;
 }
 
 export function buildTable(filas) {
-  const envoltura = document.createElement('div');
-  envoltura.dataset.role = 'tabla-anidada';
-  const tabla = document.createElement('table');
+  const envoltura = clonar('tabla-wrap').querySelector('[data-role="tabla-anidada"]');
   const columnas = Object.keys(filas[0] || {}).filter((k) => filas.some((f) => esEscalar(f[k])) && !/hash|contrasena/i.test(k));
-  const thead = tabla.createTHead().insertRow();
+  const cabecera = envoltura.querySelector('thead tr');
   for (const col of columnas) {
-    const th = document.createElement('th');
-    th.scope = 'col';
+    const th = clonar('th').querySelector('th');
     th.textContent = humanize(col);
-    thead.append(th);
+    cabecera.append(th);
   }
-  const tbody = tabla.createTBody();
+  const tbody = envoltura.querySelector('tbody');
   for (const fila of filas) {
-    const tr = tbody.insertRow();
+    const tr = clonar('tr').querySelector('tr');
     for (const col of columnas) {
-      const td = tr.insertCell();
+      const td = clonar('td').querySelector('td');
       td.dataset.label = humanize(col);
       td.append(renderValue(col, fila[col]));
+      tr.append(td);
     }
+    tbody.append(tr);
   }
-  envoltura.append(tabla);
   return envoltura;
 }
 
 export function renderDetail(contenedor, datos) {
   const destino = contenedor.querySelector('[data-role="detalle"]') || contenedor;
   destino.replaceChildren();
-  if (Array.isArray(datos)) {
-    destino.append(datos.length ? buildTable(datos) : renderValue('', []));
-  } else if (datos && typeof datos === 'object') {
-    destino.append(buildDl(datos));
-  } else {
-    const p = document.createElement('p');
-    p.textContent = datos === null || datos === undefined ? 'La operación no devolvió datos.' : String(datos);
-    destino.append(p);
+  try {
+    if (Array.isArray(datos)) {
+      destino.append(datos.length ? buildTable(datos) : renderValue('', []));
+    } else if (datos && typeof datos === 'object') {
+      destino.append(buildDl(datos));
+    } else {
+      destino.append(textoDesde('mensaje', datos === null || datos === undefined ? 'La operación no devolvió datos.' : String(datos)));
+    }
+  } catch (error) {
+    // Sin plantillas en la pagina: se muestra el dato como texto plano.
+    console.error(error);
+    destino.replaceChildren();
+    destino.textContent = typeof datos === 'object' ? JSON.stringify(datos, null, 2) : String(datos ?? '');
   }
   contenedor.dataset.state = 'ready';
 }
@@ -145,14 +165,20 @@ function showFieldErrors(form, resultado) {
 
 // ---- descarga de archivos -----------------------------------------------
 
+// Usa el enlace oculto <a data-role="descarga"> que ya esta en la pagina.
 export function downloadBlob(resultado) {
   const url = URL.createObjectURL(resultado.blob);
-  const enlace = document.createElement('a');
+  const enlace = document.querySelector('a[data-role="descarga"]');
+  if (!enlace) {
+    // Sin enlace en la pagina: el navegador abre el archivo en otra pestaña.
+    window.open(url, '_blank', 'noopener');
+    return;
+  }
   enlace.href = url;
   enlace.download = resultado.filename || 'archivo.pdf';
-  document.body.append(enlace);
   enlace.click();
-  enlace.remove();
+  enlace.removeAttribute('href');
+  enlace.removeAttribute('download');
   URL.revokeObjectURL(url);
 }
 
@@ -180,30 +206,11 @@ export function readForm(form) {
 
 const listas = new Map();
 
-function listColumns(tabla, filas) {
+// Columnas declaradas en el HTML (solo lectura; nunca se construyen).
+function listColumns(tabla, contenedor) {
   const ths = [...tabla.querySelectorAll('thead th[data-field]')];
-  const muestra = filas[0] || {};
-  const algunaExiste = ths.some((th) => th.dataset.field in muestra);
-  if (ths.length && (algunaExiste || filas.length === 0)) {
-    return ths.map((th) => ({ field: th.dataset.field, format: th.dataset.format, label: th.textContent.trim() }));
-  }
-  // Columnas automaticas cuando la respuesta no trae los campos previstos.
-  const fila = tabla.querySelector('thead tr');
-  const acciones = fila.querySelector('th[data-role="col-acciones"]');
-  fila.replaceChildren();
-  const columnas = Object.keys(muestra)
-    .filter((k) => esEscalar(muestra[k]) && !/hash|contrasena|cuerpo_?html/i.test(k))
-    .slice(0, 7)
-    .map((k) => ({ field: k, format: inferFormat(k, muestra[k]), label: humanize(k) }));
-  for (const col of columnas) {
-    const th = document.createElement('th');
-    th.scope = 'col';
-    th.dataset.field = col.field;
-    th.textContent = col.label;
-    fila.append(th);
-  }
-  if (acciones) fila.append(acciones);
-  return columnas;
+  if (!ths.length) console.warn(`La lista ${contenedor.id || contenedor.dataset.list} no declara columnas <th data-field>.`);
+  return ths.map((th) => ({ field: th.dataset.field, format: th.dataset.format, label: th.textContent.trim() }));
 }
 
 function rowsFrom(data) {
@@ -216,32 +223,37 @@ function rowsFrom(data) {
   return null;
 }
 
-function fillRow(tr, fila, columnas, plantilla, idField) {
-  for (const col of columnas) {
-    const td = tr.insertCell();
-    td.dataset.label = col.label;
-    const valor = fila[col.field];
-    const formato = col.format || inferFormat(col.field, valor);
+/**
+ * Clona la fila maquetada <template data-role="fila"> y escribe cada
+ * <td data-field> con textContent. Las acciones se clonan de
+ * <template data-role="acciones"> dentro de <td data-role="acciones">.
+ */
+function fillRowClone(plantillaFila, fila, plantillaAcciones, idField) {
+  const fragmento = plantillaFila.content.cloneNode(true);
+  fragmento.querySelectorAll('td[data-field]').forEach((td) => {
+    const campo = td.dataset.field;
+    const valor = fila[campo];
+    const formato = td.dataset.format || inferFormat(campo, valor);
     td.textContent = formatBy(formato, valor);
     if (formato === 'estado' && valor) td.dataset.estado = String(valor);
     if (formato === 'currency' || formato === 'number') td.dataset.num = '';
-  }
-  if (plantilla) {
-    const td = tr.insertCell();
-    td.dataset.label = 'Acciones';
-    td.dataset.role = 'acciones';
-    td.append(plantilla.content.cloneNode(true));
-    td.querySelectorAll('[data-fill-target]').forEach((boton) => {
+  });
+  const celdaAcciones = fragmento.querySelector('td[data-role="acciones"]');
+  if (celdaAcciones && plantillaAcciones) {
+    celdaAcciones.append(plantillaAcciones.content.cloneNode(true));
+    celdaAcciones.querySelectorAll('[data-fill-target]').forEach((boton) => {
       boton.addEventListener('click', () => fillTargets(boton, fila, idField));
     });
   }
+  return fragmento;
 }
 
 export async function loadList(contenedor, extra = {}) {
   const fn = resolve(contenedor.dataset.list);
   if (!fn) return;
   const tabla = contenedor.querySelector('table');
-  const tbody = tabla.tBodies[0] || tabla.createTBody();
+  const tbody = tabla.querySelector('tbody');
+  const plantillaFila = contenedor.querySelector('template[data-role="fila"]');
   const filtro = contenedor.querySelector('form[data-filter]');
   const estadoTexto = contenedor.querySelector('[data-role="estado-texto"]');
   const estado = listas.get(contenedor) || { page: 1 };
@@ -264,12 +276,19 @@ export async function loadList(contenedor, extra = {}) {
   }
   if (nombresParams.length && args.some((a) => a === '')) {
     contenedor.dataset.state = 'idle';
-    tbody.replaceChildren();
+    if (tbody) tbody.replaceChildren();
     return;
   }
   if (contenedor.dataset.paginated !== undefined) {
     query.page = estado.page;
     query.limit = Number(contenedor.dataset.limit) || 20;
+  }
+
+  if (!tbody || !plantillaFila) {
+    console.error(`La lista ${contenedor.id || contenedor.dataset.list} necesita <tbody> y <template data-role="fila">.`);
+    contenedor.dataset.state = 'error';
+    if (estadoTexto) estadoTexto.textContent = 'Esta lista no se puede mostrar.';
+    return;
   }
 
   contenedor.dataset.state = 'loading';
@@ -286,10 +305,9 @@ export async function loadList(contenedor, extra = {}) {
   let filas = rowsFrom(res.data);
   if (!filas && res.data && typeof res.data === 'object') filas = [res.data];
   filas = filas || [];
-  const columnas = listColumns(tabla, filas);
-  const plantilla = contenedor.querySelector('template[data-role="acciones"]');
-  tbody.replaceChildren();
-  for (const fila of filas) fillRow(tbody.insertRow(), fila, columnas, plantilla, contenedor.dataset.idField);
+  listColumns(tabla, contenedor);
+  const plantillaAcciones = contenedor.querySelector('template[data-role="acciones"]');
+  tbody.replaceChildren(...filas.map((fila) => fillRowClone(plantillaFila, fila, plantillaAcciones, contenedor.dataset.idField)));
 
   const info = pageInfo(res.meta, filas.length);
   const pag = contenedor.querySelector('[data-role="paginacion"]');

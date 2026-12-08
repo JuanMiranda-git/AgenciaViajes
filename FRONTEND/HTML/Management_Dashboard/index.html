@@ -165,6 +165,7 @@
           <thead><tr><th scope="col" data-field="codigo">Código</th><th scope="col" data-field="cliente">Cliente</th><th scope="col" data-field="paquete">Paquete</th><th scope="col" data-field="valor_total" data-format="currency">Valor</th><th scope="col" data-field="estado" data-format="estado">Estado</th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="codigo" data-label="Código"></td><td data-field="cliente" data-label="Cliente"></td><td data-field="paquete" data-label="Paquete"></td><td data-field="valor_total" data-format="currency" data-label="Valor"></td><td data-field="estado" data-format="estado" data-label="Estado"></td></tr></template>
       </div>
       
     </section>
@@ -184,6 +185,7 @@
           <thead><tr><th scope="col" data-field="radicado">Radicado</th><th scope="col" data-field="tipo" data-format="estado">Tipo</th><th scope="col" data-field="fecha_radicacion" data-format="date">Fecha</th><th scope="col" data-field="estado" data-format="estado">Estado</th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="radicado" data-label="Radicado"></td><td data-field="tipo" data-format="estado" data-label="Tipo"></td><td data-field="fecha_radicacion" data-format="date" data-label="Fecha"></td><td data-field="estado" data-format="estado" data-label="Estado"></td></tr></template>
       </div>
       
     </section>
@@ -202,9 +204,10 @@
       <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
       <div class="m-tabla m-tabla--apilable">
         <table>
-          <thead><tr></tr></thead>
+          <thead><tr><th scope="col" data-field="id">ID</th><th scope="col" data-field="idUsuario">ID usuario</th><th scope="col" data-field="tablaAfectada">Tabla afectada</th><th scope="col" data-field="idRegistro">ID registro</th><th scope="col" data-field="accion">Accion</th><th scope="col" data-field="descripcion">Descripción</th><th scope="col" data-field="fechaHora">Fecha hora</th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="id" data-label="ID"></td><td data-field="idUsuario" data-label="ID usuario"></td><td data-field="tablaAfectada" data-label="Tabla afectada"></td><td data-field="idRegistro" data-label="ID registro"></td><td data-field="accion" data-label="Accion"></td><td data-field="descripcion" data-label="Descripción"></td><td data-field="fechaHora" data-label="Fecha hora"></td></tr></template>
       </div>
       
     </section>
@@ -221,9 +224,10 @@
       <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
       <div class="m-tabla m-tabla--apilable">
         <table>
-          <thead><tr></tr></thead>
+          <thead><tr><th scope="col" data-field="id_contrato">ID contrato</th><th scope="col" data-field="codigo">Código</th><th scope="col" data-field="id_proveedor">ID proveedor</th><th scope="col" data-field="proveedor_nombre">Proveedor nombre</th><th scope="col" data-field="fecha_inicio">Fecha inicio</th><th scope="col" data-field="fecha_fin">Fecha fin</th><th scope="col" data-field="condiciones">Condiciones</th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="id_contrato" data-label="ID contrato"></td><td data-field="codigo" data-label="Código"></td><td data-field="id_proveedor" data-label="ID proveedor"></td><td data-field="proveedor_nombre" data-label="Proveedor nombre"></td><td data-field="fecha_inicio" data-label="Fecha inicio"></td><td data-field="fecha_fin" data-label="Fecha fin"></td><td data-field="condiciones" data-label="Condiciones"></td></tr></template>
       </div>
       
     </section>
@@ -234,7 +238,19 @@
         <li><a href="/HTML/Management_Dashboard/api-console.html"><strong>Consola de API</strong><span>Las 191 operaciones del backend.</span></a></li>
       </ul>
     </div>
-    </main>
+        <div hidden aria-hidden="true" data-templates="detalle">
+      <template data-role="tpl-detalle-mensaje"><p data-texto></p></template>
+      <template data-role="tpl-detalle-vacio"><span data-texto></span></template>
+      <template data-role="tpl-detalle-escalar"><span data-texto></span></template>
+      <template data-role="tpl-detalle-lista"><span data-texto></span></template>
+      <template data-role="tpl-detalle-dl"><dl></dl></template>
+      <template data-role="tpl-detalle-campo"><dt data-campo-nombre></dt><dd data-campo-valor></dd></template>
+      <template data-role="tpl-detalle-tabla-wrap"><div data-role="tabla-anidada"><table><thead><tr></tr></thead><tbody></tbody></table></div></template>
+      <template data-role="tpl-detalle-th"><th scope="col"></th></template>
+      <template data-role="tpl-detalle-tr"><tr></tr></template>
+      <template data-role="tpl-detalle-td"><td></td></template>
+    </div>
+</main>
   </div>
 </div>
 </body>

@@ -170,6 +170,7 @@
           <thead><tr><th scope="col" data-field="nombre">Rol</th><th scope="col" data-field="descripcion" data-format="truncate">Descripción</th><th scope="col" data-field="total_usuarios" data-format="number">Usuarios</th><th scope="col" data-field="estado" data-format="estado">Estado</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="nombre" data-label="Rol"></td><td data-field="descripcion" data-format="truncate" data-label="Descripción"></td><td data-field="total_usuarios" data-format="number" data-label="Usuarios"></td><td data-field="estado" data-format="estado" data-label="Estado"></td><td data-role="acciones" data-label="Acciones"></td></tr></template>
         <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-roles-obtener" data-fill-target="form-roles-obtener" data-submit="form-roles-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-roles" data-fill-target="form-roles-actualizar,form-roles-cambiarEstado,form-roles-asignarModulo,form-roles-retirarModulo">Seleccionar</a></template>
       </div>
       <nav class="m-paginacion" data-role="paginacion" aria-label="Paginación">
@@ -204,6 +205,7 @@
           <thead><tr><th scope="col" data-field="nombre">Módulo</th><th scope="col" data-field="ruta">Ruta</th><th scope="col" data-field="puede_ver" data-format="bool">Ver</th><th scope="col" data-field="puede_crear" data-format="bool">Crear</th><th scope="col" data-field="puede_editar" data-format="bool">Editar</th><th scope="col" data-field="puede_cambiar_estado" data-format="bool">Cambiar estado</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="nombre" data-label="Módulo"></td><td data-field="ruta" data-label="Ruta"></td><td data-field="puede_ver" data-format="bool" data-label="Ver"></td><td data-field="puede_crear" data-format="bool" data-label="Crear"></td><td data-field="puede_editar" data-format="bool" data-label="Editar"></td><td data-field="puede_cambiar_estado" data-format="bool" data-label="Cambiar estado"></td><td data-role="acciones" data-label="Acciones"></td></tr></template>
         <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-roles-obtener" data-fill-target="form-roles-obtener" data-submit="form-roles-obtener">Ver</a></template>
       </div>
       
@@ -381,9 +383,10 @@
       <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
       <div class="m-tabla m-tabla--apilable">
         <table>
-          <thead><tr><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
+          <thead><tr><th scope="col" data-field="id">ID</th><th scope="col" data-field="nombre">Nombre</th><th scope="col" data-field="ruta">Ruta</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="id" data-label="ID"></td><td data-field="nombre" data-label="Nombre"></td><td data-field="ruta" data-label="Ruta"></td><td data-role="acciones" data-label="Acciones"></td></tr></template>
         <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-modulos-obtener" data-fill-target="form-modulos-obtener" data-submit="form-modulos-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-modulos" data-fill-target="form-modulos-actualizar,form-modulos-eliminar">Seleccionar</a></template>
       </div>
       
@@ -489,9 +492,10 @@
       <div data-estado-vista="error" class="m-vacio m-vacio--error"><p class="m-vacio__titulo">No se pudo cargar</p><p class="m-vacio__texto" data-role="estado-texto"></p><p><button class="a-btn a-btn--secundario a-btn--compacto" type="button" data-action="reintentar">Reintentar</button></p></div>
       <div class="m-tabla m-tabla--apilable">
         <table>
-          <thead><tr><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
+          <thead><tr><th scope="col" data-field="id">ID</th><th scope="col" data-field="idRol">ID rol</th><th scope="col" data-field="idModulo">ID módulo</th><th scope="col" data-field="puedeVer">Puede ver</th><th scope="col" data-field="puedeCrear">Puede crear</th><th scope="col" data-field="puedeEditar">Puede editar</th><th scope="col" data-field="puedeCambiarEstado">Puede cambiar estado</th><th scope="col" data-role="col-acciones"><span class="a-visualmente-oculto">Acciones</span></th></tr></thead>
           <tbody></tbody>
         </table>
+        <template data-role="fila"><tr><td data-field="id" data-label="ID"></td><td data-field="idRol" data-label="ID rol"></td><td data-field="idModulo" data-label="ID módulo"></td><td data-field="puedeVer" data-label="Puede ver"></td><td data-field="puedeCrear" data-label="Puede crear"></td><td data-field="puedeEditar" data-label="Puede editar"></td><td data-field="puedeCambiarEstado" data-label="Puede cambiar estado"></td><td data-role="acciones" data-label="Acciones"></td></tr></template>
         <template data-role="acciones"><a class="a-btn a-btn--texto" href="#det-permisos-obtener" data-fill-target="form-permisos-obtener" data-submit="form-permisos-obtener">Ver</a> <a class="a-btn a-btn--texto" href="#ops-permisos" data-fill-target="form-permisos-actualizar,form-permisos-eliminar">Seleccionar</a></template>
       </div>
       
@@ -717,7 +721,19 @@
         </form>
       </div>
     </section>
-    </main>
+        <div hidden aria-hidden="true" data-templates="detalle">
+      <template data-role="tpl-detalle-mensaje"><p data-texto></p></template>
+      <template data-role="tpl-detalle-vacio"><span data-texto></span></template>
+      <template data-role="tpl-detalle-escalar"><span data-texto></span></template>
+      <template data-role="tpl-detalle-lista"><span data-texto></span></template>
+      <template data-role="tpl-detalle-dl"><dl></dl></template>
+      <template data-role="tpl-detalle-campo"><dt data-campo-nombre></dt><dd data-campo-valor></dd></template>
+      <template data-role="tpl-detalle-tabla-wrap"><div data-role="tabla-anidada"><table><thead><tr></tr></thead><tbody></tbody></table></div></template>
+      <template data-role="tpl-detalle-th"><th scope="col"></th></template>
+      <template data-role="tpl-detalle-tr"><tr></tr></template>
+      <template data-role="tpl-detalle-td"><td></td></template>
+    </div>
+</main>
   </div>
 </div>
 </body>

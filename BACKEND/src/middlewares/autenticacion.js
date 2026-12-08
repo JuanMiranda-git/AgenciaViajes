@@ -46,7 +46,7 @@ const verificarToken = capturarAsync(async (req, res, next) => {
 /**
  * Fabrica de middlewares de autorizacion por permiso.
  *
- * @param {string} modulo  Ruta del modulo (campo `modulos.ruta`).
+ * @param {string} modulo  Nombre del modulo (p. ej. "reservas").
  * @param {string} accion  'ver' | 'crear' | 'editar' | 'cambiar_estado'
  */
 function autorizarPermiso(modulo, accion) {
@@ -57,10 +57,17 @@ function autorizarPermiso(modulo, accion) {
       throw AppError.noAutorizado('Se requiere autenticacion.');
     }
 
+    // El rol Administrador tiene acceso total (consistente con el frontend).
+    if (req.usuario.rol === 'Administrador') {
+      return next();
+    }
+
+    const moduloNormalizado = String(modulo).replace(/^\//, '');
     const permisos = req.usuario.permisos ?? [];
-    const tiene = permisos.some(
-      (p) => p.modulo === modulo && p[campoPermiso] === 1
-    );
+    const tiene = permisos.some((p) => {
+      const nombreModulo = String(p.modulo ?? '').replace(/^\//, '');
+      return nombreModulo === moduloNormalizado && Number(p[campoPermiso]) === 1;
+    });
 
     if (!tiene) {
       throw AppError.prohibido(`No tienes permiso para ${accion} en el modulo "${modulo}".`);
